@@ -354,6 +354,31 @@ export default function CheckoutPage() {
                   )}
                 </PaymentCard>
               </div>
+
+              {/* Trust signals — audit P1-007 */}
+              <div className="mt-5 flex flex-col gap-3 rounded-xl border border-line/60 bg-cream-3 p-5">
+                <div className="flex items-center gap-2.5">
+                  <Lock className="h-5 w-5 flex-none text-success" strokeWidth={2} />
+                  <p className="text-sm text-ink-muted">
+                    256-bit encrypted payment. Your card details are never stored.
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 border-t border-line/50 pt-3">
+                  <span className="text-2xs font-bold uppercase tracking-eyebrow text-ink-dim">
+                    We accept
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {["VISA", "MC", "RuPay", "UPI"].map((brand) => (
+                      <span
+                        key={brand}
+                        className="rounded-md border border-line/60 bg-cream-2 px-2.5 py-1 text-2xs font-bold uppercase tracking-eyebrow text-ink-muted"
+                      >
+                        {brand}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </Section>
 
             <Section n={3} title="Order Review">
