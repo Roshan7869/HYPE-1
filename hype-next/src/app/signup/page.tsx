@@ -10,9 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   AuthCard,
-  AuthDivider,
   AuthField,
-  AuthSocialButton,
 } from "@/components/auth";
 import {
   PasswordStrengthMeter,
@@ -84,12 +82,7 @@ export default function SignupPage() {
             </p>
 
             <div className="mt-8">
-              <AuthSocialButton label="Sign up with Google" />
-            </div>
-
-            <AuthDivider label="or sign up with email" />
-
-            <form onSubmit={onSubmit} className="space-y-5">
+              <form onSubmit={onSubmit} className="space-y-5">
               <AuthField id="name" label="Full Name" error={errors.name}>
                 <Input
                   id="name"
@@ -233,6 +226,7 @@ export default function SignupPage() {
                 {loading ? "Creating account..." : "Create Account"}
               </Button>
             </form>
+            </div>
 
             <p className="mt-7 text-center text-base text-muted">
               Already have an account?{" "}

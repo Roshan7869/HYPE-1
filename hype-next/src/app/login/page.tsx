@@ -11,10 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   AuthCard,
-  AuthDivider,
   AuthError,
   AuthField,
-  AuthSocialButton,
 } from "@/components/auth";
 import { reduceMotion } from "@/lib/motion";
 
@@ -61,12 +59,7 @@ export default function LoginPage() {
             </p>
 
             <div className="mt-8">
-              <AuthSocialButton label="Continue with Google" />
-            </div>
-
-            <AuthDivider label="or continue with email" />
-
-            <form onSubmit={onSubmit} className="space-y-5">
+              <form onSubmit={onSubmit} className="space-y-5">
               <AuthField id="email" label="Email Address">
                 <Input
                   id="email"
@@ -161,6 +154,7 @@ export default function LoginPage() {
                 )}
               </AnimatePresence>
             </form>
+            </div>
 
             <p className="mt-7 text-center text-base text-muted">
               Don&apos;t have an account?{" "}
