@@ -93,12 +93,6 @@ export function ShopView({ auctions }: { auctions: Auction[] }) {
         setSelectedPrice={setSelectedPrice}
       />
       <div className="min-w-0">
-        <div className="mb-2 flex items-center gap-2">
-          <span className="h-px w-6 bg-gold" />
-          <p className="text-2xs font-bold uppercase tracking-eyebrow text-gold-dark">
-            Curator&apos;s note
-          </p>
-        </div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 max-w-xs">
             <Search className="absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-dim" />
@@ -186,21 +180,15 @@ export function ShopView({ auctions }: { auctions: Auction[] }) {
           )}
         >
           {paginated.map((a, i) => (
-            <div
+            <ProductCardV2
               key={a.id}
-              className={cn(
-                view === "grid" && i > 0 && i % 5 === 0 && "lg:col-span-2",
-              )}
-            >
-              <ProductCardV2
-                auction={a}
-                variant="shop-dark"
-                mode="buy-now"
-                list={view === "list"}
-                index={i}
-                onQuickView={setQuickView}
-              />
-            </div>
+              auction={a}
+              variant="shop-dark"
+              mode="buy-now"
+              list={view === "list"}
+              index={i}
+              onQuickView={setQuickView}
+            />
           ))}
         </div>
 
