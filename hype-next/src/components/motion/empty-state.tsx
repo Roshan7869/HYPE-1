@@ -31,7 +31,7 @@ export function EmptyState({ icon, title, description, action, className }: Empt
     >
       {icon && (
         <motion.div
-          className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-cream text-hype-gold"
+          className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-cream text-gold-dark"
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         >

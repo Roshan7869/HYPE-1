@@ -139,7 +139,7 @@ export default function AnalyticsPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-ink" /> Sales (₹)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-hype-gold" /> Views
+                <span className="h-2.5 w-2.5 rounded-full bg-gold" /> Views
               </span>
             </div>
           </div>

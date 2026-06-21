@@ -87,7 +87,7 @@ export default function CreateListingReviewPage() {
                     Photo
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-eyebrow text-hype-gold">Preview</p>
+                    <p className="text-xs font-bold uppercase tracking-eyebrow text-gold-dark">Preview</p>
                     <h3 className="mt-1 font-disp text-xl font-extrabold leading-tight tracking-tighter text-ink">
                       Air Jordan 1 Chicago Lost & Found
                     </h3>

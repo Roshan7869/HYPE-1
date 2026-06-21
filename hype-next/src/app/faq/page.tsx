@@ -389,7 +389,7 @@ function QAItem({
       >
         <span className="flex-1 text-base font-bold text-ink">
           {category && (
-            <span className="mr-2 text-xs font-semibold uppercase tracking-eyebrow text-hype-gold">
+            <span className="mr-2 text-xs font-semibold uppercase tracking-eyebrow text-gold-dark">
               {category}
             </span>
           )}

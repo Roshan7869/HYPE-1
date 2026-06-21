@@ -484,7 +484,7 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
           <div className="mt-5 flex items-center justify-between border-t border-line/40 pt-4">
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2">
-                {["#c91b1b", "#1a3a2a", "#c9a25e", "#3a5a8a", "#7a3a8a", "#d87838"].map(
+                {["#c91b1b", "#1a3a2a", "#c9a25e", "#8c7356", "#5a4a36", "#d87838"].map(
                   (c, i) => (
                     <span
                       key={i}
@@ -847,7 +847,7 @@ export function BidHistory({ auction }: { auction: Auction }) {
                 <span className="flex items-center gap-2 font-medium text-ink">
                   <span
                     className="flex h-6 w-6 items-center justify-center rounded-full text-2xs font-bold text-white"
-                    style={{ background: ["#c91b1b", "#1a3a2a", "#c9a25e", "#3a5a8a"][i % 4] }}
+                    style={{ background: ["#c91b1b", "#1a3a2a", "#c9a25e", "#8c7356"][i % 4] }}
                   >
                     {b.bidder[0]}
                   </span>

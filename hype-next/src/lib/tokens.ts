@@ -58,17 +58,13 @@ export const colors = {
     strong: "rgba(255, 248, 235, 0.20)",
   },
 
-  // Legacy aliases
+  // Legacy aliases (blue/pink removed per DESIGN.md §13 — banned colors)
   "hype-red": "#e8543b",
   "hype-green": "#bdecc9",
   "hype-green-ink": "#1f7a3f",
   "hype-gold": "#c9a25e",
   "hype-amber": "#f6dca6",
   "hype-amber-ink": "#9a6b16",
-  "hype-blue": "#c9c9f6",
-  "hype-blue-ink": "#3b3bb0",
-  "hype-pink": "#f6c9d6",
-  "hype-pink-ink": "#b03b5e",
 } as const;
 
 export const spacing = {

@@ -35,7 +35,7 @@ export function Accordion({ items, defaultOpen, className }: AccordionProps) {
               type="button"
               onClick={() => setOpen(isOpen ? null : item.id)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold text-ink hover:text-hype-gold"
+              className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold text-ink hover:text-gold-dark"
             >
               <span className="text-md md:text-md">{item.question}</span>
               <motion.span
