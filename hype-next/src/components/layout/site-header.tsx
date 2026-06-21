@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Heart, ShoppingBag, Menu, X, Search, LayoutDashboard } from "lucide-react";
+import { Heart, ShoppingBag, Menu, X, LayoutDashboard } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { SearchTrigger } from "@/components/layout/search-trigger";
@@ -87,20 +87,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
-          {/* Desktop search shortcut. Click routes to /shop where the page-
-              level search bar takes over. Visual parity with the mobile
-              `SearchTrigger` collapsed button. */}
-          <Link
-            href="/shop"
-            aria-label="Open search"
-            className="group flex h-9 w-9 items-center justify-center rounded-full border border-line-light/40 bg-line-light/20 text-cream-2/65 backdrop-blur-sm transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-line-light-strong hover:bg-line-light/30 hover:text-cream-2 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-light-strong/40"
-          >
-            <Search
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110"
-              strokeWidth={1.6}
-              aria-hidden
-            />
-          </Link>
+          <SearchTrigger />
           <HeaderIconButton
             href="/cart"
             label="Cart"
