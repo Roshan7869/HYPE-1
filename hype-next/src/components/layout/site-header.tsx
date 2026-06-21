@@ -178,13 +178,31 @@ export function SiteHeader() {
             )}
             <div className="my-2 h-px bg-line-light/20" />
             {isAuthenticated ? (
-              <Link
-                href="/account/profile"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
-              >
-                My Account
-              </Link>
+              <>
+                <p className="px-3 pb-1.5 pt-1 text-2xs font-bold uppercase tracking-eyebrow text-cream-2/35">
+                  Account
+                </p>
+                {[
+                  { label: "My Bids", href: "/account/bids" },
+                  { label: "My Orders", href: "/account/orders" },
+                  { label: "Wishlist", href: "/account/wishlist" },
+                  { label: "Settings", href: "/account/profile" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button transition-colors duration-200",
+                      pathname === item.href
+                        ? "bg-line-light-soft text-cream-2"
+                        : "text-cream-2/55 hover:bg-line-light/40 hover:text-cream-2",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </>
             ) : (
               <>
                 <Link
