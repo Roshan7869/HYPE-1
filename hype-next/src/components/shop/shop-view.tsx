@@ -1,292 +1,257 @@
 "use client";
 
-import Link from "next/link";
-import { Search, ChevronDown, Eye, Heart, Grid3x3, List, X, Check } from "lucide-react";
-import { useState } from "react";
-import { LiveBadge } from "@/components/shared/live-badge";
-import { Timer } from "@/components/shared/timer";
-import { formatINR, cn } from "@/lib/utils";
+import { Search, ChevronDown, Grid3x3, List, X } from "lucide-react";
+import { useState, useMemo } from "react";
+import { ProductCardV2 } from "@/components/shared/product-card-v2";
+import { SkeletonList } from "@/components/motion/skeleton-list";
+import { QuickView } from "./quick-view";
+import { cn } from "@/lib/utils";
+import { FiltersSidebar } from "./filters-sidebar";
 import type { Auction } from "@/types/auction";
 
-const CATEGORIES = ["Sneakers", "Streetwear", "Accessories", "Collectibles"] as const;
-const BRANDS = ["Nike", "adidas", "Jordan", "Supreme", "Cactus Jack", "Bape", "New Balance"];
-const CONDITIONS = ["DS", "VNDS", "Used"] as const;
-const PRICES = ["Any", "< ₹10K", "₹10K - ₹25K", "₹25K - ₹50K", "> ₹50K"] as const;
-const SIZES = ["6", "7", "8", "9", "10", "11", "12"];
+const SORT_OPTIONS = ["Newest", "Price: Low to High", "Price: High to Low", "Ending Soon"] as const;
+const PER_PAGE = 8;
 
 export function ShopView({ auctions }: { auctions: Auction[] }) {
   const [view, setView] = useState<"grid" | "list">("grid");
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedCondition, setSelectedCondition] = useState<string | null>(null);
+  const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
+  const [sort, setSort] = useState<(typeof SORT_OPTIONS)[number]>("Newest");
   const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [quickView, setQuickView] = useState<Auction | null>(null);
+
+  const filtered = useMemo(() => {
+    let result = [...auctions];
+    if (selectedBrand) result = result.filter((a) => a.brand === selectedBrand);
+    if (selectedSize) result = result.filter((a) => a.size.includes(selectedSize));
+    if (selectedCategory) result = result.filter((a) => a.category === selectedCategory);
+    if (selectedCondition) result = result.filter((a) => a.condition === selectedCondition);
+    if (selectedPrice) {
+      result = result.filter((a) => {
+        if (selectedPrice === "< ₹10K") return a.currentBid < 10000;
+        if (selectedPrice === "₹10K - ₹25K") return a.currentBid >= 10000 && a.currentBid <= 25000;
+        if (selectedPrice === "₹25K - ₹50K") return a.currentBid >= 25000 && a.currentBid <= 50000;
+        if (selectedPrice === "> ₹50K") return a.currentBid > 50000;
+        return true;
+      });
+    }
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(
+        (a) => a.name.toLowerCase().includes(q) || a.brand.toLowerCase().includes(q),
+      );
+    }
+    result.sort((a, b) => {
+      if (sort === "Price: Low to High") return a.currentBid - b.currentBid;
+      if (sort === "Price: High to Low") return b.currentBid - a.currentBid;
+      if (sort === "Ending Soon") return a.endsIn - b.endsIn;
+      return 0;
+    });
+    return result;
+  }, [
+    auctions,
+    selectedBrand,
+    selectedSize,
+    selectedCategory,
+    selectedCondition,
+    selectedPrice,
+    sort,
+    searchQuery,
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  const activeFilters = [
+    selectedBrand && { label: selectedBrand, onClear: () => setSelectedBrand(null) },
+    selectedSize && { label: `Size ${selectedSize}`, onClear: () => setSelectedSize(null) },
+    selectedCategory && { label: selectedCategory, onClear: () => setSelectedCategory(null) },
+    selectedCondition && { label: selectedCondition, onClear: () => setSelectedCondition(null) },
+    selectedPrice && { label: selectedPrice, onClear: () => setSelectedPrice(null) },
+  ].filter(Boolean) as { label: string; onClear: () => void }[];
 
   return (
-    <div className="grid grid-cols-1 gap-9 lg:grid-cols-[300px_1fr]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[240px_1fr]">
+      {/* Additive: loading-state indicator for the data fetch layer */}
+      <div className="lg:col-span-2 -mb-2">
+        <SkeletonList count={filtered.length} delay={500} />
+      </div>
       <FiltersSidebar
         selectedBrand={selectedBrand}
         setSelectedBrand={setSelectedBrand}
         selectedSize={selectedSize}
         setSelectedSize={setSelectedSize}
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
+        selectedCondition={selectedCondition}
+        setSelectedCondition={setSelectedCondition}
+        selectedPrice={selectedPrice}
+        setSelectedPrice={setSelectedPrice}
       />
-      <div>
+      <div className="min-w-0">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="h-px w-6 bg-gold" />
+          <p className="text-2xs font-bold uppercase tracking-eyebrow text-gold-dark">
+            Curator&apos;s note
+          </p>
+        </div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <Chip>Sneakers</Chip>
-            <Chip onClear />
-            <span className="ml-auto text-[15px] text-muted lg:ml-0">
-              {auctions.length} results
-            </span>
+          <div className="relative flex-1 max-w-xs">
+            <Search className="absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-dim" />
+            <input
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Search lots..."
+              className="h-10 w-full rounded-md border border-line/70 bg-cream-2 pl-9 pr-4 text-sm text-ink outline-none transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] placeholder:text-ink-dim focus:border-gold/40 focus:ring-2 focus:ring-gold/20"
+            />
           </div>
-          <div className="flex items-center gap-3">
-            <Select placeholder="Sort: Newest" />
-            <Select placeholder="Price" />
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as (typeof SORT_OPTIONS)[number])}
+                className="h-10 appearance-none rounded-md border border-line/70 bg-cream-2 px-4 pr-8 text-xs font-semibold uppercase tracking-button text-ink outline-none transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] focus:border-gold/40 focus:ring-2 focus:ring-gold/20"
+              >
+                {SORT_OPTIONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-ink-muted" />
+            </div>
             <button
               onClick={() => setView("grid")}
-              aria-label="grid view"
+              aria-label="Grid view"
               className={cn(
-                "flex h-12 w-12 items-center justify-center rounded-[12px] border bg-white",
-                view === "grid" ? "border-ink" : "border-line",
+                "flex h-10 w-10 items-center justify-center rounded-md border transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                view === "grid"
+                  ? "border-ink bg-ink/[0.04] text-ink"
+                  : "border-line/70 bg-cream-2 text-ink-muted hover:border-ink/30 hover:text-ink",
               )}
             >
-              <Grid3x3 className="h-[18px] w-[18px]" />
+              <Grid3x3 className="h-3.5 w-3.5" strokeWidth={1.6} />
             </button>
             <button
               onClick={() => setView("list")}
-              aria-label="list view"
+              aria-label="List view"
               className={cn(
-                "flex h-12 w-12 items-center justify-center rounded-[12px] border bg-white",
-                view === "list" ? "border-ink" : "border-line",
+                "flex h-10 w-10 items-center justify-center rounded-md border transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                view === "list"
+                  ? "border-ink bg-ink/[0.04] text-ink"
+                  : "border-line/70 bg-cream-2 text-ink-muted hover:border-ink/30 hover:text-ink",
               )}
             >
-              <List className="h-[18px] w-[18px]" />
+              <List className="h-3.5 w-3.5" strokeWidth={1.6} />
             </button>
           </div>
         </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            {activeFilters.map((f) => (
+              <span
+                key={f.label}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-cream-2 px-3 py-1.5 text-sm font-medium text-ink"
+              >
+                {f.label}
+                <button
+                  onClick={f.onClear}
+                  className="text-ink-dim hover:text-ink"
+                  aria-label={`Remove ${f.label} filter`}
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <span className="text-2xs font-semibold uppercase tracking-eyebrow text-ink-dim">
+              {filtered.length} results
+            </span>
+          </div>
+        )}
 
         <div
           className={cn(
-            "grid gap-[18px]",
+            "grid gap-3",
             view === "grid"
-              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
               : "grid-cols-1",
           )}
         >
-          {auctions.map((a) => (
-            <ProductCard key={a.id} auction={a} />
+          {paginated.map((a, i) => (
+            <div
+              key={a.id}
+              className={cn(
+                view === "grid" && i > 0 && i % 5 === 0 && "lg:col-span-2",
+              )}
+            >
+              <ProductCardV2
+                auction={a}
+                variant="shop-dark"
+                mode="buy-now"
+                list={view === "list"}
+                index={i}
+                onQuickView={setQuickView}
+              />
+            </div>
           ))}
         </div>
 
-        <div className="mt-12 flex items-center justify-center gap-3">
-          {[1, 2, 3, 4, 5].map((p) => (
+        {paginated.length === 0 && (
+          <div className="py-20 text-center">
+            <p className="font-disp text-xl leading-tight tracking-tight text-ink">
+              No products found
+            </p>
+            <p className="mt-2 text-base text-ink-muted">
+              Try adjusting your filters or search query.
+            </p>
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="mt-10 flex items-center justify-center gap-2">
             <button
-              key={p}
-              onClick={() => setPage(p)}
-              className={cn(
-                "flex h-12 min-w-[48px] items-center justify-center rounded-[12px] border bg-white px-3 text-[15px] font-semibold",
-                page === p ? "border-ink bg-ink text-white" : "border-line hover:border-ink",
-              )}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1}
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-line/70 bg-cream-2 text-sm font-semibold uppercase tracking-button text-ink-muted transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-ink/40 hover:text-ink disabled:opacity-40"
             >
-              {p}
+              ←
             </button>
-          ))}
-          <button className="flex h-12 min-w-[48px] items-center justify-center rounded-[12px] border border-line bg-white px-3 text-[15px] font-semibold hover:border-ink">
-            →
-          </button>
-        </div>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPage(p)}
+                className={cn(
+                  "flex h-11 min-w-[44px] items-center justify-center rounded-md border px-3 text-sm font-semibold uppercase tracking-button transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  page === p
+                    ? "border-ink bg-ink text-cream-2"
+                    : "border-line/70 bg-cream-2 text-ink hover:border-ink/40",
+                )}
+              >
+                {p}
+              </button>
+            ))}
+            <button
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-line/70 bg-cream-2 text-sm font-semibold uppercase tracking-button text-ink-muted transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-ink/40 hover:text-ink disabled:opacity-40"
+            >
+              →
+            </button>
+          </div>
+        )}
       </div>
+
+      {/* Additive: Quick view modal (Task 2.2.3) */}
+      <QuickView auction={quickView} onClose={() => setQuickView(null)} />
     </div>
   );
 }
 
-function FiltersSidebar({
-  selectedBrand,
-  setSelectedBrand,
-  selectedSize,
-  setSelectedSize,
-}: {
-  selectedBrand: string | null;
-  setSelectedBrand: (b: string | null) => void;
-  selectedSize: string | null;
-  setSelectedSize: (s: string | null) => void;
-}) {
-  return (
-    <aside className="rounded-[18px] border border-line-soft bg-white px-6 py-2">
-      <FilterSection title="Category">
-        {CATEGORIES.map((c, i) => (
-          <FilterRow key={c} label={c} count={[214, 158, 92, 41][i]} />
-        ))}
-      </FilterSection>
-
-      <FilterSection title="Brand">
-        <div className="mb-3.5 flex items-center gap-2.5 rounded-[10px] border border-line px-3.5 py-2.5 text-[14px] text-muted">
-          <Search className="h-3.5 w-3.5" />
-          Search brands
-        </div>
-        {BRANDS.map((b, i) => (
-          <FilterRow
-            key={b}
-            label={b}
-            count={[45, 38, 27, 22, 18, 14, 9][i]}
-            checked={selectedBrand === b}
-            onClick={() => setSelectedBrand(selectedBrand === b ? null : b)}
-          />
-        ))}
-      </FilterSection>
-
-      <FilterSection title="Size">
-        <div className="grid grid-cols-4 gap-2">
-          {SIZES.map((s) => (
-            <button
-              key={s}
-              onClick={() => setSelectedSize(selectedSize === s ? null : s)}
-              className={cn(
-                "rounded-[9px] border bg-white py-2.5 text-[14px] font-semibold",
-                selectedSize === s
-                  ? "border-ink bg-ink text-white"
-                  : "border-line hover:border-ink",
-              )}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </FilterSection>
-
-      <FilterSection title="Condition">
-        {CONDITIONS.map((c) => (
-          <FilterRow key={c} label={c} count={c === "DS" ? 312 : c === "VNDS" ? 86 : 24} />
-        ))}
-      </FilterSection>
-
-      <FilterSection title="Price">
-        {PRICES.map((p) => (
-          <FilterRow key={p} label={p} />
-        ))}
-        <div className="mt-3 flex gap-2">
-          <input
-            placeholder="Min"
-            className="w-1/2 rounded-[10px] border border-line px-3 py-3 text-[14px]"
-          />
-          <input
-            placeholder="Max"
-            className="w-1/2 rounded-[10px] border border-line px-3 py-3 text-[14px]"
-          />
-        </div>
-        <div className="mt-3.5 h-1 rounded-[3px] bg-ink" />
-      </FilterSection>
-    </aside>
-  );
-}
-
-function FilterSection({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="border-b border-line-soft py-6 last:border-b-0">
-      <div className="mb-[18px] flex items-center justify-between">
-        <h4 className="text-[13px] font-bold uppercase tracking-[0.14em]">{title}</h4>
-        <ChevronDown className="h-3 w-3 opacity-60" />
-      </div>
-      <div className="space-y-1">{children}</div>
-    </div>
-  );
-}
-
-function FilterRow({
-  label,
-  count,
-  checked,
-  onClick,
-}: {
-  label: string;
-  count?: number;
-  checked?: boolean;
-  onClick?: () => void;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className="flex w-full items-center justify-between py-1.5 text-left text-[15px]"
-    >
-      <span className="flex items-center gap-2.5">
-        <span
-          className={cn(
-            "flex h-[17px] w-[17px] flex-none items-center justify-center rounded-[5px] border-[1.6px]",
-            checked ? "border-ink bg-ink text-white" : "border-[#b8afa0]",
-          )}
-        >
-          {checked && <Check className="h-3 w-3" />}
-        </span>
-        {label}
-      </span>
-      {count !== undefined && <span className="text-[14px] text-muted">{count}</span>}
-    </button>
-  );
-}
-
-function Chip({ children, onClear }: { children?: React.ReactNode; onClear?: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[14px] font-medium">
-      {children}
-      <X className="h-3 w-3 cursor-pointer opacity-60 hover:opacity-100" />
-      {onClear && <span className="cursor-pointer pl-1 font-bold text-hype-red">Clear all</span>}
-    </span>
-  );
-}
-
-function Select({ placeholder }: { placeholder: string }) {
-  return (
-    <button className="flex items-center gap-7 rounded-[12px] border border-line bg-white px-[18px] py-3 text-[14px] font-medium">
-      {placeholder}
-      <ChevronDown className="h-3 w-3" />
-    </button>
-  );
-}
-
-function ProductCard({ auction }: { auction: Auction }) {
-  return (
-    <Link href="/live-auctions" className="group block">
-      <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[linear-gradient(150deg,#cfc4b2,#a89a84)]">
-        <span className="px-4 text-center font-disp text-[13px] font-bold text-white/55">
-          {auction.name}
-        </span>
-        {auction.verified && (
-          <div className="absolute left-3 top-3">
-            <LiveBadge size="sm" label="VERIFIED" />
-          </div>
-        )}
-        {auction.status === "live" && (
-          <div className="absolute left-3 top-10">
-            <LiveBadge size="sm" />
-          </div>
-        )}
-        <button
-          aria-label="save"
-          onClick={(e) => {
-            e.preventDefault();
-          }}
-          className="absolute right-2.5 top-2.5 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white"
-        >
-          <Heart className="h-3.5 w-3.5" />
-        </button>
-        <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white">
-          <Eye className="h-3 w-3" /> {auction.watchers}
-        </span>
-        {auction.status === "live" && (
-          <div className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white">
-            <Timer initialSeconds={auction.endsIn} className="text-[11px] tabular-nums" />
-          </div>
-        )}
-      </div>
-      <div className="bg-ink p-4 text-white">
-        <div className="line-clamp-2 min-h-[38px] text-[15px] font-semibold leading-[1.25]">
-          {auction.name}
-        </div>
-        <div className="mt-1 text-[12px] text-[#9c958a]">
-          {auction.condition} • {auction.size}
-        </div>
-        <div className="mt-2 font-disp text-[17px] font-extrabold">
-          {formatINR(auction.currentBid)}
-        </div>
-      </div>
-    </Link>
-  );
-}

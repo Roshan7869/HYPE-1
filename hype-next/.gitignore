@@ -34,3 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# runtime mock store (Task B6)
+/.runtime-store/
+
+# QA screenshots + regression artifacts
+/.qa/

@@ -1,0 +1,1112 @@
+{
+  "nodes": {
+    "src/app/globals.css": {
+      "type": "stylesheet",
+      "size": 6914,
+      "path": "src/app/globals.css",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/not-found.tsx": {
+      "type": "error-boundary",
+      "size": 2184,
+      "path": "src/app/not-found.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/layout.tsx": {
+      "type": "layout",
+      "size": 2078,
+      "path": "src/app/layout.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/error.tsx": {
+      "type": "error-boundary",
+      "size": 1207,
+      "path": "src/app/error.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/page.tsx": {
+      "type": "page",
+      "size": 1403,
+      "path": "src/app/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/cart/page.tsx": {
+      "type": "page",
+      "size": 10725,
+      "path": "src/app/cart/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/forgot-password/page.tsx": {
+      "type": "page",
+      "size": 5801,
+      "path": "src/app/forgot-password/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/checkout/page.tsx": {
+      "type": "page",
+      "size": 19031,
+      "path": "src/app/checkout/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/shop/page.tsx": {
+      "type": "page",
+      "size": 2975,
+      "path": "src/app/shop/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/faq/page.tsx": {
+      "type": "page",
+      "size": 12630,
+      "path": "src/app/faq/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/order/[id]/page.tsx": {
+      "type": "page",
+      "size": 7582,
+      "path": "src/app/order/[id]/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/account/bids/page.tsx": {
+      "type": "page",
+      "size": 8604,
+      "path": "src/app/account/bids/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/account/wishlist/page.tsx": {
+      "type": "page",
+      "size": 6634,
+      "path": "src/app/account/wishlist/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/account/orders/page.tsx": {
+      "type": "page",
+      "size": 9535,
+      "path": "src/app/account/orders/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/account/orders/[id]/page.tsx": {
+      "type": "page",
+      "size": 8376,
+      "path": "src/app/account/orders/[id]/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/account/profile/page.tsx": {
+      "type": "page",
+      "size": 16992,
+      "path": "src/app/account/profile/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/terms/page.tsx": {
+      "type": "page",
+      "size": 6387,
+      "path": "src/app/terms/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/layout.tsx": {
+      "type": "layout",
+      "size": 609,
+      "path": "src/app/dashboard/layout.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/page.tsx": {
+      "type": "page",
+      "size": 123,
+      "path": "src/app/dashboard/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/analytics/page.tsx": {
+      "type": "page",
+      "size": 15846,
+      "path": "src/app/dashboard/analytics/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/settings/page.tsx": {
+      "type": "page",
+      "size": 25005,
+      "path": "src/app/dashboard/settings/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/payouts/page.tsx": {
+      "type": "page",
+      "size": 7007,
+      "path": "src/app/dashboard/payouts/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/page.tsx": {
+      "type": "page",
+      "size": 14089,
+      "path": "src/app/dashboard/listings/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/page.tsx": {
+      "type": "page",
+      "size": 4410,
+      "path": "src/app/dashboard/listings/new/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/size/page.tsx": {
+      "type": "page",
+      "size": 8270,
+      "path": "src/app/dashboard/listings/new/size/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/review/page.tsx": {
+      "type": "page",
+      "size": 7076,
+      "path": "src/app/dashboard/listings/new/review/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/details/page.tsx": {
+      "type": "page",
+      "size": 4926,
+      "path": "src/app/dashboard/listings/new/details/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/condition/page.tsx": {
+      "type": "page",
+      "size": 7084,
+      "path": "src/app/dashboard/listings/new/condition/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/photos/page.tsx": {
+      "type": "page",
+      "size": 12309,
+      "path": "src/app/dashboard/listings/new/photos/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/listings/new/pricing/page.tsx": {
+      "type": "page",
+      "size": 17267,
+      "path": "src/app/dashboard/listings/new/pricing/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/dashboard/orders/page.tsx": {
+      "type": "page",
+      "size": 16214,
+      "path": "src/app/dashboard/orders/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/login/page.tsx": {
+      "type": "page",
+      "size": 7121,
+      "path": "src/app/login/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/privacy/page.tsx": {
+      "type": "page",
+      "size": 6752,
+      "path": "src/app/privacy/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/signup/page.tsx": {
+      "type": "page",
+      "size": 10475,
+      "path": "src/app/signup/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/sell-with-us/page.tsx": {
+      "type": "page",
+      "size": 868,
+      "path": "src/app/sell-with-us/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/about/page.tsx": {
+      "type": "page",
+      "size": 8254,
+      "path": "src/app/about/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/contact/page.tsx": {
+      "type": "page",
+      "size": 7721,
+      "path": "src/app/contact/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/live-auctions/page.tsx": {
+      "type": "page",
+      "size": 1252,
+      "path": "src/app/live-auctions/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/live-auctions/_components/live-auctions-view.tsx": {
+      "type": "other",
+      "size": 18468,
+      "path": "src/app/live-auctions/_components/live-auctions-view.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/live-auctions/[slug]/page.tsx": {
+      "type": "page",
+      "size": 2122,
+      "path": "src/app/live-auctions/[slug]/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/app/reset-password/page.tsx": {
+      "type": "page",
+      "size": 10263,
+      "path": "src/app/reset-password/page.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/not-found-search.tsx": {
+      "type": "component",
+      "size": 769,
+      "path": "src/components/not-found-search.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/not-found-animation.tsx": {
+      "type": "component",
+      "size": 3058,
+      "path": "src/components/not-found-animation.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/live-badge.tsx": {
+      "type": "shared-component",
+      "size": 919,
+      "path": "src/components/shared/live-badge.tsx",
+      "imports_count": 0,
+      "imported_by_count": 6,
+      "impact_score": 6
+    },
+    "src/components/shared/parallax.tsx": {
+      "type": "shared-component",
+      "size": 835,
+      "path": "src/components/shared/parallax.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/animated-counter.tsx": {
+      "type": "shared-component",
+      "size": 2090,
+      "path": "src/components/shared/animated-counter.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/timer.tsx": {
+      "type": "shared-component",
+      "size": 2626,
+      "path": "src/components/shared/timer.tsx",
+      "imports_count": 0,
+      "imported_by_count": 6,
+      "impact_score": 6
+    },
+    "src/components/shared/agentation-wrapper.tsx": {
+      "type": "shared-component",
+      "size": 180,
+      "path": "src/components/shared/agentation-wrapper.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/scroll-reveal.tsx": {
+      "type": "shared-component",
+      "size": 794,
+      "path": "src/components/shared/scroll-reveal.tsx",
+      "imports_count": 0,
+      "imported_by_count": 3,
+      "impact_score": 3
+    },
+    "src/components/shared/glass-card.tsx": {
+      "type": "shared-component",
+      "size": 747,
+      "path": "src/components/shared/glass-card.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/status-timeline.tsx": {
+      "type": "shared-component",
+      "size": 1664,
+      "path": "src/components/shared/status-timeline.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/client-only.tsx": {
+      "type": "shared-component",
+      "size": 333,
+      "path": "src/components/shared/client-only.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shared/product-image.tsx": {
+      "type": "shared-component",
+      "size": 6011,
+      "path": "src/components/shared/product-image.tsx",
+      "imports_count": 0,
+      "imported_by_count": 4,
+      "impact_score": 4
+    },
+    "src/components/home/trending-carousel.tsx": {
+      "type": "home-component",
+      "size": 13123,
+      "path": "src/components/home/trending-carousel.tsx",
+      "imports_count": 3,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/market-grid.tsx": {
+      "type": "home-component",
+      "size": 13972,
+      "path": "src/components/home/market-grid.tsx",
+      "imports_count": 3,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/brands-row.tsx": {
+      "type": "home-component",
+      "size": 2011,
+      "path": "src/components/home/brands-row.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/hero-products.tsx": {
+      "type": "home-component",
+      "size": 12307,
+      "path": "src/components/home/hero-products.tsx",
+      "imports_count": 2,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/market-moves.tsx": {
+      "type": "home-component",
+      "size": 1913,
+      "path": "src/components/home/market-moves.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/categories-grid.tsx": {
+      "type": "home-component",
+      "size": 4586,
+      "path": "src/components/home/categories-grid.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/stats-bar.tsx": {
+      "type": "home-component",
+      "size": 2956,
+      "path": "src/components/home/stats-bar.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/how-it-works.tsx": {
+      "type": "home-component",
+      "size": 3076,
+      "path": "src/components/home/how-it-works.tsx",
+      "imports_count": 1,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/stay-ahead.tsx": {
+      "type": "home-component",
+      "size": 4137,
+      "path": "src/components/home/stay-ahead.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/home/hero.tsx": {
+      "type": "home-component",
+      "size": 14527,
+      "path": "src/components/home/hero.tsx",
+      "imports_count": 2,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/auth/otp-modal.tsx": {
+      "type": "auth-component",
+      "size": 5023,
+      "path": "src/components/auth/otp-modal.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/auth/password-strength.tsx": {
+      "type": "auth-component",
+      "size": 2610,
+      "path": "src/components/auth/password-strength.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/auction/auction-detail.tsx": {
+      "type": "auction-component",
+      "size": 36076,
+      "path": "src/components/auction/auction-detail.tsx",
+      "imports_count": 3,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/badge.tsx": {
+      "type": "ui-component",
+      "size": 1321,
+      "path": "src/components/ui/badge.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/separator.tsx": {
+      "type": "ui-component",
+      "size": 576,
+      "path": "src/components/ui/separator.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/button.tsx": {
+      "type": "ui-component",
+      "size": 2175,
+      "path": "src/components/ui/button.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/card.tsx": {
+      "type": "ui-component",
+      "size": 1994,
+      "path": "src/components/ui/card.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/label.tsx": {
+      "type": "ui-component",
+      "size": 432,
+      "path": "src/components/ui/label.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/skeleton.tsx": {
+      "type": "ui-component",
+      "size": 294,
+      "path": "src/components/ui/skeleton.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/input.tsx": {
+      "type": "ui-component",
+      "size": 1274,
+      "path": "src/components/ui/input.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/ui/textarea.tsx": {
+      "type": "ui-component",
+      "size": 676,
+      "path": "src/components/ui/textarea.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/providers/smooth-scroll-provider.tsx": {
+      "type": "component",
+      "size": 960,
+      "path": "src/components/providers/smooth-scroll-provider.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shop/shop-quick-links.tsx": {
+      "type": "shop-component",
+      "size": 3029,
+      "path": "src/components/shop/shop-quick-links.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shop/filters-sidebar.tsx": {
+      "type": "shop-component",
+      "size": 6434,
+      "path": "src/components/shop/filters-sidebar.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/shop/shop-view.tsx": {
+      "type": "shop-component",
+      "size": 17035,
+      "path": "src/components/shop/shop-view.tsx",
+      "imports_count": 3,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/account/account-shell.tsx": {
+      "type": "account-component",
+      "size": 5469,
+      "path": "src/components/account/account-shell.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/modal.tsx": {
+      "type": "motion-component",
+      "size": 2201,
+      "path": "src/components/motion/modal.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/stagger.tsx": {
+      "type": "motion-component",
+      "size": 1622,
+      "path": "src/components/motion/stagger.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/drag-list.tsx": {
+      "type": "motion-component",
+      "size": 1616,
+      "path": "src/components/motion/drag-list.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/toast.tsx": {
+      "type": "motion-component",
+      "size": 3182,
+      "path": "src/components/motion/toast.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/motion-button.tsx": {
+      "type": "motion-component",
+      "size": 1416,
+      "path": "src/components/motion/motion-button.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/accordion.tsx": {
+      "type": "motion-component",
+      "size": 2304,
+      "path": "src/components/motion/accordion.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/page-transition.tsx": {
+      "type": "motion-component",
+      "size": 827,
+      "path": "src/components/motion/page-transition.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/motion-card.tsx": {
+      "type": "motion-component",
+      "size": 1344,
+      "path": "src/components/motion/motion-card.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/tabs.tsx": {
+      "type": "motion-component",
+      "size": 2511,
+      "path": "src/components/motion/tabs.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/skeleton.tsx": {
+      "type": "motion-component",
+      "size": 1086,
+      "path": "src/components/motion/skeleton.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/section-reveal.tsx": {
+      "type": "motion-component",
+      "size": 773,
+      "path": "src/components/motion/section-reveal.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/stepper.tsx": {
+      "type": "motion-component",
+      "size": 2239,
+      "path": "src/components/motion/stepper.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/count-up.tsx": {
+      "type": "motion-component",
+      "size": 2495,
+      "path": "src/components/motion/count-up.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/empty-state.tsx": {
+      "type": "motion-component",
+      "size": 1411,
+      "path": "src/components/motion/empty-state.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/index.ts": {
+      "type": "motion-component",
+      "size": 1064,
+      "path": "src/components/motion/index.ts",
+      "imports_count": 2,
+      "imported_by_count": 1,
+      "impact_score": 1
+    },
+    "src/components/motion/error-state.tsx": {
+      "type": "motion-component",
+      "size": 1464,
+      "path": "src/components/motion/error-state.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/motion-input.tsx": {
+      "type": "motion-component",
+      "size": 1764,
+      "path": "src/components/motion/motion-input.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/motion/motion-link.tsx": {
+      "type": "motion-component",
+      "size": 1050,
+      "path": "src/components/motion/motion-link.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/dashboard/listing-stepper.tsx": {
+      "type": "dashboard-component",
+      "size": 1797,
+      "path": "src/components/dashboard/listing-stepper.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/sell/sell-sections.tsx": {
+      "type": "component",
+      "size": 10510,
+      "path": "src/components/sell/sell-sections.tsx",
+      "imports_count": 1,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/breadcrumb.tsx": {
+      "type": "layout",
+      "size": 1107,
+      "path": "src/components/layout/breadcrumb.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/nav-marketplace.tsx": {
+      "type": "layout",
+      "size": 4047,
+      "path": "src/components/layout/nav-marketplace.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/footer.tsx": {
+      "type": "layout",
+      "size": 6712,
+      "path": "src/components/layout/footer.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/site-header.tsx": {
+      "type": "layout",
+      "size": 4924,
+      "path": "src/components/layout/site-header.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/account-menu.tsx": {
+      "type": "layout",
+      "size": 4306,
+      "path": "src/components/layout/account-menu.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/sidebar.tsx": {
+      "type": "layout",
+      "size": 2825,
+      "path": "src/components/layout/sidebar.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/search-trigger.tsx": {
+      "type": "layout",
+      "size": 4042,
+      "path": "src/components/layout/search-trigger.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/components/layout/auth-shell.tsx": {
+      "type": "layout",
+      "size": 1145,
+      "path": "src/components/layout/auth-shell.tsx",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/types/auction.ts": {
+      "type": "other",
+      "size": 1095,
+      "path": "src/types/auction.ts",
+      "imports_count": 0,
+      "imported_by_count": 1,
+      "impact_score": 1
+    },
+    "src/lib/fonts.ts": {
+      "type": "lib",
+      "size": 819,
+      "path": "src/lib/fonts.ts",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/lib/mock-data.ts": {
+      "type": "lib",
+      "size": 29772,
+      "path": "src/lib/mock-data.ts",
+      "imports_count": 1,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/lib/utils.ts": {
+      "type": "lib",
+      "size": 2088,
+      "path": "src/lib/utils.ts",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/lib/tokens.ts": {
+      "type": "lib",
+      "size": 3259,
+      "path": "src/lib/tokens.ts",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/lib/motion.ts": {
+      "type": "lib",
+      "size": 3261,
+      "path": "src/lib/motion.ts",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    },
+    "src/lib/constants.ts": {
+      "type": "lib",
+      "size": 2551,
+      "path": "src/lib/constants.ts",
+      "imports_count": 0,
+      "imported_by_count": 0,
+      "impact_score": 0
+    }
+  },
+  "edges": [
+    {
+      "source": "src/components/home/trending-carousel.tsx",
+      "target": "src/components/shared/timer.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/trending-carousel.tsx",
+      "target": "src/components/shared/live-badge.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/trending-carousel.tsx",
+      "target": "src/components/shared/product-image.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/market-grid.tsx",
+      "target": "src/components/shared/timer.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/market-grid.tsx",
+      "target": "src/components/shared/product-image.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/market-grid.tsx",
+      "target": "src/components/shared/live-badge.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/hero-products.tsx",
+      "target": "src/components/shared/timer.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/hero-products.tsx",
+      "target": "src/components/shared/live-badge.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/how-it-works.tsx",
+      "target": "src/components/shared/scroll-reveal.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/hero.tsx",
+      "target": "src/components/shared/timer.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/home/hero.tsx",
+      "target": "src/components/shared/live-badge.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/auction/auction-detail.tsx",
+      "target": "src/components/shared/timer.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/auction/auction-detail.tsx",
+      "target": "src/components/shared/live-badge.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/auction/auction-detail.tsx",
+      "target": "src/components/shared/product-image.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/shop/shop-view.tsx",
+      "target": "src/components/shared/live-badge.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/shop/shop-view.tsx",
+      "target": "src/components/shared/timer.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/shop/shop-view.tsx",
+      "target": "src/components/shared/product-image.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/motion/index.ts",
+      "target": "src/components/motion/index.ts",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/motion/index.ts",
+      "target": "src/components/shared/scroll-reveal.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/components/sell/sell-sections.tsx",
+      "target": "src/components/shared/scroll-reveal.tsx",
+      "type": "imports"
+    },
+    {
+      "source": "src/lib/mock-data.ts",
+      "target": "src/types/auction.ts",
+      "type": "imports"
+    }
+  ],
+  "god_files": [
+    {
+      "file": "src/components/shared/live-badge.tsx",
+      "impact": 6
+    },
+    {
+      "file": "src/components/shared/timer.tsx",
+      "impact": 6
+    },
+    {
+      "file": "src/components/shared/product-image.tsx",
+      "impact": 4
+    },
+    {
+      "file": "src/components/shared/scroll-reveal.tsx",
+      "impact": 3
+    },
+    {
+      "file": "src/components/motion/index.ts",
+      "impact": 1
+    },
+    {
+      "file": "src/types/auction.ts",
+      "impact": 1
+    },
+    {
+      "file": "src/app/globals.css",
+      "impact": 0
+    },
+    {
+      "file": "src/app/not-found.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/layout.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/error.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/cart/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/forgot-password/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/checkout/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/shop/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/faq/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/order/[id]/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/account/bids/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/account/wishlist/page.tsx",
+      "impact": 0
+    },
+    {
+      "file": "src/app/account/orders/page.tsx",
+      "impact": 0
+    }
+  ],
+  "stats": {
+    "total_files": 114,
+    "total_edges": 21,
+    "pages": 35,
+    "components": 58,
+    "libs": 6
+  }
+}

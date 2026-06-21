@@ -1,43 +1,106 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  User,
-  MapPin,
-  Lock,
-  Bell,
-  CreditCard,
   AlertTriangle,
+  Bell,
   Camera,
   Check,
-  Plus,
-  Trash2,
+  CreditCard,
   Eye,
   EyeOff,
+  Lock,
+  MapPin,
+  Plus,
   ShieldCheck,
   Smartphone,
+  Trash2,
+  User,
 } from "lucide-react";
 import { AccountShell } from "@/components/account/account-shell";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { PasswordStrengthMeter, getPasswordStrength } from "@/components/auth/password-strength";
 import { ToastProvider, useToast } from "@/components/motion";
-import { dur, ease, fadeUp, reduceMotion } from "@/lib/motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-const SECTIONS = [
-  { id: "profile", label: "Profile Information", icon: User },
-  { id: "addresses", label: "Saved Addresses", icon: MapPin },
-  { id: "password", label: "Change Password", icon: Lock },
+const SETTINGS_SECTIONS = [
+  { id: "profile", label: "Profile", icon: User },
+  { id: "addresses", label: "Addresses", icon: MapPin },
+  { id: "security", label: "Security", icon: Lock },
   { id: "notifications", label: "Notifications", icon: Bell },
-  { id: "payment", label: "Payment Methods", icon: CreditCard },
-  { id: "danger", label: "Danger Zone", icon: AlertTriangle },
+  { id: "payments", label: "Payments", icon: CreditCard },
+  { id: "danger", label: "Account", icon: AlertTriangle },
 ] as const;
 
-const ADDRESSES = [
-  { id: "a1", label: "Home", name: "Roshan Khatri", line: "123 MG Road, Near Central Mall, Fort, Mumbai, Maharashtra — 400001", phone: "+91 98765 43210", isDefault: true },
-  { id: "a2", label: "Work", name: "Roshan Khatri", line: "42 Hitech City, Madhapur, Hyderabad, Telangana — 500081", phone: "+91 98765 43210", isDefault: false },
+type SettingsSection = (typeof SETTINGS_SECTIONS)[number]["id"];
+
+type Address = {
+  id: string;
+  label: string;
+  name: string;
+  line1: string;
+  line2: string;
+  city: string;
+  state: string;
+  pin: string;
+  phone: string;
+  isDefault: boolean;
+};
+
+type PaymentMethod = {
+  id: string;
+  type: "card" | "upi";
+  label: string;
+  detail: string;
+  meta: string;
+  isDefault: boolean;
+};
+
+const INITIAL_ADDRESSES: Address[] = [
+  {
+    id: "a1",
+    label: "Home",
+    name: "Roshan Khatri",
+    line1: "123 MG Road, Near Central Mall",
+    line2: "Fort",
+    city: "Mumbai",
+    state: "Maharashtra",
+    pin: "400001",
+    phone: "9876543210",
+    isDefault: true,
+  },
+  {
+    id: "a2",
+    label: "Work",
+    name: "Roshan Khatri",
+    line1: "42 Hitech City",
+    line2: "Madhapur",
+    city: "Hyderabad",
+    state: "Telangana",
+    pin: "500081",
+    phone: "9876543210",
+    isDefault: false,
+  },
+];
+
+const INITIAL_PAYMENTS: PaymentMethod[] = [
+  {
+    id: "p1",
+    type: "card",
+    label: "HDFC Bank Credit Card",
+    detail: "•••• 4321",
+    meta: "Expires 12/28",
+    isDefault: true,
+  },
+  {
+    id: "p2",
+    type: "upi",
+    label: "UPI",
+    detail: "roshan@okhdfc",
+    meta: "Verified",
+    isDefault: false,
+  },
 ];
 
 export default function ProfilePage() {
@@ -49,7 +112,8 @@ export default function ProfilePage() {
 }
 
 function ProfilePageInner() {
-  const [tab, setTab] = useState<(typeof SECTIONS)[number]["id"]>("profile");
+  const [section, setSection] = useState<SettingsSection>("profile");
+
   return (
     <AccountShell
       title="Account Settings"
@@ -58,349 +122,787 @@ function ProfilePageInner() {
         { label: "Account" },
         { label: "Profile" },
       ]}
-      user={{ name: "Roshan K", email: "roshan@example.com" }}
     >
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr]">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
-          <nav className="rounded-2xl border border-line bg-white p-2">
-            {SECTIONS.map((s) => {
-              const Icon = s.icon;
-              const active = tab === s.id;
+      <div className="space-y-6">
+        <AccountOverview />
+
+        <div className="overflow-x-auto rounded-hype-lg border border-line bg-white p-1.5 shadow-sm">
+          <div className="flex min-w-max gap-1" role="tablist" aria-label="Account settings sections">
+            {SETTINGS_SECTIONS.map((item) => {
+              const Icon = item.icon;
+              const active = section === item.id;
+
               return (
                 <button
-                  key={s.id}
-                  onClick={() => setTab(s.id)}
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={`settings-${item.id}`}
+                  onClick={() => setSection(item.id)}
                   className={cn(
-                    "relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium transition-colors",
-                    active ? "text-white" : "text-muted hover:bg-cream-2 hover:text-ink",
+                    "inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40",
+                    active
+                      ? "bg-ink text-white"
+                      : "text-muted hover:bg-cream-2 hover:text-ink",
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="profile-tab-bg"
-                      className="absolute inset-0 rounded-xl bg-ink"
-                      transition={reduceMotion({ type: "spring", stiffness: 380, damping: 30 })}
-                    />
-                  )}
-                  <Icon className="relative z-10 h-5 w-5" />
-                  <span className="relative z-10">{s.label}</span>
+                  <Icon className="h-4 w-4" aria-hidden />
+                  {item.label}
                 </button>
               );
             })}
-          </nav>
-        </aside>
+          </div>
+        </div>
 
-        <div className="min-w-0">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={tab}
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              exit={{ opacity: 0, y: -8 }}
-              transition={reduceMotion({ duration: dur.base, ease: ease.out })}
-            >
-              {tab === "profile" && <ProfileSection />}
-              {tab === "addresses" && <AddressesSection />}
-              {tab === "password" && <PasswordSection />}
-              {tab === "notifications" && <NotificationsSection />}
-              {tab === "payment" && <PaymentSection />}
-              {tab === "danger" && <DangerSection />}
-            </motion.div>
-          </AnimatePresence>
+        <div id={`settings-${section}`} role="tabpanel">
+          {section === "profile" && <ProfileSection />}
+          {section === "addresses" && <AddressesSection />}
+          {section === "security" && <SecuritySection />}
+          {section === "notifications" && <NotificationsSection />}
+          {section === "payments" && <PaymentsSection />}
+          {section === "danger" && <DangerSection />}
         </div>
       </div>
     </AccountShell>
   );
 }
 
-function Card({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
+function AccountOverview() {
   return (
-    <motion.div
-      variants={fadeUp}
-      className="rounded-[20px] border border-line bg-white p-8"
-    >
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-disp text-[20px] font-extrabold tracking-tighter2 text-ink">{title}</h2>
-        {action}
+    <section className="rounded-hype-lg border border-line bg-white p-5 shadow-sm md:p-6">
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-4">
+          <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-ink text-xl font-extrabold text-white">
+            RK
+            <button
+              type="button"
+              className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gold text-ink transition-transform active:scale-[0.97]"
+              aria-label="Upload profile photo"
+            >
+              <Camera className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-disp text-xl font-extrabold tracking-tight text-ink">
+                Roshan Khatri
+              </h2>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-subtle px-2.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-success">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+                Verified
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-muted">roshan@example.com · +91 98765 43210</p>
+            <p className="mt-1 text-sm text-muted">Member since January 2026</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line text-center">
+          <AccountMetric label="Orders" value="12" />
+          <AccountMetric label="Bids" value="28" />
+          <AccountMetric label="Saved" value="16" />
+        </div>
       </div>
-      {children}
-    </motion.div>
+    </section>
   );
 }
 
 function ProfileSection() {
   const toast = useToast();
+  const [phone, setPhone] = useState("9876543210");
+
   return (
-    <Card title="Profile Information">
-      <div className="mb-8 flex flex-col items-center gap-3 text-center">
-        <motion.div
-          className="relative"
-          whileHover={{ scale: 1.05 }}
-          transition={reduceMotion({ type: "spring", stiffness: 380, damping: 20 })}
-        >
-          <div className="flex h-[100px] w-[100px] items-center justify-center rounded-full bg-sand text-[36px] font-extrabold text-ink">RK</div>
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => toast("Photo upload coming soon", "info")}
-            className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white shadow-md"
-            aria-label="Upload avatar"
-          >
-            <Camera className="h-4 w-4" />
-          </motion.button>
-        </motion.div>
-        <p className="text-[13px] text-muted">Click to upload new photo</p>
-      </div>
+    <SettingsCard
+      title="Personal information"
+      description="Keep your profile details accurate for invoices, shipping, and auction verification."
+    >
+      <form
+        className="space-y-6"
+        onSubmit={(event) => {
+          event.preventDefault();
+          toast("Profile details saved", "success");
+        }}
+      >
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <FormField label="Full name" htmlFor="name">
+            <Input id="name" name="name" autoComplete="name" defaultValue="Roshan Khatri" required />
+          </FormField>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <Field label="Full Name" id="name"><Input id="name" defaultValue="Roshan Khatri" /></Field>
-        <Field label="Email Address" id="email">
-          <div className="flex gap-2">
-            <Input id="email" defaultValue="roshan@example.com" readOnly />
-            <span className="inline-flex h-11 items-center gap-1.5 rounded-md bg-hype-green px-3 text-[12px] font-bold text-hype-green-ink">
-              <Check className="h-3.5 w-3.5" /> Verified
-            </span>
-          </div>
-        </Field>
-        <Field label="Phone Number" id="phone">
-          <div className="flex gap-2">
-            <div className="flex h-11 w-[60px] flex-none items-center justify-center rounded-md border border-line bg-cream-3 text-[14px] font-semibold text-ink">+91</div>
-            <Input id="phone" defaultValue="98765 43210" />
-            <span className="inline-flex h-11 items-center gap-1.5 rounded-md bg-hype-green px-3 text-[12px] font-bold text-hype-green-ink">
-              <Check className="h-3.5 w-3.5" /> Verified
-            </span>
-          </div>
-        </Field>
-        <Field label="Date of Birth" id="dob"><Input id="dob" type="date" defaultValue="2000-01-15" /></Field>
-        <Field label="Gender" id="gender">
-          <select id="gender" defaultValue="" className="h-11 w-full rounded-md border border-line bg-cream-2 px-4 text-sm text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/10">
-            <option value="" disabled>Select gender</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
-            <option>Prefer not to say</option>
-          </select>
-        </Field>
-      </div>
+          <FormField label="Email address" htmlFor="email" hint="Used for receipts and account recovery.">
+            <div className="flex gap-2">
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                defaultValue="roshan@example.com"
+                readOnly
+                className="bg-cream-3"
+              />
+              <VerifiedBadge />
+            </div>
+          </FormField>
 
-      <div className="mt-8">
-        <Button size="lg" onClick={() => toast("Profile updated", "success")}>Save Changes</Button>
-      </div>
-    </Card>
+          <FormField label="Mobile number" htmlFor="phone" hint="Required for delivery and bid alerts.">
+            <div className="flex gap-2">
+              <span className="inline-flex h-11 w-[58px] flex-none items-center justify-center rounded-md border border-line bg-cream-3 text-sm font-bold text-ink">
+                +91
+              </span>
+              <Input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                value={phone}
+                onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))}
+                pattern="[0-9]{10}"
+                required
+              />
+              <VerifiedBadge />
+            </div>
+          </FormField>
+
+          <FormField label="Date of birth" htmlFor="dob" hint="Used only for eligibility checks.">
+            <Input id="dob" name="dob" type="date" defaultValue="2000-01-15" />
+          </FormField>
+
+          <FormField label="Gender" htmlFor="gender">
+            <select
+              id="gender"
+              name="gender"
+              defaultValue=""
+              className="h-11 w-full rounded-md border border-line/70 bg-cream-2 px-4 text-base text-ink outline-none transition-colors hover:border-line-strong focus:border-gold/40 focus:ring-2 focus:ring-gold/40"
+            >
+              <option value="" disabled>
+                Select gender
+              </option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </FormField>
+        </div>
+
+        <FormActions>
+          <Button type="submit" size="lg">
+            Save Changes
+          </Button>
+        </FormActions>
+      </form>
+    </SettingsCard>
   );
 }
 
 function AddressesSection() {
   const toast = useToast();
+  const [addresses, setAddresses] = useState(INITIAL_ADDRESSES);
+  const [showForm, setShowForm] = useState(false);
+
+  function setDefault(id: string) {
+    setAddresses((items) => items.map((item) => ({ ...item, isDefault: item.id === id })));
+    toast("Default address updated", "success");
+  }
+
+  function removeAddress(id: string) {
+    setAddresses((items) => items.filter((item) => item.id !== id));
+    toast("Address removed", "success");
+  }
+
   return (
-    <Card
-      title="Saved Addresses"
+    <SettingsCard
+      title="Saved addresses"
+      description="Manage delivery addresses used during checkout."
       action={
-        <Button size="sm" className="gap-1.5" onClick={() => toast("Add address form coming soon", "info")}>
-          <Plus className="h-4 w-4" /> Add New
+        <Button type="button" size="sm" onClick={() => setShowForm((value) => !value)}>
+          <Plus className="h-4 w-4" aria-hidden />
+          {showForm ? "Close" : "Add Address"}
         </Button>
       }
     >
-      <div className="space-y-3">
-        {ADDRESSES.map((a, i) => (
-          <motion.div
-            key={a.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduceMotion({ duration: dur.base, ease: ease.out, delay: i * 0.05 })}
-            className="flex items-start gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-ink/30"
-          >
-            <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-cream-3">
-              <MapPin className="h-5 w-5 text-ink" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2">
-                <p className="text-[15px] font-bold text-ink">{a.label}</p>
-                {a.isDefault && (
-                  <span className="rounded bg-ink px-2 py-0.5 text-[11px] font-bold text-white">Default</span>
-                )}
-              </div>
-              <p className="mt-1 text-[14px] font-semibold text-ink">{a.name}</p>
-              <p className="mt-1 text-[14px] text-muted">{a.line}</p>
-              <p className="mt-1 text-[14px] text-muted">{a.phone}</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <button onClick={() => toast("Edit address coming soon", "info")} className="text-[14px] font-semibold text-ink hover:underline">Edit</button>
-              <button onClick={() => toast("Delete address coming soon", "info")} className="text-[14px] font-semibold text-red-500 hover:underline">Delete</button>
-            </div>
-          </motion.div>
-        ))}
+      <div className="space-y-4">
+        {showForm && (
+          <AddressForm
+            onSubmit={(address) => {
+              setAddresses((items) => [
+                ...items.map((item) => ({ ...item, isDefault: address.isDefault ? false : item.isDefault })),
+                address,
+              ]);
+              setShowForm(false);
+              toast("Address added", "success");
+            }}
+          />
+        )}
+
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+          {addresses.map((address) => (
+            <AddressCard
+              key={address.id}
+              address={address}
+              onDefault={() => setDefault(address.id)}
+              onRemove={() => removeAddress(address.id)}
+            />
+          ))}
+        </div>
       </div>
-    </Card>
+    </SettingsCard>
   );
 }
 
-function PasswordSection() {
+function SecuritySection() {
   const toast = useToast();
-  const [pw, setPw] = useState("");
+  const [current, setCurrent] = useState("");
+  const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [show, setShow] = useState(false);
-  const strength = getPasswordStrength(pw);
-  const valid = strength.score === 4 && pw === confirm;
+  const [showPassword, setShowPassword] = useState(false);
+  const strength = getPasswordStrength(password);
+  const canSubmit = current.length >= 8 && strength.score === 4 && password === confirm;
+
   return (
-    <Card title="Change Password">
-      <div className="space-y-5">
-        <Field label="Current Password" id="cur">
-          <Input id="cur" type="password" placeholder="••••••••" autoComplete="current-password" />
-        </Field>
-        <Field label="New Password" id="pw">
-          <div className="relative">
-            <Input id="pw" type={show ? "text" : "password"} value={pw} onChange={(e) => setPw(e.target.value)} placeholder="••••••••" className="pr-12" />
-            <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-ink">
-              {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-            </button>
+    <SettingsCard
+      title="Password and security"
+      description="Use a strong password and keep your account recovery details updated."
+    >
+      <form
+        className="space-y-6"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!canSubmit) return;
+          setCurrent("");
+          setPassword("");
+          setConfirm("");
+          toast("Password updated", "success");
+        }}
+      >
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <FormField label="Current password" htmlFor="current-password">
+            <Input
+              id="current-password"
+              type="password"
+              autoComplete="current-password"
+              value={current}
+              onChange={(event) => setCurrent(event.target.value)}
+              required
+            />
+          </FormField>
+
+          <div className="hidden md:block" />
+
+          <FormField label="New password" htmlFor="new-password">
+            <div className="relative">
+              <Input
+                id="new-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="pr-12"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-cream-3 hover:text-ink"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            <PasswordStrengthMeter password={password} />
+          </FormField>
+
+          <FormField
+            label="Confirm new password"
+            htmlFor="confirm-password"
+            error={confirm && password !== confirm ? "Passwords do not match." : undefined}
+          >
+            <Input
+              id="confirm-password"
+              type="password"
+              autoComplete="new-password"
+              value={confirm}
+              onChange={(event) => setConfirm(event.target.value)}
+              required
+            />
+          </FormField>
+        </div>
+
+        <div className="rounded-md border border-line bg-cream-2 p-4">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="mt-0.5 h-5 w-5 text-success" aria-hidden />
+            <div>
+              <p className="text-sm font-bold text-ink">Two-step verification</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">
+                One-time passwords are sent to your verified mobile number for checkout,
+                bid wins, and sensitive account changes.
+              </p>
+            </div>
           </div>
-          <PasswordStrengthMeter password={pw} />
-        </Field>
-        <Field label="Confirm New Password" id="confirm">
-          <Input id="confirm" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" />
-        </Field>
-      </div>
-      <div className="mt-8">
-        <Button size="lg" disabled={!valid} onClick={() => valid && toast("Password updated", "success")}>Update Password</Button>
-      </div>
-    </Card>
+        </div>
+
+        <FormActions>
+          <Button type="submit" size="lg" disabled={!canSubmit}>
+            Update Password
+          </Button>
+        </FormActions>
+      </form>
+    </SettingsCard>
   );
 }
 
 function NotificationsSection() {
   const toast = useToast();
-  const [prefs, setPrefs] = useState({ orders: true, bids: true, marketing: false, newsletter: false, sms: true });
+  const [prefs, setPrefs] = useState({
+    orders: true,
+    bids: true,
+    priceDrops: true,
+    marketing: false,
+    newsletter: false,
+    sms: true,
+  });
+
+  const items = [
+    { id: "orders", label: "Order updates", desc: "Shipping, delivery, returns, and refund updates." },
+    { id: "bids", label: "Auction activity", desc: "Outbid alerts, auction wins, and payment reminders." },
+    { id: "priceDrops", label: "Price drops", desc: "Saved items, watched lots, and market movement alerts." },
+    { id: "marketing", label: "Promotions", desc: "Campaigns, offers, and limited-time marketplace updates." },
+    { id: "newsletter", label: "Weekly edit", desc: "Curated drops, collecting guides, and culture stories." },
+    { id: "sms", label: "Critical SMS", desc: "High-priority delivery, bid, and security messages." },
+  ];
+
   return (
-    <Card title="Notification Preferences">
-      <div className="divide-y divide-line">
-        {[
-          { id: "orders", label: "Order updates", desc: "Shipping, delivery, and order status changes" },
-          { id: "bids", label: "Bid activity", desc: "Outbid alerts, auction wins, and payment reminders" },
-          { id: "marketing", label: "Marketing & promotions", desc: "Discounts, new arrivals, and special offers" },
-          { id: "newsletter", label: "Weekly newsletter", desc: "Curated drops and sneaker culture stories" },
-          { id: "sms", label: "SMS notifications", desc: "Receive critical updates via SMS" },
-        ].map((n) => (
-          <div key={n.id} className="flex items-center justify-between py-4 first:pt-0 last:pb-0">
-            <div>
-              <p className="text-[15px] font-semibold text-ink">{n.label}</p>
-              <p className="mt-0.5 text-[13px] text-muted">{n.desc}</p>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={prefs[n.id as keyof typeof prefs]}
-              onClick={() => setPrefs((p) => ({ ...p, [n.id]: !p[n.id as keyof typeof prefs] }))}
-              className={cn(
-                "relative h-7 w-12 flex-none rounded-full transition-colors duration-200",
-                prefs[n.id as keyof typeof prefs] ? "bg-ink" : "bg-line",
-              )}
-            >
-              <motion.span
-                className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm"
-                animate={{ x: prefs[n.id as keyof typeof prefs] ? 22 : 2 }}
-                transition={reduceMotion({ type: "spring", stiffness: 500, damping: 30 })}
-              />
-            </button>
-          </div>
-        ))}
-      </div>
-      <div className="mt-6">
-        <Button size="lg" onClick={() => toast("Notification preferences saved", "success")}>Save Preferences</Button>
-      </div>
-    </Card>
+    <SettingsCard
+      title="Notification preferences"
+      description="Choose what HYPE can send you. Critical security and order messages always stay on."
+    >
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          toast("Notification preferences saved", "success");
+        }}
+      >
+        <div className="divide-y divide-line">
+          {items.map((item) => {
+            const checked = prefs[item.id as keyof typeof prefs];
+            return (
+              <label
+                key={item.id}
+                className="flex cursor-pointer items-center justify-between gap-5 py-4 first:pt-0 last:pb-0"
+              >
+                <span>
+                  <span className="block text-base font-semibold text-ink">{item.label}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-muted">{item.desc}</span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() =>
+                    setPrefs((currentPrefs) => ({
+                      ...currentPrefs,
+                      [item.id]: !checked,
+                    }))
+                  }
+                  className="peer sr-only"
+                />
+                <span
+                  className={cn(
+                    "relative h-7 w-12 flex-none rounded-full transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-focus-visible:ring-2 peer-focus-visible:ring-gold/40",
+                    checked ? "bg-ink after:translate-x-5" : "bg-line",
+                  )}
+                  aria-hidden
+                />
+              </label>
+            );
+          })}
+        </div>
+
+        <FormActions>
+          <Button type="submit" size="lg">
+            Save Preferences
+          </Button>
+        </FormActions>
+      </form>
+    </SettingsCard>
   );
 }
 
-function PaymentSection() {
+function PaymentsSection() {
   const toast = useToast();
+  const [methods, setMethods] = useState(INITIAL_PAYMENTS);
+
+  function makeDefault(id: string) {
+    setMethods((items) => items.map((item) => ({ ...item, isDefault: item.id === id })));
+    toast("Default payment method updated", "success");
+  }
+
+  function removeMethod(id: string) {
+    setMethods((items) => items.filter((item) => item.id !== id));
+    toast("Payment method removed", "success");
+  }
+
   return (
-    <Card
-      title="Saved Payment Methods"
+    <SettingsCard
+      title="Payment methods"
+      description="Manage cards and UPI IDs used for checkout and auction settlement."
       action={
-        <Button size="sm" className="gap-1.5" onClick={() => toast("Add card form coming soon", "info")}>
-          <Plus className="h-4 w-4" /> Add Card
+        <Button
+          type="button"
+          size="sm"
+          onClick={() => {
+            const id = `p${Date.now()}`;
+            setMethods((items) => [
+              ...items,
+              {
+                id,
+                type: "upi",
+                label: "New UPI",
+                detail: "buyer@upi",
+                meta: "Pending verification",
+                isDefault: false,
+              },
+            ]);
+            toast("Payment method added for review", "success");
+          }}
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          Add Method
         </Button>
       }
     >
-      <div className="space-y-3">
-        <motion.div
-          whileHover={{ y: -2 }}
-          transition={reduceMotion({ type: "spring", stiffness: 380, damping: 28 })}
-          className="flex items-center gap-4 rounded-2xl border border-line bg-gradient-to-br from-ink to-zinc-800 p-5 text-white"
-        >
-          <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white/10">
-            <CreditCard className="h-5 w-5" />
-          </div>
-          <div className="flex-1">
-            <p className="text-[15px] font-bold">HDFC •••• 4321</p>
-            <p className="mt-1 text-[12px] uppercase tracking-[0.12em] text-white/60">Expires 12/28</p>
-          </div>
-          <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] font-bold">Default</span>
-        </motion.div>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        {methods.map((method) => (
+          <PaymentMethodCard
+            key={method.id}
+            method={method}
+            onDefault={() => makeDefault(method.id)}
+            onRemove={() => removeMethod(method.id)}
+          />
+        ))}
       </div>
-      <div className="mt-6 rounded-2xl bg-cream-3 p-5">
-        <div className="flex items-center gap-3">
-          <Smartphone className="h-5 w-5 text-ink" />
-          <p className="text-[14px] font-bold text-ink">UPI</p>
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-hype-green px-2 py-0.5 text-[11px] font-bold text-hype-green-ink">
-            <ShieldCheck className="h-3 w-3" /> Verified
-          </span>
-        </div>
-        <p className="mt-2 text-[13px] text-muted">Default: roshan@okhdfc</p>
-        <button onClick={() => toast("Change UPI flow coming soon", "info")} className="mt-3 text-[13px] font-semibold text-ink hover:underline">Change UPI ID</button>
-      </div>
-    </Card>
+    </SettingsCard>
   );
 }
 
 function DangerSection() {
   const toast = useToast();
+  const [confirm, setConfirm] = useState("");
+
   return (
-    <Card title="Danger Zone">
-      <div className="space-y-3">
-        <motion.div
-          whileHover={{ scale: 1.005 }}
-          transition={reduceMotion({ duration: dur.fast })}
-          className="flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-50 p-5"
-        >
+    <SettingsCard
+      title="Account controls"
+      description="Deactivate temporarily or request permanent account deletion."
+    >
+      <div className="space-y-4">
+        <div className="flex flex-col gap-4 rounded-md border border-warning/25 bg-warning-subtle p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[15px] font-bold text-ink">Deactivate account</p>
-            <p className="mt-1 text-[13px] text-muted">Hide your profile and listings. You can reactivate any time.</p>
-          </div>
-          <Button variant="outline" size="sm" onClick={() => toast("Deactivate flow coming soon", "info")}>Deactivate</Button>
-        </motion.div>
-        <motion.div
-          whileHover={{ scale: 1.005 }}
-          transition={reduceMotion({ duration: dur.fast })}
-          className="flex items-center justify-between rounded-2xl border border-red-200 bg-red-50 p-5"
-        >
-          <div>
-            <p className="text-[15px] font-bold text-ink">Delete account</p>
-            <p className="mt-1 text-[13px] text-muted">Permanently delete your account and all data. This cannot be undone.</p>
+            <p className="text-base font-bold text-ink">Deactivate account</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">
+              Hide your profile, pause selling activity, and stop non-critical notifications.
+            </p>
           </div>
           <Button
-            size="sm"
-            className="bg-red-600 hover:bg-red-700"
-            onClick={() => toast("Delete confirmation modal coming soon", "error")}
+            type="button"
+            variant="outline"
+            onClick={() => toast("Account deactivation requested", "success")}
           >
-            <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Delete
+            Deactivate
           </Button>
-        </motion.div>
+        </div>
+
+        <div className="rounded-md border border-error/25 bg-error/5 p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div>
+              <p className="text-base font-bold text-ink">Delete account</p>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+                This starts a permanent deletion request. Active orders, open disputes,
+                and auction settlement records must be resolved before deletion.
+              </p>
+            </div>
+            <Button
+              type="button"
+              className="bg-error hover:bg-error/90"
+              disabled={confirm !== "DELETE"}
+              onClick={() => toast("Deletion request submitted", "error")}
+            >
+              <Trash2 className="h-4 w-4" aria-hidden />
+              Request Deletion
+            </Button>
+          </div>
+          <FormField
+            label="Type DELETE to confirm"
+            htmlFor="delete-confirm"
+            className="mt-5 max-w-sm"
+          >
+            <Input
+              id="delete-confirm"
+              value={confirm}
+              onChange={(event) => setConfirm(event.target.value)}
+              placeholder="DELETE"
+            />
+          </FormField>
+        </div>
       </div>
-    </Card>
+    </SettingsCard>
   );
 }
 
-function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
+function SettingsCard({
+  title,
+  description,
+  action,
+  children,
+}: {
+  title: string;
+  description?: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
+    <section className="rounded-hype-lg border border-line bg-white p-5 shadow-sm md:p-8">
+      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div>
+          <h2 className="font-disp text-xl font-extrabold tracking-tight text-ink">{title}</h2>
+          {description && <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>}
+        </div>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function AddressForm({ onSubmit }: { onSubmit: (address: Address) => void }) {
+  const [phone, setPhone] = useState("");
+  const [isDefault, setIsDefault] = useState(false);
+
+  return (
+    <form
+      className="rounded-md border border-line bg-cream-2 p-5"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        onSubmit({
+          id: `a${Date.now()}`,
+          label: String(form.get("label") || "Address"),
+          name: String(form.get("name") || ""),
+          line1: String(form.get("line1") || ""),
+          line2: String(form.get("line2") || ""),
+          city: String(form.get("city") || ""),
+          state: String(form.get("state") || ""),
+          pin: String(form.get("pin") || ""),
+          phone,
+          isDefault,
+        });
+      }}
+    >
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <FormField label="Address label" htmlFor="address-label">
+          <Input id="address-label" name="label" placeholder="Home, Work, Studio" required />
+        </FormField>
+        <FormField label="Recipient name" htmlFor="address-name">
+          <Input id="address-name" name="name" autoComplete="name" required />
+        </FormField>
+        <FormField label="Address line 1" htmlFor="address-line1">
+          <Input id="address-line1" name="line1" autoComplete="address-line1" required />
+        </FormField>
+        <FormField label="Address line 2" htmlFor="address-line2">
+          <Input id="address-line2" name="line2" autoComplete="address-line2" />
+        </FormField>
+        <FormField label="City" htmlFor="address-city">
+          <Input id="address-city" name="city" autoComplete="address-level2" required />
+        </FormField>
+        <FormField label="State" htmlFor="address-state">
+          <Input id="address-state" name="state" autoComplete="address-level1" required />
+        </FormField>
+        <FormField label="PIN code" htmlFor="address-pin">
+          <Input id="address-pin" name="pin" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required />
+        </FormField>
+        <FormField label="Mobile number" htmlFor="address-phone">
+          <Input
+            id="address-phone"
+            inputMode="numeric"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))}
+            pattern="[0-9]{10}"
+            required
+          />
+        </FormField>
+      </div>
+
+      <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm font-semibold text-ink">
+        <input
+          type="checkbox"
+          checked={isDefault}
+          onChange={(event) => setIsDefault(event.target.checked)}
+          className="h-4 w-4 rounded border-line text-ink focus:ring-gold/40"
+        />
+        Use as default delivery address
+      </label>
+
+      <FormActions>
+        <Button type="submit" size="lg">
+          Save Address
+        </Button>
+      </FormActions>
+    </form>
+  );
+}
+
+function AddressCard({
+  address,
+  onDefault,
+  onRemove,
+}: {
+  address: Address;
+  onDefault: () => void;
+  onRemove: () => void;
+}) {
+  return (
+    <article className="rounded-md border border-line bg-cream-2 p-5">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-base font-bold text-ink">{address.label}</h3>
+            {address.isDefault && (
+              <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white">
+                Default
+              </span>
+            )}
+          </div>
+          <p className="mt-3 text-sm font-semibold text-ink">{address.name}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
+            {address.line1}
+            {address.line2 ? `, ${address.line2}` : ""}
+            <br />
+            {address.city}, {address.state} - {address.pin}
+          </p>
+          <p className="mt-1 text-sm text-muted">+91 {address.phone}</p>
+        </div>
+        <MapPin className="h-5 w-5 flex-none text-muted" aria-hidden />
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Button type="button" variant="outline" size="sm" disabled={address.isDefault} onClick={onDefault}>
+          Set Default
+        </Button>
+        <Button type="button" variant="outline" size="sm">
+          Edit
+        </Button>
+        <button
+          type="button"
+          onClick={onRemove}
+          className="inline-flex h-9 items-center rounded-full px-4 text-xs font-bold uppercase tracking-button text-error transition-colors hover:bg-error/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error/30"
+        >
+          Remove
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function PaymentMethodCard({
+  method,
+  onDefault,
+  onRemove,
+}: {
+  method: PaymentMethod;
+  onDefault: () => void;
+  onRemove: () => void;
+}) {
+  const Icon = method.type === "card" ? CreditCard : Smartphone;
+
+  return (
+    <article className="rounded-md border border-line bg-cream-2 p-5">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-ink text-white">
+            <Icon className="h-5 w-5" aria-hidden />
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-base font-bold text-ink">{method.label}</h3>
+              {method.isDefault && (
+                <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white">
+                  Default
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-sm font-semibold text-ink">{method.detail}</p>
+            <p className="mt-1 text-sm text-muted">{method.meta}</p>
+          </div>
+        </div>
+        {method.meta === "Verified" && <VerifiedBadge />}
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Button type="button" variant="outline" size="sm" disabled={method.isDefault} onClick={onDefault}>
+          Set Default
+        </Button>
+        <button
+          type="button"
+          onClick={onRemove}
+          className="inline-flex h-9 items-center rounded-full px-4 text-xs font-bold uppercase tracking-button text-error transition-colors hover:bg-error/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error/30"
+        >
+          Remove
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function FormField({
+  label,
+  htmlFor,
+  hint,
+  error,
+  className,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  hint?: string;
+  error?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-bold uppercase tracking-[0.16em] text-muted">
         {label}
       </label>
       {children}
+      {hint && (
+        <p className="mt-1.5 text-xs leading-relaxed text-muted">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p className="mt-1.5 text-xs font-semibold text-error" aria-live="polite">
+          {error}
+        </p>
+      )}
     </div>
+  );
+}
+
+function FormActions({ children }: { children: React.ReactNode }) {
+  return <div className="flex justify-end border-t border-line pt-6">{children}</div>;
+}
+
+function AccountMetric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="bg-cream-2 px-5 py-3">
+      <p className="font-disp text-xl font-extrabold leading-none text-ink">{value}</p>
+      <p className="mt-1 text-2xs font-bold uppercase tracking-[0.16em] text-muted">{label}</p>
+    </div>
+  );
+}
+
+function VerifiedBadge() {
+  return (
+    <span className="inline-flex h-11 flex-none items-center gap-1.5 rounded-md bg-success-subtle px-3 text-xs font-bold uppercase tracking-[0.12em] text-success">
+      <Check className="h-3.5 w-3.5" aria-hidden />
+      Verified
+    </span>
   );
 }

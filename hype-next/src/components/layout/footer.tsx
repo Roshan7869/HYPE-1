@@ -1,14 +1,13 @@
 "use client";
 
-import { AtSign, Camera, Globe } from "lucide-react";
+import { Camera, AtSign, Globe, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { FOOTER_LINKS } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-[#cdc7bd]">
-      {/* Desktop / tablet (md+): keep the existing 6-col grid */}
-      <div className="hidden gap-12 py-[84px] md:grid md:grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr] md:px-0">
+    <footer className="bg-grain-dark relative overflow-hidden bg-ink text-cream-2/65">
+      <div className="wrap hidden gap-12 py-20 md:grid md:grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr]">
         <FooterBrand />
         <FooterCol title="Market" links={FOOTER_LINKS.market} />
         <FooterCol title="Account" links={FOOTER_LINKS.account} />
@@ -17,70 +16,60 @@ export function Footer() {
         <FooterCol title="Support" links={FOOTER_LINKS.support} />
       </div>
 
-      {/* Mobile: handset-first stacked layout */}
       <div className="md:hidden">
-        {/* Brand row */}
-        <div className="px-5 pt-12 pb-8 text-center">
-          <div className="mb-3 font-disp text-[34px] font-extrabold tracking-tighter2 text-[#efe9df]">
-            HYPE.
+        <div className="px-5 pt-14 pb-8 text-center">
+          <div className="mb-3 flex items-center justify-center gap-2">
+            <span className="font-disp text-3xl tracking-tight text-cream-2">HYPE</span>
+            <span className="relative inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-gold/40">
+              <span className="h-0.5 w-0.5 rounded-full bg-gold" />
+            </span>
           </div>
-          <p className="mb-5 text-[14px] text-[#b7b0a4]">The market decides.</p>
-          <div className="flex justify-center gap-5">
-            <Link href="/about" aria-label="Instagram" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
-              <Camera className="h-4 w-4 text-[#b7b0a4]" />
-            </Link>
-            <Link href="/about" aria-label="Twitter" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
-              <AtSign className="h-4 w-4 text-[#b7b0a4]" />
-            </Link>
-            <Link href="/about" aria-label="YouTube" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
-              <Globe className="h-4 w-4 text-[#b7b0a4]" />
-            </Link>
+          <p className="mb-5 text-sm text-cream-2/45">The market decides.</p>
+          <div className="flex justify-center gap-3">
+            <SocialBtn label="Instagram" icon={<Camera className="h-3.5 w-3.5" />} />
+            <SocialBtn label="Twitter" icon={<AtSign className="h-3.5 w-3.5" />} />
+            <SocialBtn label="YouTube" icon={<Globe className="h-3.5 w-3.5" />} />
           </div>
         </div>
 
-        {/* 2-col link grid */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 px-5 py-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line-light/30 px-5 py-10">
           <FooterCol title="Market" links={FOOTER_LINKS.market} compact />
           <FooterCol title="Account" links={FOOTER_LINKS.account} compact />
           <FooterCol title="Sell" links={FOOTER_LINKS.sell} compact />
           <FooterCol title="Company" links={FOOTER_LINKS.company} compact />
         </div>
 
-        {/* Support full-width */}
-        <div className="border-t border-white/10 px-5 py-8">
+        <div className="border-t border-line-light/30 px-5 py-8">
           <FooterCol title="Support" links={FOOTER_LINKS.support} compact />
         </div>
 
-        {/* Compact bottom action bar */}
-        <div className="border-t border-white/10 px-5 py-6">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8f887d]">
+        <div className="border-t border-line-light/30 px-5 py-6">
+          <p className="mb-3 text-2xs font-semibold uppercase tracking-eyebrow text-cream-2/35">
             Download the app
           </p>
           <div className="flex gap-2">
-            <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#1c1a16] py-2.5 text-[13px] text-[#cdc7bd]">
+            <span className="group/badge relative inline-flex flex-1 items-center justify-center rounded-md border border-line-light/30 bg-line-light/10 py-2.5 text-sm text-cream-2/55">
               App Store
+              <ArrowUpRight className="absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 opacity-0 transition-opacity duration-200 group-hover/badge:opacity-100" strokeWidth={1.8} />
             </span>
-            <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#1c1a16] py-2.5 text-[13px] text-[#cdc7bd]">
+            <span className="group/badge relative inline-flex flex-1 items-center justify-center rounded-md border border-line-light/30 bg-line-light/10 py-2.5 text-sm text-cream-2/55">
               Google Play
+              <ArrowUpRight className="absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 opacity-0 transition-opacity duration-200 group-hover/badge:opacity-100" strokeWidth={1.8} />
             </span>
           </div>
-          <p className="mt-5 text-center text-[12px] text-[#7c756a]">© 2024 HYPE. All rights reserved.</p>
+          <p className="mt-5 text-center text-2xs text-cream-2/25">© 2026 HYPE. All rights reserved.</p>
         </div>
       </div>
 
-      {/* Desktop / tablet bottom bar */}
-      <div className="hidden border-t border-white/10 md:block">
-        <div className="wrap flex flex-col items-start justify-between gap-6 py-6 md:flex-row md:items-center">
-          <div className="text-[13px] uppercase tracking-[0.06em] text-[#8f887d]">
-            Download the app — Coming soon
+      <div className="hidden border-t border-line-light/30 md:block">
+        <div className="wrap flex flex-col items-start justify-between gap-4 py-6 md:flex-row md:items-center">
+          <div className="text-2xs font-semibold uppercase tracking-eyebrow text-cream-2/30">
+            Hand-authenticated in Mumbai & Tokyo
           </div>
-          <div className="flex gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1c1a16] px-4 py-2 text-sm text-[#cdc7bd]">
-              App Store
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1c1a16] px-4 py-2 text-sm text-[#cdc7bd]">
-              Google Play
-            </span>
+          <div className="flex items-center gap-4 text-2xs font-semibold uppercase tracking-eyebrow text-cream-2/30">
+            <span>© 2026 HYPE</span>
+            <span>·</span>
+            <span>All rights reserved</span>
           </div>
         </div>
       </div>
@@ -88,24 +77,40 @@ export function Footer() {
   );
 }
 
+function SocialBtn({ label, icon }: { label: string; icon: React.ReactNode }) {
+  return (
+    <Link
+      href="/about"
+      aria-label={label}
+      className="flex h-9 w-9 items-center justify-center rounded-md border border-line-light/30 text-cream-2/45 transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-line-light-strong hover:text-cream-2 hover:-translate-y-[1px]"
+    >
+      {icon}
+    </Link>
+  );
+}
+
 function FooterBrand() {
   return (
     <div>
-      <div className="mb-[18px] font-disp text-[38px] font-extrabold tracking-tighter2 text-[#efe9df]">
-        HYPE.
+      <div className="mb-5 flex items-center gap-2">
+        <span className="font-disp text-3xl leading-none tracking-tight text-cream-2">
+          HYPE
+        </span>
+        <span className="relative inline-flex h-5 w-5 items-center justify-center rounded-full border border-gold/40">
+          <span className="h-1 w-1 rounded-full bg-gold" />
+        </span>
       </div>
-      <p className="mb-[18px] text-[15px] text-[#b7b0a4]">The market decides.</p>
-      <p className="text-[13px] text-[#7c756a]">© 2024 HYPE. All rights reserved.</p>
-      <div className="mt-6 flex gap-4">
-        <Link href="/about" aria-label="Instagram">
-          <Camera className="h-5 w-5 text-[#b7b0a4] hover:text-white" />
-        </Link>
-        <Link href="/about" aria-label="Twitter">
-          <AtSign className="h-5 w-5 text-[#b7b0a4] hover:text-white" />
-        </Link>
-        <Link href="/about" aria-label="YouTube">
-          <Globe className="h-5 w-5 text-[#b7b0a4] hover:text-white" />
-        </Link>
+      <p className="mb-3 max-w-[280px] text-base leading-relaxed text-cream-2/55">
+        The market decides. India&apos;s auction house for rare sneakers, streetwear,
+        watches, and collectibles.
+      </p>
+      <p className="text-2xs font-semibold uppercase tracking-eyebrow text-cream-2/30">
+        Hand-authenticated · Shipped worldwide
+      </p>
+      <div className="mt-6 flex gap-3">
+        <SocialBtn label="Instagram" icon={<Camera className="h-4 w-4" />} />
+        <SocialBtn label="Twitter" icon={<AtSign className="h-4 w-4" />} />
+        <SocialBtn label="YouTube" icon={<Globe className="h-4 w-4" />} />
       </div>
     </div>
   );
@@ -125,21 +130,21 @@ function FooterCol({
       <h4
         className={
           compact
-            ? "mb-3 font-disp text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#efe9df]"
-            : "mb-6 font-disp text-[20px] font-extrabold tracking-[0.02em] text-[#efe9df]"
+            ? "mb-3 text-2xs font-semibold uppercase tracking-eyebrow text-cream-2/70"
+            : "mb-5 font-disp text-xl tracking-tight text-cream-2"
         }
       >
         {title}
       </h4>
-      <ul className={compact ? "flex flex-col gap-2.5" : "flex flex-col gap-[15px]"}>
+      <ul className={compact ? "flex flex-col gap-2.5" : "flex flex-col gap-3"}>
         {links.map((l) => (
           <li key={l.label}>
             <Link
               href={l.href}
               className={
                 compact
-                  ? "text-[13px] tracking-[0.02em] text-[#b7b0a4] hover:text-white"
-                  : "text-[15px] uppercase tracking-[0.05em] text-[#b7b0a4] hover:text-white"
+                  ? "text-sm text-cream-2/45 transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-cream-2"
+                  : "text-base text-cream-2/45 transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-cream-2"
               }
             >
               {l.label}

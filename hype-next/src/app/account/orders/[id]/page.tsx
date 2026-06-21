@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Download, X, MapPin, CreditCard, HelpCircle, Star, RotateCw } from "lucide-react";
+import { ArrowLeft, Download, X, MapPin, CreditCard, HelpCircle, Star, RotateCw, Calendar } from "lucide-react";
 import { AccountShell } from "@/components/account/account-shell";
 import { StatusTimeline } from "@/components/shared/status-timeline";
-import { cn, formatINR } from "@/lib/utils";
+import { ProductImage } from "@/components/shared/product-image";
+import { SectionReveal } from "@/components/motion";
+import { formatINR } from "@/lib/utils";
 
 const ORDER = {
   id: "ORD-10928",
@@ -13,9 +15,9 @@ const ORDER = {
   time: "2:30 PM",
   status: "Confirmed · Processing" as const,
   items: [
-    { id: "i1", name: "Air Jordan 1 Retro High OG 'Chicago'", variant: "UK 9 · DS/Brand New", qty: 2, price: 24999, gradient: "from-stone-200 to-stone-400", emoji: "👟" },
-    { id: "i2", name: "Yeezy 350 V2 Black", variant: "UK 8 · DS/Brand New", qty: 1, price: 18499, gradient: "from-stone-700 to-stone-900", emoji: "👟" },
-    { id: "i3", name: "Nike Dunk Low Panda", variant: "UK 10 · DS/Brand New", qty: 1, price: 9999, gradient: "from-stone-100 to-stone-300", emoji: "👟" },
+    { id: "i1", name: "Air Jordan 1 Retro High OG 'Chicago'", variant: "UK 9 · DS/Brand New", qty: 2, price: 24999, thumbGradient: "linear-gradient(135deg, #E5DCC9 0%, #FAF7F1 100%)" },
+    { id: "i2", name: "Yeezy 350 V2 Black", variant: "UK 8 · DS/Brand New", qty: 1, price: 18499, thumbGradient: "linear-gradient(135deg, #9A9286 0%, #0A0908 100%)" },
+    { id: "i3", name: "Nike Dunk Low Panda", variant: "UK 10 · DS/Brand New", qty: 1, price: 9999, thumbGradient: "linear-gradient(135deg, #FAF7F1 0%, #E5DCC9 100%)" },
   ],
   shipping: {
     name: "Roshan Khatri",
@@ -42,123 +44,138 @@ export default function OrderDetailPage() {
         { label: "My Orders", href: "/account/orders" },
         { label: id },
       ]}
-      user={{ name: "Roshan K", email: "roshan@example.com" }}
     >
-      <div className="mb-5 flex items-center gap-3 text-[14px] text-muted">
-        <Link href="/account/orders" className="flex items-center gap-1.5 hover:text-ink">
+      <div className="mb-5 flex items-center gap-3 text-base text-muted">
+        <Link href="/account/orders" className="flex items-center gap-1.5 transition-colors hover:text-ink">
           <ArrowLeft className="h-4 w-4" /> Back to Orders
         </Link>
       </div>
 
-      <div className="rounded-[20px] border border-line bg-white p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="font-disp text-[20px] font-extrabold tracking-tighter2 text-ink">Order #{id}</p>
-            <p className="mt-1 text-[14px] text-muted">
-              Placed on 9 June 2026 at 2:30 PM
-            </p>
-            <p className="mt-2 flex items-center gap-2 text-[14px] font-semibold text-ink">
-              <span className="h-2 w-2 rounded-full bg-amber-500" />
-              Processing
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button className="flex h-11 items-center gap-2 rounded-full border-[1.5px] border-ink px-5 text-[14px] font-bold text-ink transition-colors hover:bg-ink hover:text-white">
-              <X className="h-4 w-4" /> Cancel Order
-            </button>
-            <button className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-bold text-white transition-colors hover:bg-black">
-              <MapPin className="h-4 w-4" /> Track Package
-            </button>
-          </div>
-        </div>
-        <button className="mt-4 flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:underline">
-          <Download className="h-4 w-4" /> Download Invoice
-        </button>
-      </div>
-
-      <div className="mt-5 rounded-[20px] border border-line bg-white p-6">
-        <h2 className="mb-6 font-disp text-[18px] font-extrabold tracking-tighter2">Order Status</h2>
-        <StatusTimeline
-          steps={[
-            { label: "Order Placed", time: "9 Jun, 2:30 PM", state: "done" },
-            { label: "Confirmed", time: "9 Jun, 3:15 PM", state: "done" },
-            { label: "Shipped", state: "current" },
-            { label: "Out for Delivery", state: "pending" },
-            { label: "Delivered", state: "pending" },
-          ]}
-        />
-      </div>
-
-      <div className="mt-5 rounded-[20px] border border-line bg-white p-6">
-        <h2 className="mb-5 font-disp text-[18px] font-extrabold tracking-tighter2">Items</h2>
-        <div className="space-y-4">
-          {ORDER.items.map((i) => (
-            <div key={i.id} className="flex items-center gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
-              <div className={cn("flex h-16 w-16 flex-none items-center justify-center rounded-xl bg-gradient-to-br text-3xl", i.gradient)}>
-                {i.emoji}
+      <div className="space-y-5">
+        <SectionReveal delay={0.05}>
+          <div className="rounded-hype-lg border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="font-disp text-lg font-extrabold tracking-tighter text-ink">Order #{id}</p>
+                <p className="mt-1 flex items-center gap-1.5 text-base text-muted">
+                  <Calendar className="h-3.5 w-3.5 flex-none text-ink-dim" strokeWidth={1.6} />
+                  Placed on 9 June 2026 at 2:30 PM
+                </p>
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-warning-subtle px-3 py-1 text-sm font-bold uppercase tracking-wide text-warning">
+                  <span className="h-1.5 w-1.5 rounded-full bg-warning" />
+                  Processing
+                </div>
               </div>
-              <div className="flex-1">
-                <h3 className="text-[15px] font-bold">{i.name}</h3>
-                <p className="text-[13px] text-muted">{i.variant} · Qty: {i.qty}</p>
+              <div className="flex flex-wrap gap-2">
+                <button className="flex h-11 items-center gap-2 rounded-full border-[1.5px] border-ink px-5 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+                  <X className="h-4 w-4" /> Cancel Order
+                </button>
+                <button className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-base font-bold text-white transition-colors hover:bg-black">
+                  <MapPin className="h-4 w-4" /> Track Package
+                </button>
               </div>
-              <span className="text-[15px] font-bold">{formatINR(i.price * i.qty)}</span>
             </div>
-          ))}
-        </div>
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5">
-          <button className="flex h-10 items-center gap-2 rounded-full border border-ink px-4 text-[13px] font-bold text-ink hover:bg-ink hover:text-white">
-            <Star className="h-4 w-4" /> Write Review
-          </button>
-          <button className="flex h-10 items-center gap-2 rounded-full border border-ink px-4 text-[13px] font-bold text-ink hover:bg-ink hover:text-white">
-            <RotateCw className="h-4 w-4" /> Buy Again
-          </button>
-        </div>
-      </div>
+            <button className="mt-4 flex items-center gap-1.5 text-base font-semibold text-ink transition-colors hover:text-ink-muted">
+              <Download className="h-4 w-4" /> Download Invoice
+            </button>
+          </div>
+        </SectionReveal>
 
-      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div className="rounded-[20px] border border-line bg-white p-6">
-          <h2 className="mb-4 font-disp text-[18px] font-extrabold tracking-tighter2">Shipping Address</h2>
-          <p className="text-[15px] font-bold">{ORDER.shipping.name}</p>
-          <p className="mt-1 text-[14px] text-muted">{ORDER.shipping.line1}</p>
-          <p className="text-[14px] text-muted">{ORDER.shipping.city}</p>
-          <p className="mt-2 text-[14px] text-muted">{ORDER.shipping.phone}</p>
-        </div>
-        <div className="rounded-[20px] border border-line bg-white p-6">
-          <h2 className="mb-4 flex items-center gap-2 font-disp text-[18px] font-extrabold tracking-tighter2">
-            <CreditCard className="h-5 w-5" /> Payment Info
-          </h2>
-          <p className="text-[15px] font-bold">{ORDER.payment}</p>
-          <dl className="mt-4 space-y-2 text-[14px]">
-            <Row label="Subtotal" value={formatINR(subtotal)} />
-            <Row label="Shipping" value="Free" />
-            <Row label="Taxes (GST)" value={formatINR(taxes)} />
-            <div className="my-2 h-px bg-line" />
-            <div className="flex items-center justify-between">
-              <dt className="font-bold text-ink">Total</dt>
-              <dd className="font-disp text-[20px] font-extrabold">{formatINR(total)}</dd>
+        <SectionReveal delay={0.08}>
+          <div className="rounded-hype-lg border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+            <h2 className="mb-6 font-disp text-lg font-extrabold tracking-tighter">Order Status</h2>
+            <StatusTimeline
+              steps={[
+                { label: "Order Placed", time: "9 Jun, 2:30 PM", state: "done" },
+                { label: "Confirmed", time: "9 Jun, 3:15 PM", state: "done" },
+                { label: "Shipped", state: "current" },
+                { label: "Out for Delivery", state: "pending" },
+                { label: "Delivered", state: "pending" },
+              ]}
+            />
+          </div>
+        </SectionReveal>
+
+        <SectionReveal delay={0.11}>
+          <div className="rounded-hype-lg border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+            <h2 className="mb-5 font-disp text-lg font-extrabold tracking-tighter">Items</h2>
+            <div className="space-y-4">
+              {ORDER.items.map((i) => (
+                <div key={i.id} className="flex items-center gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
+                  <ProductImage
+                    gradient={i.thumbGradient}
+                    aspect="1/1"
+                    rounded={false}
+                    className="h-16 w-16 flex-none rounded-xl"
+                  />
+                  <div className="flex-1">
+                    <h3 className="text-base font-bold">{i.name}</h3>
+                    <p className="text-sm text-muted">{i.variant} · Qty: {i.qty}</p>
+                  </div>
+                  <span className="text-base font-bold">{formatINR(i.price * i.qty)}</span>
+                </div>
+              ))}
             </div>
-          </dl>
-        </div>
-      </div>
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5">
+              <button className="flex h-10 items-center gap-2 rounded-full border border-ink px-4 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+                <Star className="h-4 w-4" /> Write Review
+              </button>
+              <button className="flex h-10 items-center gap-2 rounded-full border border-ink px-4 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+                <RotateCw className="h-4 w-4" /> Buy Again
+              </button>
+            </div>
+          </div>
+        </SectionReveal>
 
-      <div className="mt-5 rounded-[20px] border border-line bg-white p-6">
-        <h2 className="mb-3 flex items-center gap-2 font-disp text-[18px] font-extrabold tracking-tighter2">
-          <HelpCircle className="h-5 w-5" /> Need Help?
-        </h2>
-        <p className="text-[14px] text-muted">
-          Our support team is here 9 AM – 9 PM IST, every day.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/contact" className="rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-white hover:bg-black">
-            Contact Support
-          </Link>
-          <Link href="/faq" className="rounded-full border border-ink px-5 py-2.5 text-[13px] font-bold text-ink hover:bg-ink hover:text-white">
-            FAQ
-          </Link>
-          <Link href="/faq" className="rounded-full border border-ink px-5 py-2.5 text-[13px] font-bold text-ink hover:bg-ink hover:text-white">
-            Return Policy
-          </Link>
-        </div>
+        <SectionReveal delay={0.14}>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="rounded-hype-lg border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+              <h2 className="mb-4 font-disp text-lg font-extrabold tracking-tighter">Shipping Address</h2>
+              <p className="text-base font-bold">{ORDER.shipping.name}</p>
+              <p className="mt-1 text-base text-muted">{ORDER.shipping.line1}</p>
+              <p className="text-base text-muted">{ORDER.shipping.city}</p>
+              <p className="mt-2 text-base text-muted">{ORDER.shipping.phone}</p>
+            </div>
+            <div className="rounded-hype-lg border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+              <h2 className="mb-4 flex items-center gap-2 font-disp text-lg font-extrabold tracking-tighter">
+                <CreditCard className="h-5 w-5" /> Payment Info
+              </h2>
+              <p className="text-base font-bold">{ORDER.payment}</p>
+              <dl className="mt-4 space-y-2 text-base">
+                <Row label="Subtotal" value={formatINR(subtotal)} />
+                <Row label="Shipping" value="Free" />
+                <Row label="Taxes (GST)" value={formatINR(taxes)} />
+                <div className="my-2 h-px bg-line" />
+                <div className="flex items-center justify-between">
+                  <dt className="font-bold text-ink">Total</dt>
+                  <dd className="font-disp text-lg font-extrabold">{formatINR(total)}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </SectionReveal>
+
+        <SectionReveal delay={0.17}>
+          <div className="rounded-hype-lg border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+            <h2 className="mb-3 flex items-center gap-2 font-disp text-lg font-extrabold tracking-tighter">
+              <HelpCircle className="h-5 w-5" /> Need Help?
+            </h2>
+            <p className="text-base text-muted">
+              Our support team is here 9 AM – 9 PM IST, every day.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href="/contact" className="rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-black">
+                Contact Support
+              </Link>
+              <Link href="/faq" className="rounded-full border border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+                FAQ
+              </Link>
+              <Link href="/faq" className="rounded-full border border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+                Return Policy
+              </Link>
+            </div>
+          </div>
+        </SectionReveal>
       </div>
     </AccountShell>
   );

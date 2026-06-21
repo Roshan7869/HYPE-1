@@ -36,8 +36,11 @@ export function CountUp({
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
+  const [mounted, setMounted] = useState(false);
   const [value, setValue] = useState(to);
   const hasAnimated = useRef(false);
+
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     if (triggerOnView && !inView) return;
@@ -61,6 +64,18 @@ export function CountUp({
   }, [inView, from, to, duration, triggerOnView]);
 
   const display = format ? format(value) : Math.round(value).toLocaleString("en-IN");
+
+  // SSR + first client paint: show raw number to avoid hydration mismatch
+  // from locale-dependent formatting differences between Node and browser.
+  if (!mounted) {
+    return (
+      <span ref={ref} className={cn("tabular-nums", className)}>
+        {prefix}
+        {Math.round(to)}
+        {suffix}
+      </span>
+    );
+  }
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>

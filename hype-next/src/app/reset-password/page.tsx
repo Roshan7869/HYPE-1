@@ -5,32 +5,43 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, EyeOff, ArrowLeft, CheckCircle2, AlertTriangle, KeyRound } from "lucide-react";
-import { AuthShell } from "@/components/layout/auth-shell";
+import { SiteHeader } from "@/components/layout/site-header";
+import { Footer } from "@/components/layout/footer";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AuthCard, AuthField } from "@/components/auth";
 import { PasswordStrengthMeter } from "@/components/auth/password-strength";
 import { dur, ease, fadeUp, modalContent, reduceMotion, stagger } from "@/lib/motion";
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<ResetShell><ResetSkeleton /></ResetShell>}>
-      <ResetPasswordInner />
-    </Suspense>
-  );
-}
+    <div className="page bg-sand">
+      <SiteHeader />
+      <Breadcrumb
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Login", href: "/login" },
+          { label: "Reset password" },
+        ]}
+      />
 
-function ResetShell({ children }: { children: React.ReactNode }) {
-  return (
-    <AuthShell>
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        className="mx-auto w-full max-w-[420px] rounded-3xl border border-line bg-white px-10 py-12"
-      >
-        {children}
-      </motion.div>
-    </AuthShell>
+      <main className="flex-1 py-10 md:py-16">
+        <div className="wrap">
+          <Suspense
+            fallback={
+              <AuthCard className="max-w-[460px]">
+                <ResetSkeleton />
+              </AuthCard>
+            }
+          >
+            <ResetPasswordInner />
+          </Suspense>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
 
@@ -42,7 +53,7 @@ function ResetSkeleton() {
         animate={{ rotate: 360 }}
         transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
       />
-      <p className="mt-4 text-[14px]">Loading…</p>
+      <p className="mt-4 text-base">Loading…</p>
     </div>
   );
 }
@@ -77,8 +88,8 @@ function ResetPasswordInner() {
   }
 
   return (
-    <ResetShell>
-      <AnimatePresence mode="wait">
+    <AuthCard className="max-w-[460px]">
+      <AnimatePresence mode="wait" initial={false}>
         {tokenState === null && (
           <motion.div
             key="loading"
@@ -91,9 +102,13 @@ function ResetPasswordInner() {
             <motion.div
               className="h-10 w-10 rounded-full border-2 border-line border-t-ink"
               animate={{ rotate: 360 }}
-              transition={reduceMotion({ duration: 0.9, repeat: Infinity, ease: "linear" })}
+              transition={reduceMotion({
+                duration: 0.9,
+                repeat: Infinity,
+                ease: "linear",
+              })}
             />
-            <p className="mt-4 text-[14px]">Verifying reset link...</p>
+            <p className="mt-4 text-base">Verifying reset link...</p>
           </motion.div>
         )}
 
@@ -114,16 +129,17 @@ function ResetPasswordInner() {
               >
                 <AlertTriangle className="h-7 w-7" strokeWidth={1.5} />
               </motion.div>
-              <h1 className="mt-6 font-disp text-[26px] font-extrabold tracking-tighter2 text-ink">
+              <h1 className="mt-6 font-disp text-2xl font-extrabold tracking-tighter text-ink">
                 Link Expired or Invalid
               </h1>
-              <p className="mt-2 max-w-[320px] text-[15px] leading-[1.5] text-muted">
-                This password reset link has expired or already been used. Please request a new one.
+              <p className="mt-2 max-w-[320px] text-base leading-[1.5] text-muted">
+                This password reset link has expired or already been used. Please
+                request a new one.
               </p>
             </div>
             <Link
               href="/forgot-password"
-              className="mt-8 flex h-[52px] w-full items-center justify-center rounded-full bg-ink text-[15px] font-bold text-white transition-all duration-200 hover:scale-[1.01] hover:bg-black"
+              className="mt-8 flex h-[52px] w-full items-center justify-center rounded-full bg-ink text-base font-bold text-white transition-all duration-200 hover:scale-[1.01] hover:bg-black"
             >
               Request New Link
             </Link>
@@ -145,17 +161,16 @@ function ResetPasswordInner() {
               >
                 <KeyRound className="h-6 w-6 text-ink" />
               </motion.div>
-              <h1 className="mt-6 font-disp text-[26px] font-extrabold tracking-tighter2 text-ink">
+              <h1 className="mt-6 font-disp text-2xl font-extrabold tracking-tighter text-ink">
                 Reset Your Password
               </h1>
-              <p className="mt-2 text-[15px] text-muted">Create a new password for your account.</p>
+              <p className="mt-2 text-base text-muted">
+                Create a new password for your account.
+              </p>
             </motion.div>
 
             <form onSubmit={onSubmit} className="mt-8 space-y-5">
-              <motion.div variants={fadeUp}>
-                <label htmlFor="pw" className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
-                  New Password
-                </label>
+              <AuthField id="pw" label="New Password">
                 <div className="relative">
                   <Input
                     id="pw"
@@ -177,12 +192,9 @@ function ResetPasswordInner() {
                   </button>
                 </div>
                 <PasswordStrengthMeter password={pw} />
-              </motion.div>
+              </AuthField>
 
-              <motion.div variants={fadeUp}>
-                <label htmlFor="confirm" className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
-                  Confirm New Password
-                </label>
+              <AuthField id="confirm" label="Confirm New Password">
                 <div className="relative">
                   <Input
                     id="confirm"
@@ -203,13 +215,13 @@ function ResetPasswordInner() {
                     {showConfirm ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
                 </div>
-              </motion.div>
+              </AuthField>
 
               <motion.div variants={fadeUp}>
                 <Button
                   type="submit"
                   size="lg"
-                  className="h-[52px] w-full text-[15px]"
+                  className="h-[52px] w-full text-base"
                   disabled={loading || pw.length < 8 || pw !== confirm}
                 >
                   {loading ? "Resetting..." : "Reset Password"}
@@ -220,7 +232,7 @@ function ResetPasswordInner() {
             <motion.div variants={fadeUp}>
               <Link
                 href="/login"
-                className="mt-6 flex items-center justify-center gap-2 text-[15px] font-semibold text-ink hover:underline"
+                className="mt-6 flex items-center justify-center gap-2 text-base font-semibold text-ink hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" /> Back to Login
               </Link>
@@ -240,26 +252,31 @@ function ResetPasswordInner() {
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={reduceMotion({ type: "spring", stiffness: 260, damping: 18 })}
+              transition={reduceMotion({
+                type: "spring",
+                stiffness: 260,
+                damping: 18,
+              })}
               className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600"
             >
               <CheckCircle2 className="h-8 w-8" strokeWidth={1.5} />
             </motion.div>
-            <h1 className="mt-6 font-disp text-[26px] font-extrabold tracking-tighter2 text-ink">
+            <h1 className="mt-6 font-disp text-2xl font-extrabold tracking-tighter text-ink">
               Password Reset Successful
             </h1>
-            <p className="mt-2 text-[15px] leading-[1.5] text-muted">
-              Your password has been updated. You can now log in with your new password.
+            <p className="mt-2 text-base leading-[1.5] text-muted">
+              Your password has been updated. You can now log in with your new
+              password.
             </p>
             <Link
               href="/login"
-              className="mt-8 flex h-[52px] w-full items-center justify-center rounded-full bg-ink text-[15px] font-bold text-white transition-all duration-200 hover:scale-[1.01] hover:bg-black"
+              className="mt-8 flex h-[52px] w-full items-center justify-center rounded-full bg-ink text-base font-bold text-white transition-all duration-200 hover:scale-[1.01] hover:bg-black"
             >
               Go to Login
             </Link>
           </motion.div>
         )}
       </AnimatePresence>
-    </ResetShell>
+    </AuthCard>
   );
 }

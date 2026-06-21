@@ -4,7 +4,7 @@ export function AuthNavbar() {
   return (
     <header className="bg-transparent">
       <div className="wrap flex h-20 items-center">
-        <Link href="/" className="font-disp text-[28px] font-extrabold tracking-tighter2 text-ink">
+        <Link href="/" className="font-disp text-hero font-bold tracking-tight text-ink">
           HYPE.
         </Link>
       </div>
@@ -15,7 +15,7 @@ export function AuthNavbar() {
 export function AuthFooter() {
   return (
     <footer className="mt-auto py-8">
-      <div className="wrap flex flex-col items-center gap-2 text-[13px] text-muted md:flex-row md:justify-center md:gap-3">
+      <div className="wrap flex flex-col items-center gap-2 text-sm text-muted md:flex-row md:justify-center md:gap-3">
         <Link href="/terms" className="hover:text-ink">
           Terms of Service
         </Link>

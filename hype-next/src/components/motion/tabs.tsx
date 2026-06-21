@@ -56,7 +56,7 @@ export function Tabs({
               aria-selected={selected}
               onClick={() => handle(t.id)}
               className={cn(
-                "relative px-4 py-2 text-[13px] font-semibold transition-colors",
+                "relative px-4 py-2 text-sm font-semibold transition-colors",
                 selected ? "text-ink" : "text-muted hover:text-ink",
                 variant === "underline" && "pb-3",
               )}

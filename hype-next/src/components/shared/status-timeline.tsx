@@ -36,8 +36,8 @@ export function StatusTimeline({ steps }: { steps: TimelineStep[] }) {
               {s.state === "done" && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
               {s.state === "current" && <span className="h-2 w-2 rounded-full bg-ink" />}
             </div>
-            <p className="mt-3 text-center text-[13px] font-semibold text-ink">{s.label}</p>
-            {s.time && <p className="mt-1 text-center text-[12px] text-muted">{s.time}</p>}
+            <p className="mt-3 text-center text-sm font-semibold text-ink">{s.label}</p>
+            {s.time && <p className="mt-1 text-center text-sm text-muted">{s.time}</p>}
           </div>
         ))}
       </div>

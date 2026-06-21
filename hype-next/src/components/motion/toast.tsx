@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
 import { slideInRight } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -25,10 +25,11 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 /** Wrap your app in <ToastProvider> to enable the useToast hook. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(0);
 
   const toast = useCallback<ToastContextValue["toast"]>(
     (message, variant = "info", duration = 3000) => {
-      const id = Date.now() + Math.random();
+      const id = ++nextId.current;
       setToasts((prev) => [...prev, { id, message, variant, duration }]);
       if (duration > 0) {
         setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), duration);
@@ -41,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={{ toast }}>
       {children}
       <div className="pointer-events-none fixed right-4 top-4 z-[200] flex w-full max-w-sm flex-col gap-2">
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {toasts.map((t) => (
             <motion.div
               key={t.id}
@@ -59,9 +60,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               role="status"
             >
               {t.variant === "success" && <CheckCircle2 className="h-5 w-5 text-emerald-600" />}
-              {t.variant === "error" && <AlertCircle className="h-5 w-5 text-red-600" />}
+              {t.variant === "error" && <AlertCircle className="h-5 w-5 text-error" />}
               {t.variant === "info" && <Info className="h-5 w-5 text-muted" />}
-              <p className="flex-1 text-[14px] text-ink">{t.message}</p>
+              <p className="flex-1 text-base text-ink">{t.message}</p>
               <button
                 aria-label="Dismiss"
                 onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
@@ -81,8 +82,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 export function useToast(): ToastContextValue["toast"] {
   const ctx = useContext(ToastContext);
   if (!ctx) {
-    // Safe fallback: log to console if no provider mounted.
-    return (msg) => console.log("[toast]", msg);
+    return () => {};
   }
   return ctx.toast;
 }

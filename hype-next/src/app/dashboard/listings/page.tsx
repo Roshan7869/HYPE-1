@@ -22,8 +22,11 @@ import {
   Clock,
   CheckCircle2,
   ChevronDown,
+  Zap,
 } from "lucide-react";
 import { fadeUp, stagger, reduceMotion } from "@/lib/motion";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
+import { SectionReveal, EmptyState } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 const TABS = ["Active", "Drafts", "Paused", "Sold"] as const;
@@ -57,7 +60,7 @@ const LISTINGS: Listing[] = [
     likes: 89,
     views: 1240,
     bids: 12,
-    hue: "from-red-200 to-red-400",
+    hue: "from-cream-3 to-cream-2",
     postedOn: "Aug 4, 2026",
     endDate: "Aug 16, 4:00 PM",
     lastAction: "3 new bids in last hour",
@@ -72,7 +75,7 @@ const LISTINGS: Listing[] = [
     likes: 42,
     views: 540,
     bids: 0,
-    hue: "from-yellow-200 to-amber-400",
+    hue: "from-gold/10 to-gold/20",
     postedOn: "Aug 6, 2026",
     lastAction: "Listed 2 days ago",
   },
@@ -86,7 +89,7 @@ const LISTINGS: Listing[] = [
     likes: 0,
     views: 0,
     bids: 0,
-    hue: "from-stone-300 to-stone-500",
+    hue: "from-cream-3 to-cream-2",
     postedOn: "Draft",
     lastAction: "Photos uploaded 2h ago",
   },
@@ -100,7 +103,7 @@ const LISTINGS: Listing[] = [
     likes: 28,
     views: 312,
     bids: 0,
-    hue: "from-lime-200 to-lime-400",
+    hue: "from-cream-3 to-gold/10",
     postedOn: "Jul 28, 2026",
     lastAction: "Paused on Aug 9",
   },
@@ -114,7 +117,7 @@ const LISTINGS: Listing[] = [
     likes: 0,
     views: 890,
     bids: 24,
-    hue: "from-orange-200 to-orange-400",
+    hue: "from-cream-3 to-gold/10",
     postedOn: "Jul 12, 2026",
     endDate: "Jul 20, 2026",
     lastAction: "Sold to Sneha K.",
@@ -129,7 +132,7 @@ const LISTINGS: Listing[] = [
     likes: 11,
     views: 187,
     bids: 0,
-    hue: "from-emerald-200 to-emerald-400",
+    hue: "from-cream-3 to-cream-2",
     postedOn: "Aug 7, 2026",
     lastAction: "Listed 1 day ago",
   },
@@ -163,29 +166,49 @@ export default function DashboardListingsPage() {
 
   return (
     <div>
+      <Breadcrumb
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Dashboard", href: "/dashboard/orders" },
+          { label: "My Listings" },
+        ]}
+      />
+      <div className="px-6 md:px-8">
       <div className="flex items-start justify-between gap-4">
         <div className="dash-head">
-          <h1 className="font-disp text-[48px] font-extrabold leading-[1.02] tracking-tighter2">
+          <h1 className="font-disp text-display font-extrabold leading-[1.02] tracking-tighter">
             My Listings
           </h1>
-          <p className="mt-2 text-[18px] text-muted">Manage your active, draft, and sold listings.</p>
+          <p className="mt-2 text-lg text-muted">Manage your active, draft, and sold listings.</p>
         </div>
         <a
           href="/dashboard/listings/new"
-          className="mt-1 inline-flex h-12 flex-none items-center gap-2 rounded-full bg-ink px-6 text-[14px] font-bold text-white hover:bg-black"
+          className="mt-1 inline-flex h-12 flex-none items-center gap-2 rounded-full bg-ink px-6 text-base font-bold text-white hover:bg-black"
         >
           <Plus className="h-4 w-4" /> New Listing
         </a>
       </div>
 
+      {/* Additive: Fast-track option (B7 — collapsed listing wizard) */}
+      <a
+        href="/dashboard/listings/new/all-in-one"
+        className="group mt-3 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/[0.08] px-4 py-2 text-sm font-semibold text-gold-dark transition-colors hover:bg-gold/[0.14]"
+      >
+        <Zap className="h-3.5 w-3.5" />
+        List in one go
+        <span className="ml-1 text-2xs uppercase tracking-eyebrow text-gold-dark/70 group-hover:text-gold-dark">
+          Fast-track
+        </span>
+      </a>
+
       <LayoutGroup id="dash-listings-tabs">
-        <div className="mt-5 mb-5.5 flex flex-wrap items-center gap-3">
+        <div className="mt-5 mb-6 flex flex-wrap items-center gap-3">
           {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={cn(
-                "relative flex items-center gap-2 rounded-full px-[22px] py-2.5 text-[14px] font-semibold transition-colors",
+                "relative flex items-center gap-2 rounded-full px-[22px] py-2.5 text-base font-semibold transition-colors",
                 tab === t ? "text-white" : "bg-transparent text-muted hover:text-ink",
               )}
             >
@@ -199,7 +222,7 @@ export default function DashboardListingsPage() {
               <span className="relative z-10">{t}</span>
               <span
                 className={cn(
-                  "relative z-10 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold",
+                  "relative z-10 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs font-bold",
                   tab === t ? "bg-white/15 text-white" : "bg-cream-2 text-muted",
                 )}
               >
@@ -209,14 +232,14 @@ export default function DashboardListingsPage() {
           ))}
 
         <div className="ml-auto flex items-center gap-3">
-          <div className="hidden items-center gap-2 rounded-[12px] border border-line bg-white px-3.5 py-2.5 text-[14px] md:flex">
+          <div className="hidden items-center gap-2 rounded-[12px] border border-line bg-white px-3.5 py-2.5 text-base md:flex">
             <Search className="h-4 w-4 text-muted" />
             <input
               placeholder="Search listings…"
-              className="w-44 bg-transparent text-[14px] outline-none placeholder:text-muted"
+              className="w-44 bg-transparent text-base outline-none placeholder:text-muted"
             />
           </div>
-          <button className="flex items-center gap-2 rounded-[12px] border border-line bg-white px-3.5 py-2.5 text-[14px] font-medium hover:border-ink">
+          <button className="flex items-center gap-2 rounded-[12px] border border-line bg-white px-3.5 py-2.5 text-base font-medium hover:border-ink">
             <Filter className="h-4 w-4" /> Filter <ChevronDown className="h-3 w-3" />
           </button>
         </div>
@@ -224,43 +247,46 @@ export default function DashboardListingsPage() {
       </LayoutGroup>
 
       {filtered.length === 0 ? (
-        <div className="rounded-hype-lg border border-dashed border-line bg-cream-2 p-16 text-center">
-          <Package className="mx-auto h-12 w-12 text-muted-2" strokeWidth={1.4} />
-          <p className="mt-3 font-disp text-[22px] font-extrabold">No {tab.toLowerCase()} yet</p>
-          <p className="mt-1 text-[14px] text-muted">
-            Start by creating your first listing — it only takes a few minutes.
-          </p>
-          <a
-            href="/dashboard/listings/new"
-            className="mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[14px] font-bold text-white hover:bg-black"
-          >
-            <Plus className="h-4 w-4" /> Create Listing
-          </a>
-        </div>
-      ) : (
-        <motion.div
-          key={tab}
-          className="space-y-4"
-          variants={stagger(0.06, 0.05)}
-          initial="hidden"
-          animate="show"
-        >
-          {filtered.map((l) => (
-            <motion.div
-              key={l.id}
-              variants={fadeUp}
-              layout
-              transition={reduceMotion({ duration: 0.3, ease: [0.16, 1, 0.3, 1] })}
+        <EmptyState
+          icon={<Package className="h-6 w-6" strokeWidth={1.4} />}
+          title={`No ${tab.toLowerCase()} yet`}
+          description="Start by creating your first listing — it only takes a few minutes."
+          action={
+            <a
+              href="/dashboard/listings/new"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-base font-bold text-white hover:bg-black"
             >
-              <ListingRow
-                listing={l}
-                menuOpen={openMenu === l.id}
-                onMenuToggle={() => setOpenMenu(openMenu === l.id ? null : l.id)}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
+              <Plus className="h-4 w-4" /> Create Listing
+            </a>
+          }
+        />
+      ) : (
+        <SectionReveal delay={0.05}>
+          <motion.div
+            key={tab}
+            className="space-y-4"
+            variants={stagger(0.06, 0.05)}
+            initial="hidden"
+            animate="show"
+          >
+            {filtered.map((l) => (
+              <motion.div
+                key={l.id}
+                variants={fadeUp}
+                layout
+                transition={reduceMotion({ duration: 0.3, ease: [0.16, 1, 0.3, 1] })}
+              >
+                <ListingRow
+                  listing={l}
+                  menuOpen={openMenu === l.id}
+                  onMenuToggle={() => setOpenMenu(openMenu === l.id ? null : l.id)}
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </SectionReveal>
       )}
+      </div>
     </div>
   );
 }
@@ -284,11 +310,11 @@ function ListingRow({
           l.hue,
         )}
       >
-        <span className="px-2 text-center font-disp text-[12px] font-bold text-white/85">
+        <span className="px-2 text-center font-disp text-sm font-bold text-white/85">
           {l.title.split(" ")[0]}
         </span>
         {l.type === "Auction" && (
-          <span className="absolute right-2 top-2 flex h-6 items-center gap-1 rounded-full bg-black/70 px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+          <span className="absolute right-2 top-2 flex h-6 items-center gap-1 rounded-full bg-black/70 px-2 text-2xs font-bold uppercase tracking-[0.12em] text-white">
             <Gavel className="h-2.5 w-2.5" /> Auction
           </span>
         )}
@@ -299,7 +325,7 @@ function ListingRow({
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em]",
+              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.14em]",
               s.bg,
               s.text,
             )}
@@ -307,12 +333,12 @@ function ListingRow({
             <span className={cn("h-1.5 w-1.5 rounded-full", s.dot)} />
             {s.label}
           </span>
-          <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-muted">
+          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-muted">
             {l.id}
           </span>
         </div>
-        <h3 className="mt-1.5 font-disp text-[20px] font-extrabold leading-tight">{l.title}</h3>
-        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted">
+        <h3 className="mt-1.5 font-disp text-lg font-extrabold leading-tight">{l.title}</h3>
+        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
           <span className="flex items-center gap-1.5">
             <Tag className="h-3.5 w-3.5" />
             {l.type} · {l.price}
@@ -334,7 +360,7 @@ function ListingRow({
             </span>
           )}
         </div>
-        <p className="mt-2 text-[12px] text-muted-2">{l.lastAction}</p>
+        <p className="mt-2 text-sm text-muted-2">{l.lastAction}</p>
       </div>
 
       {/* Actions */}
@@ -342,7 +368,7 @@ function ListingRow({
         {l.status === "active" && (
           <a
             href="/live-auctions"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-[13px] font-bold text-white hover:bg-black"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-bold text-white hover:bg-black"
           >
             <Eye className="h-3.5 w-3.5" /> View
           </a>
@@ -350,18 +376,18 @@ function ListingRow({
         {l.status === "draft" && (
           <a
             href="/dashboard/listings/new/photos"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-[13px] font-bold text-white hover:bg-black"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-bold text-white hover:bg-black"
           >
             Continue
           </a>
         )}
         {l.status === "paused" && (
-          <button className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-[13px] font-bold text-white hover:bg-black">
+          <button className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-bold text-white hover:bg-black">
             <Play className="h-3.5 w-3.5" /> Resume
           </button>
         )}
         {l.status === "sold" && (
-          <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-emerald-50 px-4 text-[13px] font-bold text-emerald-700">
+          <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-emerald-50 px-4 text-sm font-bold text-emerald-700">
             <CheckCircle2 className="h-4 w-4" /> Completed
           </span>
         )}
@@ -374,7 +400,7 @@ function ListingRow({
           >
             <MoreHorizontal className="h-4 w-4" />
           </button>
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             {menuOpen && (
               <motion.div
                 initial={{ opacity: 0, y: -6, scale: 0.96 }}
@@ -414,7 +440,7 @@ function MenuItem({
   return (
     <button
       className={cn(
-        "flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[14px] hover:bg-cream-2",
+        "flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-base hover:bg-cream-2",
         danger ? "text-hype-red" : "text-ink",
       )}
     >

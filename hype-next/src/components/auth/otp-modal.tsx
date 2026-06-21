@@ -91,10 +91,10 @@ export function OtpModal({
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cream-3">
             <CheckCircle2 className="h-6 w-6 text-ink" />
           </div>
-          <h2 className="mt-6 font-disp text-[26px] font-extrabold tracking-tighter2 text-ink">
+          <h2 className="mt-6 font-disp text-2xl font-extrabold tracking-tighter text-ink">
             Verify Your Phone
           </h2>
-          <p className="mt-2 text-[14px] leading-[1.5] text-muted">
+          <p className="mt-2 text-base leading-[1.5] text-muted">
             Enter the 6-digit code sent to {masked}
           </p>
         </div>
@@ -114,7 +114,7 @@ export function OtpModal({
               maxLength={1}
               aria-label={`OTP digit ${i + 1}`}
               className={cn(
-                "h-12 w-12 rounded-xl border border-line bg-white text-center font-disp text-[20px] font-bold text-ink outline-none transition-shadow focus:border-ink focus:ring-2 focus:ring-ink/10",
+                "h-12 w-12 rounded-xl border border-line bg-white text-center font-disp text-lg font-bold text-ink outline-none transition-shadow focus:border-ink focus:ring-2 focus:ring-ink/10",
                 error && "border-red-500",
               )}
             />
@@ -122,10 +122,10 @@ export function OtpModal({
         </div>
 
         {error && (
-          <p className="mt-3 text-center text-[13px] text-red-600">{error}</p>
+          <p className="mt-3 text-center text-sm text-error">{error}</p>
         )}
 
-        <div className="mt-5 text-center text-[14px]">
+        <div className="mt-5 text-center text-base">
           {countdown > 0 ? (
             <span className="text-muted">
               Resend code in {countdown}s
@@ -145,7 +145,7 @@ export function OtpModal({
           type="button"
           disabled={isVerifying}
           onClick={handleVerify}
-          className="mt-7 flex h-[52px] w-full items-center justify-center rounded-full bg-ink text-[15px] font-bold text-white transition-colors hover:bg-black disabled:opacity-70"
+          className="mt-7 flex h-[52px] w-full items-center justify-center rounded-full bg-ink text-base font-bold text-white transition-colors hover:bg-black disabled:opacity-70"
         >
           {isVerifying ? "Verifying..." : "Verify & Continue"}
         </button>
@@ -153,7 +153,7 @@ export function OtpModal({
         <button
           type="button"
           onClick={onClose}
-          className="mt-3 w-full text-[14px] font-semibold text-muted hover:text-ink"
+          className="mt-3 w-full text-base font-semibold text-muted hover:text-ink"
         >
           Cancel
         </button>

@@ -38,8 +38,8 @@ export function EmptyState({ icon, title, description, action, className }: Empt
           {icon}
         </motion.div>
       )}
-      <h3 className="text-[18px] font-extrabold text-ink">{title}</h3>
-      {description && <p className="mt-2 max-w-sm text-[14px] text-muted">{description}</p>}
+      <h3 className="text-lg font-extrabold text-ink">{title}</h3>
+      {description && <p className="mt-2 max-w-sm text-base text-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </motion.div>
   );

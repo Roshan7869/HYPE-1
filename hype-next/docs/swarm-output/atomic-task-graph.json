@@ -1,0 +1,2038 @@
+{
+  "meta": {
+    "generated": "2026-06-19T17:59:18.381569",
+    "total_files": 114,
+    "total_edges": 21,
+    "phases": 4,
+    "swarm_analysis_completed": true,
+    "actual_total_tasks": 44,
+    "already_completed": 6,
+    "partially_done": 6,
+    "remaining_tasks": 32,
+    "effective_remaining_hours": 32.8,
+    "swarm_analysis": true,
+    "completed": 6,
+    "in_progress": 6,
+    "pending": 32,
+    "remaining_hours": 32.8
+  },
+  "phases": [
+    {
+      "id": "phase-0",
+      "name": "Quick Wins \u2014 Existing Audit Debt",
+      "priority": "P0",
+      "est_hours": 1.5,
+      "tasks": [
+        {
+          "id": "P0.1",
+          "name": "Add empty state icons to account pages",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 15,
+          "status": "in_progress",
+          "nodes": {
+            "modify": [
+              "src/app/account/wishlist/page.tsx",
+              "src/app/account/bids/page.tsx",
+              "src/app/account/orders/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/account/account-shell.tsx",
+              "src/lib/motion.ts",
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/account/wishlist/page.tsx",
+              "to": "Heart icon (lucide-react)",
+              "action": "add import"
+            },
+            {
+              "from": "src/app/account/bids/page.tsx",
+              "to": "Gavel icon (lucide-react)",
+              "action": "add import"
+            },
+            {
+              "from": "src/app/account/orders/page.tsx",
+              "to": "Package icon (lucide-react)",
+              "action": "add import"
+            }
+          ],
+          "implementation": "Add lucide-react icon import to each empty state. Place icon above existing empty text. Use text-ink-dim for icon color.",
+          "validation": "grep for Heart/Gavel/Package imports in each file. Verify icon renders above empty text.",
+          "anti_hallucination": {
+            "verify_imports": "lucide-react already imported in project (package.json)",
+            "verify_pattern": "Follow existing empty state pattern from src/app/account/wishlist/page.tsx",
+            "no_new_deps": true,
+            "file_exists_check": true
+          },
+          "swarm_finding": "Icons exist, need color fix: text-muted-2/ink-muted \u2192 text-ink-dim"
+        },
+        {
+          "id": "P0.2",
+          "name": "Add icon decorations to auth pages",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 10,
+          "status": "in_progress",
+          "nodes": {
+            "modify": [
+              "src/app/login/page.tsx",
+              "src/app/signup/page.tsx",
+              "src/app/forgot-password/page.tsx"
+            ],
+            "depends_on": [
+              "src/lib/motion.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/login/page.tsx",
+              "to": "Lock icon",
+              "action": "add to form header"
+            },
+            {
+              "from": "src/app/signup/page.tsx",
+              "to": "Sparkles icon as divider",
+              "action": "add between form sections"
+            },
+            {
+              "from": "src/app/forgot-password/page.tsx",
+              "to": "KeyRound icon",
+              "action": "add to form header"
+            }
+          ],
+          "implementation": "Import icons from lucide-react. Add 16-20px icon above form title. Use text-gold color.",
+          "validation": "Visual check each auth page. Icons should be subtle, not dominant.",
+          "anti_hallucination": {
+            "verify_imports": "lucide-react already in project",
+            "verify_existing_pattern": "Check src/app/about/page.tsx for icon usage pattern",
+            "no_new_deps": true
+          },
+          "swarm_finding": "Icons placed. login/forgot need text-muted \u2192 text-gold. signup correct."
+        },
+        {
+          "id": "P0.3",
+          "name": "Add provenance thumbnail row to PDP",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 20,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts",
+              "src/lib/motion.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "Provenance section",
+              "action": "add thumbnail row inside"
+            }
+          ],
+          "implementation": "Inside provenance section, add 3 x 80x80 rounded squares with placeholder images and captions. Use cream-3 bg, line/60 border.",
+          "validation": "Provenance section should show 3 thumbnails in a row on desktop, scrollable on mobile.",
+          "anti_hallucination": {
+            "verify_section_exists": "grep 'Provenance' in auction-detail.tsx",
+            "no_new_deps": true,
+            "use_existing_tokens": "cream-3, line/60, ink-muted"
+          }
+        },
+        {
+          "id": "P0.4",
+          "name": "Add microcopy improvements across site",
+          "type": "text-change",
+          "risk": "none",
+          "est_min": 30,
+          "status": "in_progress",
+          "nodes": {
+            "modify": [
+              "src/components/home/stats-bar.tsx",
+              "src/components/home/market-moves.tsx",
+              "src/components/auction/auction-detail.tsx",
+              "src/components/home/hero.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/home/stats-bar.tsx",
+              "to": "Add 'Updated in real-time' subline",
+              "action": "text addition"
+            },
+            {
+              "from": "src/components/home/market-moves.tsx",
+              "to": "Add Radio icon before ticker",
+              "action": "icon addition"
+            },
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "Add bid input helper text",
+              "action": "text addition"
+            },
+            {
+              "from": "src/components/home/hero.tsx",
+              "to": "Refine eyebrow copy",
+              "action": "text replacement"
+            }
+          ],
+          "implementation": "Add 1-2 line microcopy additions per component. Use text-ink-dim, text-[10px] or text-[11px].",
+          "validation": "Each microcopy addition should be < 20 words and use existing color tokens.",
+          "anti_hallucination": {
+            "verify_tokens": "Use only ink-dim, cream-2, gold tokens",
+            "no_layout_changes": true,
+            "text_only": true
+          },
+          "swarm_finding": "Bid helper done. Stats needs text change. MarketMoves needs Zap\u2192Radio."
+        }
+      ]
+    },
+    {
+      "id": "phase-1",
+      "name": "Foundation \u2014 Critical Gaps + Audit Fixes",
+      "priority": "P0",
+      "est_hours": 12,
+      "sprints": [
+        "1.1 Design Integrity",
+        "1.2 Header & Nav",
+        "1.3 Product Detail",
+        "1.4 Auth & Trust",
+        "1.5 Search"
+      ],
+      "tasks": [
+        {
+          "id": "P1.1.1",
+          "name": "Kill pure black/white in checkout + error pages",
+          "type": "class-swap",
+          "risk": "none",
+          "est_min": 15,
+          "status": "completed",
+          "nodes": {
+            "modify": [
+              "src/app/error.tsx",
+              "src/app/checkout/page.tsx"
+            ],
+            "depends_on": [
+              "src/app/globals.css"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/error.tsx:27",
+              "to": "bg-black \u2192 bg-ink",
+              "action": "class swap"
+            },
+            {
+              "from": "src/app/error.tsx:33",
+              "to": "text-white \u2192 text-cream-2",
+              "action": "class swap"
+            },
+            {
+              "from": "src/app/checkout/page.tsx:122",
+              "to": "bg-white \u2192 bg-cream-2",
+              "action": "class swap"
+            },
+            {
+              "from": "src/app/checkout/page.tsx:132",
+              "to": "text-white \u2192 text-cream-2",
+              "action": "class swap"
+            },
+            {
+              "from": "src/app/checkout/page.tsx:151",
+              "to": "bg-white \u2192 bg-cream-2",
+              "action": "class swap"
+            },
+            {
+              "from": "src/app/checkout/page.tsx:195",
+              "to": "text-white \u2192 text-cream-2",
+              "action": "class swap"
+            }
+          ],
+          "implementation": "Find all bg-black/bg-white/text-black/text-white in error.tsx and checkout/page.tsx. Swap to brand tokens. Exception: bg-white on bg-ink overlays is intentional.",
+          "validation": "grep -c 'bg-black\\|bg-white\\|text-black\\|text-white' should decrease. Visual check checkout flow.",
+          "anti_hallucination": {
+            "verify_tokens_exist": "grep -- '--ink\\|--cream-2' src/app/globals.css",
+            "no_new_files": true,
+            "class_swap_only": true
+          },
+          "swarm_finding": "error.tsx already clean - no bg-black/text-white violations",
+          "actual_effort_min": 0
+        },
+        {
+          "id": "P1.1.2",
+          "name": "Remove side-stripe border on privacy page",
+          "type": "class-swap",
+          "risk": "none",
+          "est_min": 5,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/privacy/page.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/privacy/page.tsx:62",
+              "to": "border-l-4 border-green-600 \u2192 border border-line/60",
+              "action": "class swap"
+            }
+          ],
+          "implementation": "Replace border-l-4 border-green-600 bg-green-50 with border border-line/60 bg-cream-3/60. Add ShieldCheck icon from lucide-react.",
+          "validation": "Visual check privacy page. Should have full hairline border, not left stripe.",
+          "anti_hallucination": {
+            "anti_slop_rule": "Open Design Craft Sin #5: no colored left-border accent cards",
+            "verify_pattern": "Match MarketMoves.tsx:9 pattern (border-line/60 + cream bg)"
+          }
+        },
+        {
+          "id": "P1.1.3",
+          "name": "Kill Tailwind default gradients across all pages",
+          "type": "class-swap",
+          "risk": "low",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/cart/page.tsx",
+              "src/app/account/wishlist/page.tsx",
+              "src/app/account/bids/page.tsx",
+              "src/app/account/orders/[id]/page.tsx",
+              "src/app/account/orders/page.tsx",
+              "src/app/account/profile/page.tsx",
+              "src/app/order/[id]/page.tsx",
+              "src/app/dashboard/analytics/page.tsx",
+              "src/app/dashboard/settings/page.tsx",
+              "src/app/dashboard/listings/page.tsx",
+              "src/app/dashboard/listings/new/photos/page.tsx",
+              "src/app/checkout/page.tsx"
+            ],
+            "depends_on": [
+              "src/app/globals.css"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "each file",
+              "to": "from-stone-X to-stone-Y \u2192 bg-cream-3",
+              "action": "class swap"
+            },
+            {
+              "from": "each file",
+              "to": "from-ink to-zinc-800 \u2192 bg-ink",
+              "action": "class swap"
+            }
+          ],
+          "implementation": "Replace all bg-gradient-to-br from-stone/amber/orange/rose/indigo with flat brand colors. Product placeholders \u2192 bg-cream-3. Avatars \u2192 bg-champagne with brand initial. Highlights \u2192 bg-gold/10.",
+          "validation": "grep -rEn 'from-(stone|amber|orange|rose|indigo|blue|purple)' src/ should be 0.",
+          "anti_hallucination": {
+            "anti_slop_rule": "Open Design Craft Sin #2: no two-stop trust gradients",
+            "verify_grep": "grep command must return 0 after fix",
+            "brand_colors_only": "cream-3, gold/10, champagne, ink, sand"
+          }
+        },
+        {
+          "id": "P1.1.4",
+          "name": "Break identical card grid in checkout payment options",
+          "type": "restructure",
+          "risk": "low",
+          "est_min": 30,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/checkout/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/home/market-moves.tsx"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/checkout/page.tsx:132-200",
+              "to": "MarketMoves pattern (hairline rows)",
+              "action": "replace component pattern"
+            }
+          ],
+          "implementation": "Replace 3-4 identical payment tiles with MarketMoves-style horizontal text rows with hairline dividers. Or single expanded panel + collapsed rows.",
+          "validation": "Payment options should not look like identical boxes. Should have varying content density.",
+          "anti_hallucination": {
+            "anti_slop_rule": "Identical card grids are AI-slop tell",
+            "verify_pattern": "Reference MarketMoves.tsx for hairline row pattern",
+            "no_new_components": "Reuse existing patterns"
+          }
+        },
+        {
+          "id": "P1.2.1",
+          "name": "Add Cart + Wishlist icons to header with count badges",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 20,
+          "status": "pending",
+          "nodes": {
+            "create": [],
+            "modify": [
+              "src/components/layout/site-header.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts",
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/layout/site-header.tsx",
+              "to": "ShoppingCart icon",
+              "action": "add import + element"
+            },
+            {
+              "from": "src/components/layout/site-header.tsx",
+              "to": "Heart icon",
+              "action": "add import + element"
+            },
+            {
+              "from": "src/components/layout/site-header.tsx",
+              "to": "Cart count badge",
+              "action": "add conditional badge"
+            },
+            {
+              "from": "src/components/layout/site-header.tsx",
+              "to": "Wishlist count badge",
+              "action": "add conditional badge"
+            }
+          ],
+          "implementation": "Add ShoppingCart and Heart links after SearchTrigger in header actions. Each is h-9 w-9 rounded-full with hover state. Badges use bg-hype-red (cart) and bg-gold (wishlist). Need cart/wishlist state from localStorage or API.",
+          "validation": "Header should show search, cart, wishlist, profile icons in that order. Badges show only when count > 0.",
+          "anti_hallucination": {
+            "verify_header_structure": "Read site-header.tsx first to find SearchTrigger position",
+            "use_existing_tokens": "hype-red, gold, cream-2/70",
+            "state_source": "localStorage for now, API later"
+          }
+        },
+        {
+          "id": "P1.2.2",
+          "name": "Build mega-menu for categories navigation",
+          "type": "new-component",
+          "risk": "medium",
+          "est_min": 90,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/layout/mega-menu.tsx"
+            ],
+            "modify": [
+              "src/components/layout/site-header.tsx"
+            ],
+            "depends_on": [
+              "src/lib/mock-data.ts",
+              "lucide-react",
+              "framer-motion"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/layout/site-header.tsx",
+              "to": "src/components/layout/mega-menu.tsx",
+              "action": "import + render on hover"
+            },
+            {
+              "from": "src/components/layout/mega-menu.tsx",
+              "to": "Categories data",
+              "action": "fetch from mock-data"
+            },
+            {
+              "from": "src/components/layout/mega-menu.tsx",
+              "to": "Top brands data",
+              "action": "static list"
+            },
+            {
+              "from": "src/components/layout/mega-menu.tsx",
+              "to": "Featured lot image",
+              "action": "fetch from mock-data"
+            }
+          ],
+          "implementation": "Create MegaMenu component with 4-column grid: categories (with icons), top brands (2-col grid), quick links (price ranges, live now), featured lot image. Trigger on hover of Shop/Live Auctions nav link. Use framer-motion for enter/exit animation.",
+          "validation": "Hover on Shop nav \u2192 mega-menu appears. 4 columns with different content density. Closes on mouse leave.",
+          "anti_hallucination": {
+            "verify_nav_structure": "Read site-header.tsx to find nav link positions",
+            "data_source": "src/lib/mock-data.ts for categories and featured lot",
+            "motion_constraint": "duration-200 ease-out only, no bouncy springs"
+          }
+        },
+        {
+          "id": "P1.2.3",
+          "name": "Wire breadcrumb component into product/account pages",
+          "type": "integration",
+          "risk": "low",
+          "est_min": 30,
+          "status": "completed",
+          "nodes": {
+            "modify": [
+              "src/components/layout/breadcrumb.tsx",
+              "src/app/live-auctions/[slug]/page.tsx",
+              "src/app/shop/page.tsx",
+              "src/app/account/orders/page.tsx",
+              "src/app/account/wishlist/page.tsx",
+              "src/app/account/bids/page.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "each page",
+              "to": "src/components/layout/breadcrumb.tsx",
+              "action": "import + render"
+            }
+          ],
+          "implementation": "Breadcrumb component already exists. Import and render at top of each page. Items array based on URL path. Use URL search params for category/brand breadcrumbs on shop page.",
+          "validation": "Each page shows breadcrumb trail. Links work. Breadcrumb updates with URL params.",
+          "anti_hallucination": {
+            "verify_component_exists": "Read breadcrumb.tsx to confirm structure",
+            "no_new_component": "Reuse existing breadcrumb"
+          },
+          "swarm_finding": "Breadcrumb already wired in live-auctions/[slug]/page.tsx lines 42-48",
+          "actual_effort_min": 0
+        },
+        {
+          "id": "P1.3.1",
+          "name": "Build image gallery with zoom functionality",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/shared/image-gallery.tsx"
+            ],
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "lucide-react",
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "src/components/shared/image-gallery.tsx",
+              "action": "replace single image"
+            },
+            {
+              "from": "src/components/shared/image-gallery.tsx",
+              "to": "ZoomIn/Chevron/X icons",
+              "action": "import from lucide-react"
+            }
+          ],
+          "implementation": "Create ImageGallery component with: main image (click to zoom), thumbnail strip (horizontal scroll), zoom modal (fullscreen with nav arrows). Use product images array from auction data.",
+          "validation": "Click main image \u2192 zoom modal opens. Click thumbnail \u2192 main image changes. Arrow keys navigate images.",
+          "anti_hallucination": {
+            "verify_data_structure": "Check auction type for images array field",
+            "a11y_requirement": "Alt text for each image: productName - view N",
+            "touch_targets": "Min 44px for all interactive elements"
+          }
+        },
+        {
+          "id": "P1.3.2",
+          "name": "Add size guide modal for footwear/apparel",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 45,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/shared/size-guide.tsx"
+            ],
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "src/components/motion/modal.tsx",
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "src/components/shared/size-guide.tsx",
+              "action": "add trigger button + modal"
+            }
+          ],
+          "implementation": "Size guide modal with tabs (Sneakers/Apparel), size conversion table (US/UK/EU/CM), fit note. Trigger button near size selector. Use existing Modal component from motion/modal.tsx.",
+          "validation": "Size guide button visible on PDP. Modal opens with size table. Tab switching works.",
+          "anti_hallucination": {
+            "verify_modal_component": "Read src/components/motion/modal.tsx for API",
+            "data_accuracy": "Use standard Nike/Jordan size conversion data"
+          }
+        },
+        {
+          "id": "P1.3.3",
+          "name": "Add related products carousel to PDP",
+          "type": "integration",
+          "risk": "none",
+          "est_min": 20,
+          "status": "completed",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "src/lib/mock-data.ts",
+              "src/components/shop/shop-view.tsx"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "getRelatedAuctions()",
+              "action": "call helper from mock-data"
+            },
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "ProductCard",
+              "action": "import from shop-view"
+            }
+          ],
+          "implementation": "Add 'More Like This' section at bottom of PDP. Use existing getRelatedAuctions() from mock-data.ts. Render 4 ProductCards in grid.",
+          "validation": "Related products section shows 4 items. Cards link to correct PDPs. Grid responsive.",
+          "anti_hallucination": {
+            "verify_helper_exists": "grep getRelatedAuctions in mock-data.ts",
+            "reuse_component": "Use existing ProductCard from shop-view.tsx"
+          },
+          "swarm_finding": "RelatedAuctions already wired with getRelatedAuctions from mock-data.ts",
+          "actual_effort_min": 0
+        },
+        {
+          "id": "P1.3.4",
+          "name": "Build recently viewed items tracker + carousel",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 45,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/shared/recently-viewed.tsx"
+            ],
+            "modify": [
+              "src/app/page.tsx",
+              "src/app/live-auctions/[slug]/page.tsx",
+              "src/app/shop/page.tsx"
+            ],
+            "depends_on": [
+              "src/lib/mock-data.ts",
+              "src/components/shop/shop-view.tsx"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/shared/recently-viewed.tsx",
+              "to": "localStorage",
+              "action": "read/write viewed IDs"
+            },
+            {
+              "from": "src/app/live-auctions/[slug]/page.tsx",
+              "to": "useRecentlyViewed()",
+              "action": "call hook on page load"
+            },
+            {
+              "from": "src/app/page.tsx",
+              "to": "RecentlyViewed component",
+              "action": "render at bottom"
+            }
+          ],
+          "implementation": "Create useRecentlyViewed hook (localStorage, max 12 items). Create RecentlyViewed component (horizontal scroll carousel). Wire into PDP (track view), homepage (show carousel), shop page.",
+          "validation": "Visit PDP \u2192 item tracked. Homepage shows recently viewed carousel. Max 12 items. Horizontal scroll on mobile.",
+          "anti_hallucination": {
+            "verify_storage_pattern": "localStorage key: hype-recently-viewed",
+            "mobile_pattern": "overflow-x-auto scrollbar-hide (from kaari-mobile-patterns)"
+          }
+        },
+        {
+          "id": "P1.3.5",
+          "name": "Add return policy visibility on PDP",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 5,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "ShieldCheck icon",
+              "action": "add near bid button"
+            }
+          ],
+          "implementation": "Add single line near bid button: ShieldCheck icon + 'Free returns within 7 days of delivery' + link to /terms.",
+          "validation": "Return policy visible on PDP. Link to /terms works. Uses ShieldCheck icon.",
+          "anti_hallucination": {
+            "verify_icon": "ShieldCheck from lucide-react",
+            "text_only": true
+          }
+        },
+        {
+          "id": "P1.4.1",
+          "name": "Create authentication process page",
+          "type": "new-page",
+          "risk": "none",
+          "est_min": 90,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/app/authentication/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/layout/site-header.tsx",
+              "src/components/layout/footer.tsx",
+              "src/lib/motion.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/authentication/page.tsx",
+              "to": "SiteHeader",
+              "action": "import"
+            },
+            {
+              "from": "src/app/authentication/page.tsx",
+              "to": "Footer",
+              "action": "import"
+            }
+          ],
+          "implementation": "Create /authentication page with: hero ('Every item. Verified by humans.'), 4-step process with photos, meet the team section, technology section, guarantee statement. Use editorial typography (font-disp for headings, serif display).",
+          "validation": "Page loads at /authentication. 4 steps visible. Team section present. All brand tokens correct.",
+          "anti_hallucination": {
+            "content_note": "Use placeholder images for authenticator photos. Real content comes later.",
+            "typography_rule": "font-disp for headings, font-body for body text",
+            "anti_slop": "No emoji icons, no default gradients"
+          }
+        },
+        {
+          "id": "P1.4.2",
+          "name": "Add trust signals bar to homepage",
+          "type": "new-section",
+          "risk": "low",
+          "est_min": 45,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/home/stats-bar.tsx",
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/page.tsx",
+              "to": "Trust signals section",
+              "action": "add between HowItWorks and Footer"
+            }
+          ],
+          "implementation": "Add trust section with: stats row (extend StatsShowcase - 12K+ collectors, \u20b92.4 CR+ volume, 99.2% auth rate, 48hr delivery), press logos (text placeholders), security badges (SSL, Razorpay, RBI).",
+          "validation": "Trust section visible on homepage. Stats use font-disp. Logos are text placeholders for now.",
+          "anti_hallucination": {
+            "stats_accuracy": "Use real numbers or label as placeholders",
+            "no_external_images": "Press logos as text, not image URLs",
+            "anti_slop": "No invented metrics without 'placeholder' label"
+          }
+        },
+        {
+          "id": "P1.4.3",
+          "name": "Add authentication certificate preview on PDP",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 20,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "Certificate card in Provenance",
+              "action": "add section"
+            }
+          ],
+          "implementation": "Add certificate card in Provenance section: border-gold/20, bg-cream-3/40. Shows certificate number, authenticator name, date, location. Uses ShieldCheck icon.",
+          "validation": "Certificate card visible in Provenance. All 4 fields present. Gold border, cream background.",
+          "anti_hallucination": {
+            "verify_section": "Provenance section must exist in auction-detail.tsx",
+            "use_existing_tokens": "gold/20, cream-3/40, ink-muted"
+          }
+        },
+        {
+          "id": "P1.5.1",
+          "name": "Build search overlay with autocomplete",
+          "type": "enhancement",
+          "risk": "medium",
+          "est_min": 90,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/layout/search-trigger.tsx"
+            ],
+            "depends_on": [
+              "src/lib/mock-data.ts",
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/layout/search-trigger.tsx",
+              "to": "Recent searches",
+              "action": "localStorage read"
+            },
+            {
+              "from": "src/components/layout/search-trigger.tsx",
+              "to": "Product suggestions",
+              "action": "filter mock-data"
+            },
+            {
+              "from": "src/components/layout/search-trigger.tsx",
+              "to": "Category suggestions",
+              "action": "static list"
+            }
+          ],
+          "implementation": "Enhance SearchTrigger with: input field, recent searches (localStorage), trending searches (static), product suggestions (top 5 with thumbnails), category suggestions, keyboard nav (arrow keys, Enter).",
+          "validation": "Search opens overlay. Typing shows suggestions. Arrow keys navigate. Enter selects. Recent searches persist.",
+          "anti_hallucination": {
+            "verify_existing": "Read search-trigger.tsx to understand current structure",
+            "a11y_requirement": "Escape closes overlay, Tab navigates suggestions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "name": "Competitive Parity \u2014 Standard E-Commerce Features",
+      "priority": "P1",
+      "est_hours": 11,
+      "sprints": [
+        "2.1 Homepage",
+        "2.2 Product Cards",
+        "2.3 Price History",
+        "2.4 Reserve/Urgency",
+        "2.5 Loading States",
+        "2.6 Editorial"
+      ],
+      "tasks": [
+        {
+          "id": "P2.1.1",
+          "name": "Add category browse section to homepage",
+          "type": "new-section",
+          "risk": "low",
+          "est_min": 45,
+          "status": "completed",
+          "nodes": {
+            "modify": [
+              "src/app/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/home/categories-grid.tsx",
+              "src/lib/mock-data.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/page.tsx",
+              "to": "CategoriesGrid",
+              "action": "render between hero and TrendingCarousel"
+            }
+          ],
+          "implementation": "Use existing CategoriesGrid component. Style as editorial cards with gradient backgrounds, icons, lot counts. 2-col mobile, 4-col tablet, 5-col desktop. Link to /shop?category=slug.",
+          "validation": "Category section visible on homepage. Links work. Responsive grid. Hover states present.",
+          "anti_hallucination": {
+            "verify_component_exists": "Read categories-grid.tsx first",
+            "data_source": "CATEGORIES from mock-data.ts"
+          },
+          "swarm_finding": "CategoriesGrid fully implemented (8 categories, hover, responsive)",
+          "actual_effort_min": 0
+        },
+        {
+          "id": "P2.1.2",
+          "name": "Add editorial sections to homepage",
+          "type": "new-section",
+          "risk": "low",
+          "est_min": 90,
+          "status": "in_progress",
+          "nodes": {
+            "modify": [
+              "src/app/page.tsx",
+              "src/components/home/how-it-works.tsx"
+            ],
+            "depends_on": [
+              "src/lib/motion.ts",
+              "src/components/home/trending-carousel.tsx"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/page.tsx",
+              "to": "Live Right Now section",
+              "action": "add grid of live lots"
+            },
+            {
+              "from": "src/app/page.tsx",
+              "to": "HYPE Story section",
+              "action": "add brand narrative with link to /about"
+            },
+            {
+              "from": "src/components/home/how-it-works.tsx",
+              "to": "Add icons per step",
+              "action": "enhance existing component"
+            }
+          ],
+          "implementation": "Add 3 sections: (1) 'Live Right Now' - grid of 4-6 live lots with countdown, (2) Enhanced HowItWorks with icons per step, (3) 'The HYPE Story' - brand narrative with link to /about.",
+          "validation": "Homepage has 3+ distinct sections beyond hero. Each section has different layout. No repetitive patterns.",
+          "anti_hallucination": {
+            "anti_slop_rule": "Hero\u2192Features\u2192Pricing\u2192FAQ\u2192CTA is AI-slop pattern. Introduce unconventional section.",
+            "typography_rule": "Vary heading sizes: 32px, 24px, 20px across sections"
+          },
+          "swarm_finding": "HowItWorks icons done. Need Live Right Now + HYPE Story sections."
+        },
+        {
+          "id": "P2.1.3",
+          "name": "Enhance newsletter email capture",
+          "type": "enhancement",
+          "risk": "none",
+          "est_min": 20,
+          "status": "completed",
+          "nodes": {
+            "modify": [
+              "src/components/home/stay-ahead.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/home/stay-ahead.tsx",
+              "to": "Email validation",
+              "action": "add regex check"
+            },
+            {
+              "from": "src/components/home/stay-ahead.tsx",
+              "to": "Success state",
+              "action": "add confirmation message"
+            },
+            {
+              "from": "src/components/home/stay-ahead.tsx",
+              "to": "Microcopy",
+              "action": "add 'No spam' note"
+            }
+          ],
+          "implementation": "Add email validation (regex), success state with confirmation message, microcopy 'No spam. Unsubscribe anytime.' below input.",
+          "validation": "Invalid email shows error. Valid submission shows success. Microcopy visible.",
+          "anti_hallucination": {
+            "verify_existing": "Read stay-ahead.tsx to understand current form structure"
+          },
+          "swarm_finding": "Newsletter with validation, success state, microcopy complete",
+          "actual_effort_min": 0
+        },
+        {
+          "id": "P2.2.1",
+          "name": "Add compare-at-price / retail price to product cards",
+          "type": "enhancement",
+          "risk": "none",
+          "est_min": 15,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/shop/shop-view.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/shop/shop-view.tsx",
+              "to": "auction.retail field",
+              "action": "display with strikethrough"
+            }
+          ],
+          "implementation": "Below current bid on cards: show retail price with strikethrough if auction.retail exists. Show percentage difference in gold.",
+          "validation": "Cards with retail data show strikethrough price. Percentage in gold color.",
+          "anti_hallucination": {
+            "verify_field": "Check Auction type for retail field",
+            "use_formatINR": "Use existing formatINR from lib/utils"
+          }
+        },
+        {
+          "id": "P2.2.2",
+          "name": "Add market data (last sale, ask) to product cards",
+          "type": "enhancement",
+          "risk": "none",
+          "est_min": 10,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/shop/shop-view.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/shop/shop-view.tsx",
+              "to": "auction.lastSale",
+              "action": "display on grid view cards"
+            },
+            {
+              "from": "src/components/shop/shop-view.tsx",
+              "to": "auction.lowestAsk",
+              "action": "display on grid view cards"
+            }
+          ],
+          "implementation": "Add small data line on grid-view cards: 'Last sale: \u20b9X \u00b7 Ask: \u20b9Y'. text-[9px] text-ink-dim.",
+          "validation": "Market data visible on grid cards. Not on list view. Correct formatting.",
+          "anti_hallucination": {
+            "verify_fields": "Check Auction type for lastSale and lowestAsk"
+          }
+        },
+        {
+          "id": "P2.2.3",
+          "name": "Add quick view modal on product cards",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/shop/quick-view.tsx"
+            ],
+            "modify": [
+              "src/components/shop/shop-view.tsx"
+            ],
+            "depends_on": [
+              "src/components/motion/modal.tsx",
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/shop/shop-view.tsx",
+              "to": "src/components/shop/quick-view.tsx",
+              "action": "trigger on card hover"
+            }
+          ],
+          "implementation": "QuickView modal appears on product card hover (desktop only). Shows: large image, name, brand, condition, size, current bid + timer, Place Bid button, link to full PDP. Use existing Modal component.",
+          "validation": "Hover on card \u2192 quick view button appears. Click \u2192 modal opens. All fields display. Modal closes on Escape.",
+          "anti_hallucination": {
+            "desktop_only": "hidden md:block for trigger",
+            "verify_modal_api": "Read motion/modal.tsx for open/close pattern"
+          }
+        },
+        {
+          "id": "P2.3.1",
+          "name": "Add price history chart to PDP using Recharts",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 45,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/auction/price-history-chart.tsx"
+            ],
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "recharts",
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/price-history-chart.tsx",
+              "to": "recharts",
+              "action": "LineChart, XAxis, YAxis, Tooltip, ReferenceLine"
+            },
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "PriceHistoryChart",
+              "action": "import + render between bid and provenance"
+            }
+          ],
+          "implementation": "Create PriceHistoryChart with Recharts. Line chart showing monthly prices. Reference line for retail price. Custom tooltip with formatINR. Warm cream styling matching brand tokens.",
+          "validation": "Chart renders on PDP. Hover shows tooltip with price. Retail line visible. Responsive.",
+          "anti_hallucination": {
+            "verify_dependency": "recharts already in package.json",
+            "chart_colors": "Use brand tokens: ink (#0A0908) for line, gold (#C09A4E) for retail line",
+            "data_source": "Generate mock price data from auction.marketData"
+          }
+        },
+        {
+          "id": "P2.3.2",
+          "name": "Add bid history visualization on PDP",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 30,
+          "status": "completed",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/components/auction/auction-detail.tsx",
+              "to": "auction.bidHistory",
+              "action": "render as timeline list"
+            }
+          ],
+          "implementation": "Add bid history section showing: bidder avatar (initial), name, amount, time. Styled as list with hairline dividers. Below bid section.",
+          "validation": "Bid history shows all bids from auction.bidHistory. Sorted newest first. Correct formatting.",
+          "anti_hallucination": {
+            "verify_data": "Check Auction type for bidHistory array structure"
+          },
+          "swarm_finding": "BidHistory component complete with table + SVG chart",
+          "actual_effort_min": 0
+        },
+        {
+          "id": "P2.4.1",
+          "name": "Add reserve price not met indicator",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 15,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx",
+              "src/components/shop/shop-view.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "auction-detail",
+              "to": "auction.reserveMet",
+              "action": "conditional indicator"
+            },
+            {
+              "from": "shop-view",
+              "to": "auction.reserveMet",
+              "action": "amber dot on card"
+            }
+          ],
+          "implementation": "PDP: Show amber badge 'Reserve not yet met' with pulse dot when !auction.reserveMet. Cards: Show small amber dot.",
+          "validation": "Reserve indicator shows on lots where reserve not met. Amber color, pulse animation on PDP.",
+          "anti_hallucination": {
+            "verify_field": "Check Auction type for reserveMet boolean"
+          }
+        },
+        {
+          "id": "P2.4.2",
+          "name": "Add urgency patterns to live lots",
+          "type": "enhancement",
+          "risk": "low",
+          "est_min": 30,
+          "status": "in_progress",
+          "nodes": {
+            "modify": [
+              "src/components/shop/shop-view.tsx",
+              "src/components/auction/auction-detail.tsx",
+              "src/components/shared/timer.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "shop-view",
+              "to": "Timer component",
+              "action": "enhance with red urgency when < 10 min"
+            },
+            {
+              "from": "shop-view",
+              "to": "Bidder count",
+              "action": "add 'N people bidding' indicator"
+            },
+            {
+              "from": "auction-detail",
+              "to": "Last chance badge",
+              "action": "add when closing within 10 min"
+            }
+          ],
+          "implementation": "Red timer text when < 10 min remaining. 'N people bidding' indicator on live lots. 'Last chance' badge on lots closing within 10 min. Bid activity pulse animation.",
+          "validation": "Timer turns red near end. Bidder count visible. Last chance badge appears. Pulse animation works.",
+          "anti_hallucination": {
+            "verify_timer": "Read timer.tsx to understand current countdown implementation",
+            "animation_constraint": "animate-pulse only, no custom keyframes"
+          },
+          "swarm_finding": "Timer infra exists. Need urgency color, bidder count, last chance badge."
+        },
+        {
+          "id": "P2.5.1",
+          "name": "Add skeleton loading states to key pages",
+          "type": "enhancement",
+          "risk": "low",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/shop/page.tsx",
+              "src/app/live-auctions/[slug]/page.tsx",
+              "src/app/live-auctions/page.tsx",
+              "src/app/account/orders/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/ui/skeleton.tsx",
+              "src/components/motion/skeleton.tsx"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "each page",
+              "to": "Skeleton components",
+              "action": "show during loading state"
+            }
+          ],
+          "implementation": "Add skeleton cards to shop page (8 cards), PDP skeleton (image + text blocks), auction list skeleton, account page skeletons. Use existing Skeleton component + shimmer animation.",
+          "validation": "Pages show skeletons during loading. No blank white screen. Shimmer animation works.",
+          "anti_hallucination": {
+            "verify_components": "Read ui/skeleton.tsx and motion/skeleton.tsx for available components",
+            "use_shimmer": "Check if shimmer class exists in globals.css"
+          }
+        },
+        {
+          "id": "P2.5.2",
+          "name": "Add error boundaries to key sections",
+          "type": "enhancement",
+          "risk": "low",
+          "est_min": 45,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/error.tsx"
+            ],
+            "create": [
+              "src/components/shared/error-boundary.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "product grid section",
+              "to": "ErrorBoundary",
+              "action": "wrap component"
+            },
+            {
+              "from": "auction detail",
+              "to": "ErrorBoundary",
+              "action": "wrap component"
+            },
+            {
+              "from": "dashboard widgets",
+              "to": "ErrorBoundary",
+              "action": "wrap component"
+            }
+          ],
+          "implementation": "Create React error boundary component. Wrap: product grid, auction detail sections, dashboard widgets. Show graceful fallback with retry button.",
+          "validation": "Throw error in component \u2192 error boundary catches. Fallback shows with retry. No white screen.",
+          "anti_hallucination": {
+            "verify_existing": "Read error.tsx for existing error page pattern"
+          }
+        },
+        {
+          "id": "P2.6.1",
+          "name": "Create Journal / Stories section",
+          "type": "new-pages",
+          "risk": "none",
+          "est_min": 120,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/app/journal/page.tsx",
+              "src/app/journal/[slug]/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/layout/site-header.tsx",
+              "src/components/layout/footer.tsx",
+              "src/lib/motion.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/journal/page.tsx",
+              "to": "Article cards",
+              "action": "grid of editorial cards"
+            },
+            {
+              "from": "src/app/journal/[slug]/page.tsx",
+              "to": "Long-form article layout",
+              "action": "serif display headings, 65ch max-width"
+            }
+          ],
+          "implementation": "Journal index page with editorial cards (image, title, excerpt, date). Article page with long-form layout (serif headings, 65ch body, pull quotes). 3 mock articles: authentication guide, market insights, style lookbook.",
+          "validation": "Journal page shows article grid. Article page renders long-form content. Typography correct.",
+          "anti_hallucination": {
+            "typography_rule": "font-disp for headings, 65ch max-width for body, line-height 1.6",
+            "anti_slop": "No filler copy - use real article titles and excerpts"
+          }
+        },
+        {
+          "id": "P2.6.2",
+          "name": "Enhance About page with brand narrative",
+          "type": "enhancement",
+          "risk": "none",
+          "est_min": 60,
+          "status": "in_progress",
+          "nodes": {
+            "modify": [
+              "src/app/about/page.tsx"
+            ],
+            "depends_on": [
+              "src/lib/motion.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/about/page.tsx",
+              "to": "Brand heritage narrative",
+              "action": "add editorial section"
+            },
+            {
+              "from": "src/app/about/page.tsx",
+              "to": "Mission statement",
+              "action": "add display typography section"
+            },
+            {
+              "from": "src/app/about/page.tsx",
+              "to": "Timeline",
+              "action": "add milestone timeline"
+            }
+          ],
+          "implementation": "Enhance about page with: full brand narrative (editorial typography), mission statement (serif display), team section (photos + bios), timeline of milestones.",
+          "validation": "About page has narrative, mission, team, timeline. All use brand tokens. Editorial typography.",
+          "anti_hallucination": {
+            "anti_slop": "Real brand story, no 'Lorem ipsum' or filler",
+            "typography": "font-disp for headings, italic serif for quotes"
+          },
+          "swarm_finding": "About page exists. Need brand token cleanup, timeline, mission statement."
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "name": "Luxury Parity \u2014 Premium Differentiating Features",
+      "priority": "P2",
+      "est_hours": 14,
+      "sprints": [
+        "3.1 Live Bidding",
+        "3.2 Communication",
+        "3.3 Mobile UX",
+        "3.4 Seller & Loyalty",
+        "3.5 PWA & Notifications"
+      ],
+      "tasks": [
+        {
+          "id": "P3.1.1",
+          "name": "Build live bidding interface with WebSocket",
+          "type": "new-component",
+          "risk": "high",
+          "est_min": 300,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/auction/live-bidding.tsx"
+            ],
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts",
+              "src/components/motion/modal.tsx",
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "live-bidding.tsx",
+              "to": "WebSocket API",
+              "action": "connect for real-time updates"
+            },
+            {
+              "from": "live-bidding.tsx",
+              "to": "Bid increment buttons",
+              "action": "+500/+1000/+2000/+5000"
+            },
+            {
+              "from": "live-bidding.tsx",
+              "to": "Custom amount input",
+              "action": "number input with validation"
+            },
+            {
+              "from": "live-bidding.tsx",
+              "to": "Max bid toggle",
+              "action": "proxy bidding checkbox"
+            },
+            {
+              "from": "live-bidding.tsx",
+              "to": "Toast notifications",
+              "action": "new bid / outbid toasts"
+            }
+          ],
+          "implementation": "MAJOR FEATURE. Create LiveBidding component with: WebSocket connection for real-time updates, bid increment buttons, custom amount input, max bid toggle, bid confirmation modal, toast notifications for new bids and outbids, activity feed. Requires WebSocket backend.",
+          "validation": "WebSocket connects. Bid increments work. Confirmation modal appears. Toasts fire on events. Real-time updates sync.",
+          "anti_hallucination": {
+            "websocket_note": "WebSocket backend NOT YET IMPLEMENTED. UI-only for now.",
+            "state_management": "Use useState for bid amount, currentBid, bidHistory",
+            "error_handling": "Handle WebSocket disconnect gracefully",
+            "backend_dependency": "Requires /api/bids/[id]/ws endpoint"
+          }
+        },
+        {
+          "id": "P3.1.2",
+          "name": "Add bid confirmation modal and toast notifications",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/auction/bid-confirmation.tsx"
+            ],
+            "modify": [
+              "src/components/auction/live-bidding.tsx"
+            ],
+            "depends_on": [
+              "src/components/motion/modal.tsx",
+              "src/components/motion/toast.tsx"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "live-bidding.tsx",
+              "to": "BidConfirmation modal",
+              "action": "open on Place Bid click"
+            },
+            {
+              "from": "live-bidding.tsx",
+              "to": "Toast",
+              "action": "fire on bid placed / outbid"
+            }
+          ],
+          "implementation": "BidConfirmation modal: shows bid amount, product name, asks for confirmation. Toast: success ('Bid placed!') and warning ('You've been outbid!'). Use existing Modal and Toast components.",
+          "validation": "Click Place Bid \u2192 confirmation modal opens. Confirm \u2192 toast fires. Outbid \u2192 warning toast.",
+          "anti_hallucination": {
+            "verify_components": "Read motion/modal.tsx and motion/toast.tsx for APIs",
+            "motion_constraint": "duration-200 ease-out, no bouncy animations"
+          }
+        },
+        {
+          "id": "P3.2.1",
+          "name": "Add WhatsApp floating button for support",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 15,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/app/layout.tsx"
+            ],
+            "depends_on": [
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/layout.tsx",
+              "to": "WhatsApp floating button",
+              "action": "add conditionally on PDP/sell/contact"
+            }
+          ],
+          "implementation": "Floating WhatsApp button (bottom-right) visible on PDP (items > \u20b950K), Sell With Us, Contact pages. Opens wa.me link with pre-filled message. Green circle, MessageCircle icon.",
+          "validation": "WhatsApp button visible on correct pages. Link opens WhatsApp. Pre-filled message correct.",
+          "anti_hallucination": {
+            "url_pattern": "https://wa.me/PHONE?text=ENCODED_MESSAGE",
+            "conditional_render": "Only on specific routes, not globally"
+          }
+        },
+        {
+          "id": "P3.2.2",
+          "name": "Add 'Talk to a Specialist' CTA on high-value lots",
+          "type": "addition",
+          "risk": "none",
+          "est_min": 15,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "auction-detail.tsx",
+              "to": "Specialist CTA card",
+              "action": "conditional render for lots > \u20b91L"
+            }
+          ],
+          "implementation": "Show specialist CTA card on PDP for lots > \u20b91L: Headphones icon, 'Questions about this lot?', 'Talk to specialist \u2192' link to /contact.",
+          "validation": "CTA visible only on lots > \u20b91L. Link to /contact works. Icon present.",
+          "anti_hallucination": {
+            "threshold": "currentBid > 100000 (\u20b91L)",
+            "verify_icon": "Headphones from lucide-react"
+          }
+        },
+        {
+          "id": "P3.3.1",
+          "name": "Add mobile bottom tab bar",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 30,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/layout/mobile-tab-bar.tsx"
+            ],
+            "modify": [
+              "src/app/layout.tsx"
+            ],
+            "depends_on": [
+              "lucide-react",
+              "next/navigation"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "src/app/layout.tsx",
+              "to": "MobileTabBar",
+              "action": "conditional render on mobile"
+            },
+            {
+              "from": "MobileTabBar",
+              "to": "usePathname",
+              "action": "determine active tab"
+            }
+          ],
+          "implementation": "Mobile bottom tab bar: Home, Browse, Live, Cart, Account. Fixed bottom, z-50, md:hidden. Active tab highlighted in gold. Icons from lucide-react.",
+          "validation": "Tab bar visible on mobile only. Active tab highlighted. All tabs navigate correctly.",
+          "anti_hallucination": {
+            "mobile_only": "md:hidden class",
+            "touch_targets": "Min 44px height per tab",
+            "a11y": "aria-label on each tab"
+          }
+        },
+        {
+          "id": "P3.3.2",
+          "name": "Add sticky bottom action sheet on mobile PDP",
+          "type": "addition",
+          "risk": "low",
+          "est_min": 20,
+          "status": "pending",
+          "nodes": {
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "auction-detail.tsx",
+              "to": "Sticky bid bar",
+              "action": "add md:hidden fixed bottom bar"
+            }
+          ],
+          "implementation": "Fixed bottom bar on mobile: current bid on left, Place Bid button on right. bg-cream-2/95 backdrop-blur. Positioned above mobile tab bar (bottom-[60px]).",
+          "validation": "Sticky bar visible on mobile PDP only. Shows current bid + Place Bid button. Doesn't overlap tab bar.",
+          "anti_hallucination": {
+            "mobile_only": "md:hidden class",
+            "position": "bottom-[60px] to avoid tab bar overlap",
+            "use_formatINR": "formatINR for price display"
+          }
+        },
+        {
+          "id": "P3.4.1",
+          "name": "Build seller rating / verification system UI",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/seller/seller-info.tsx"
+            ],
+            "modify": [
+              "src/components/auction/auction-detail.tsx"
+            ],
+            "depends_on": [
+              "lucide-react"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "auction-detail.tsx",
+              "to": "SellerInfo",
+              "action": "render in lot details"
+            },
+            {
+              "from": "SellerInfo",
+              "to": "seller data",
+              "action": "display rating, verification, stats"
+            }
+          ],
+          "implementation": "SellerInfo component showing: verification badge, star rating, response time, join date, total sales. Rendered on PDP. Backend data later.",
+          "validation": "Seller info shows on PDP. All fields display. Verification badge visible.",
+          "anti_hallucination": {
+            "data_note": "Mock seller data for now. Real data from API later.",
+            "no_backend": "UI only in this phase"
+          }
+        },
+        {
+          "id": "P3.4.2",
+          "name": "Design loyalty / membership program page",
+          "type": "new-page",
+          "risk": "none",
+          "est_min": 90,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/app/membership/page.tsx"
+            ],
+            "depends_on": [
+              "src/components/layout/site-header.tsx",
+              "src/components/layout/footer.tsx",
+              "src/lib/motion.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "membership page",
+              "to": "Tier cards",
+              "action": "3 tiers: Collector, Enthusiast, Connoisseur"
+            }
+          ],
+          "implementation": "Membership page with 3 tiers: Collector (0-5 purchases), Enthusiast (5-20, reduced fees, early access), Connoisseur (20+, dedicated support, exclusive lots). Each tier has card with benefits list.",
+          "validation": "3 tiers visible. Benefits listed per tier. Responsive. Brand tokens correct.",
+          "anti_hallucination": {
+            "anti_slop": "Real benefit descriptions, no 'Feature 1/2/3'",
+            "typography": "font-disp for tier names, font-body for benefits"
+          }
+        },
+        {
+          "id": "P3.5.1",
+          "name": "Add PWA manifest and service worker",
+          "type": "config",
+          "risk": "medium",
+          "est_min": 60,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "public/manifest.json",
+              "public/sw.js"
+            ],
+            "modify": [
+              "src/app/layout.tsx"
+            ],
+            "depends_on": [],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "layout.tsx",
+              "to": "manifest.json",
+              "action": "link in <head>"
+            },
+            {
+              "from": "layout.tsx",
+              "to": "sw.js",
+              "action": "register service worker"
+            }
+          ],
+          "implementation": "Create manifest.json (name, icons, theme_color, background_color). Create service worker for offline caching. Register SW in layout.tsx. Add install prompt.",
+          "validation": "PWA install prompt appears. Offline mode shows cached pages. Manifest valid.",
+          "anti_hallucination": {
+            "icons_note": "Use placeholder icons. Real PWA icons needed.",
+            "cache_strategy": "Cache-first for static, network-first for API"
+          }
+        },
+        {
+          "id": "P3.5.2",
+          "name": "Build notification system UI",
+          "type": "new-component",
+          "risk": "low",
+          "est_min": 90,
+          "status": "pending",
+          "nodes": {
+            "create": [
+              "src/components/notifications/notification-center.tsx",
+              "src/app/account/notifications/page.tsx"
+            ],
+            "modify": [
+              "src/components/layout/site-header.tsx"
+            ],
+            "depends_on": [
+              "lucide-react",
+              "src/lib/utils.ts"
+            ],
+            "affected": []
+          },
+          "edges": [
+            {
+              "from": "site-header.tsx",
+              "to": "Bell icon",
+              "action": "add notification bell"
+            },
+            {
+              "from": "notification-center.tsx",
+              "to": "localStorage",
+              "action": "store preferences"
+            }
+          ],
+          "implementation": "NotificationCenter component (dropdown from header bell icon). Notifications page in account settings. Types: bid alerts, watchlist updates, price drops, new lot alerts. localStorage for now.",
+          "validation": "Bell icon in header. Dropdown shows notifications. Preferences save. Types work.",
+          "anti_hallucination": {
+            "data_note": "localStorage-based. Push notifications require backend.",
+            "no_backend": "UI only in this phase"
+          }
+        }
+      ]
+    }
+  ],
+  "impact_map": {
+    "src/app/account/wishlist/page.tsx": [
+      "P0.1",
+      "P1.1.3",
+      "P1.2.3"
+    ],
+    "src/app/account/bids/page.tsx": [
+      "P0.1",
+      "P1.1.3",
+      "P1.2.3"
+    ],
+    "src/app/account/orders/page.tsx": [
+      "P0.1",
+      "P1.1.3",
+      "P1.2.3",
+      "P2.5.1"
+    ],
+    "src/app/login/page.tsx": [
+      "P0.2"
+    ],
+    "src/app/signup/page.tsx": [
+      "P0.2"
+    ],
+    "src/app/forgot-password/page.tsx": [
+      "P0.2"
+    ],
+    "src/components/auction/auction-detail.tsx": [
+      "P0.3",
+      "P0.4",
+      "P1.3.1",
+      "P1.3.2",
+      "P1.3.3",
+      "P1.3.5",
+      "P1.4.3",
+      "P2.3.1",
+      "P2.3.2",
+      "P2.4.1",
+      "P2.4.2",
+      "P3.1.1",
+      "P3.2.2",
+      "P3.3.2",
+      "P3.4.1"
+    ],
+    "src/components/home/stats-bar.tsx": [
+      "P0.4"
+    ],
+    "src/components/home/market-moves.tsx": [
+      "P0.4"
+    ],
+    "src/components/home/hero.tsx": [
+      "P0.4"
+    ],
+    "src/app/error.tsx": [
+      "P1.1.1",
+      "P2.5.2"
+    ],
+    "src/app/checkout/page.tsx": [
+      "P1.1.1",
+      "P1.1.3",
+      "P1.1.4"
+    ],
+    "src/app/privacy/page.tsx": [
+      "P1.1.2"
+    ],
+    "src/app/cart/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/account/orders/[id]/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/account/profile/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/order/[id]/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/dashboard/analytics/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/dashboard/settings/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/dashboard/listings/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/app/dashboard/listings/new/photos/page.tsx": [
+      "P1.1.3"
+    ],
+    "src/components/layout/site-header.tsx": [
+      "P1.2.1",
+      "P1.2.2",
+      "P3.5.2"
+    ],
+    "src/components/layout/mega-menu.tsx": [
+      "P1.2.2"
+    ],
+    "src/components/layout/breadcrumb.tsx": [
+      "P1.2.3"
+    ],
+    "src/app/live-auctions/[slug]/page.tsx": [
+      "P1.2.3",
+      "P1.3.4",
+      "P2.5.1"
+    ],
+    "src/app/shop/page.tsx": [
+      "P1.2.3",
+      "P1.3.4",
+      "P2.5.1"
+    ],
+    "src/components/shared/image-gallery.tsx": [
+      "P1.3.1"
+    ],
+    "src/components/shared/size-guide.tsx": [
+      "P1.3.2"
+    ],
+    "src/app/page.tsx": [
+      "P1.3.4",
+      "P1.4.2",
+      "P2.1.1",
+      "P2.1.2"
+    ],
+    "src/components/shared/recently-viewed.tsx": [
+      "P1.3.4"
+    ],
+    "src/app/authentication/page.tsx": [
+      "P1.4.1"
+    ],
+    "src/components/layout/search-trigger.tsx": [
+      "P1.5.1"
+    ],
+    "src/components/home/how-it-works.tsx": [
+      "P2.1.2"
+    ],
+    "src/components/home/stay-ahead.tsx": [
+      "P2.1.3"
+    ],
+    "src/components/shop/shop-view.tsx": [
+      "P2.2.1",
+      "P2.2.2",
+      "P2.2.3",
+      "P2.4.1",
+      "P2.4.2"
+    ],
+    "src/components/shop/quick-view.tsx": [
+      "P2.2.3"
+    ],
+    "src/components/auction/price-history-chart.tsx": [
+      "P2.3.1"
+    ],
+    "src/components/shared/timer.tsx": [
+      "P2.4.2"
+    ],
+    "src/app/live-auctions/page.tsx": [
+      "P2.5.1"
+    ],
+    "src/components/shared/error-boundary.tsx": [
+      "P2.5.2"
+    ],
+    "src/app/journal/page.tsx": [
+      "P2.6.1"
+    ],
+    "src/app/journal/[slug]/page.tsx": [
+      "P2.6.1"
+    ],
+    "src/app/about/page.tsx": [
+      "P2.6.2"
+    ],
+    "src/components/auction/live-bidding.tsx": [
+      "P3.1.1",
+      "P3.1.2"
+    ],
+    "src/components/auction/bid-confirmation.tsx": [
+      "P3.1.2"
+    ],
+    "src/app/layout.tsx": [
+      "P3.2.1",
+      "P3.3.1",
+      "P3.5.1"
+    ],
+    "src/components/layout/mobile-tab-bar.tsx": [
+      "P3.3.1"
+    ],
+    "src/components/seller/seller-info.tsx": [
+      "P3.4.1"
+    ],
+    "src/app/membership/page.tsx": [
+      "P3.4.2"
+    ],
+    "public/manifest.json": [
+      "P3.5.1"
+    ],
+    "public/sw.js": [
+      "P3.5.1"
+    ],
+    "src/components/notifications/notification-center.tsx": [
+      "P3.5.2"
+    ],
+    "src/app/account/notifications/page.tsx": [
+      "P3.5.2"
+    ]
+  },
+  "parallel_groups": [
+    [
+      "P0.1",
+      "P0.2",
+      "P0.3",
+      "P1.1.1",
+      "P1.1.2",
+      "P1.2.1",
+      "P1.3.4",
+      "P1.4.1",
+      "P1.5.1",
+      "P2.1.3",
+      "P2.2.1",
+      "P2.6.1",
+      "P2.6.2",
+      "P3.1.2",
+      "P3.2.1",
+      "P3.4.2"
+    ],
+    [
+      "P0.4",
+      "P1.1.3",
+      "P1.2.2",
+      "P1.4.2",
+      "P2.2.2",
+      "P2.5.2",
+      "P3.3.1"
+    ],
+    [
+      "P1.1.4",
+      "P1.2.3",
+      "P1.3.1",
+      "P2.1.1",
+      "P2.2.3",
+      "P3.5.1",
+      "P3.5.2"
+    ],
+    [
+      "P1.3.2",
+      "P2.1.2",
+      "P2.5.1"
+    ],
+    [
+      "P1.3.3"
+    ],
+    [
+      "P1.3.5"
+    ],
+    [
+      "P1.4.3"
+    ],
+    [
+      "P2.3.1"
+    ],
+    [
+      "P2.3.2"
+    ],
+    [
+      "P2.4.1"
+    ],
+    [
+      "P2.4.2"
+    ],
+    [
+      "P3.1.1"
+    ],
+    [
+      "P3.2.2"
+    ],
+    [
+      "P3.3.2"
+    ],
+    [
+      "P3.4.1"
+    ]
+  ]
+}

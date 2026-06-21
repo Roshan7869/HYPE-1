@@ -30,9 +30,11 @@ export function AnimatedCounter({
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
-  // SSR + first paint: show final value (no animation) so users never see "0".
+  const [mounted, setMounted] = useState(false);
   const [value, setValue] = useState(to);
   const hasAnimated = useRef(false);
+
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     if (!inView || hasAnimated.current) return;
@@ -52,6 +54,18 @@ export function AnimatedCounter({
   }, [inView, from, to, duration]);
 
   const display = format ? format(value) : Math.round(value).toLocaleString("en-IN");
+
+  // SSR + first client paint: show raw number to avoid hydration mismatch
+  // from locale-dependent formatting differences between Node and browser.
+  if (!mounted) {
+    return (
+      <span ref={ref} className={className}>
+        {prefix}
+        {Math.round(to)}
+        {suffix}
+      </span>
+    );
+  }
 
   return (
     <span ref={ref} className={className}>

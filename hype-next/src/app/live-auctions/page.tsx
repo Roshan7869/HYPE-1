@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
 import { LiveAuctionsView } from "./_components/live-auctions-view";
+import { ErrorBoundary } from "@/components/motion/error-boundary";
 import { getLiveAuctions, getUpcomingAuctions, getSoldAuctions } from "@/lib/mock-data";
 
 export const metadata = {
@@ -27,16 +28,15 @@ export default function LiveAuctionsPage({ searchParams }: PageProps) {
         ? getSoldAuctions()
         : getLiveAuctions();
 
-  const featured =
-    status === "live"
-      ? (items.find((a) => a.name.includes("Air Jordan 1 Retro")) ?? items[0])
-      : items[0];
+  const featured = items[0];
   const others = featured ? items.filter((a) => a.id !== featured.id) : items;
 
   return (
     <div className="page">
       <SiteHeader />
-      <LiveAuctionsView status={status} items={items} featured={featured ?? null} others={others} />
+      <ErrorBoundary label="Auctions grid">
+        <LiveAuctionsView status={status} items={items} featured={featured ?? null} others={others} />
+      </ErrorBoundary>
       <Footer />
     </div>
   );

@@ -17,7 +17,9 @@ import {
   Home,
   CircleDot,
 } from "lucide-react";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { fadeUp, stagger, reduceMotion } from "@/lib/motion";
+import { SectionReveal, EmptyState } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 const STATS = [
@@ -108,55 +110,65 @@ export default function OrdersPage() {
 
   return (
     <div>
+      <Breadcrumb
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Dashboard" },
+          { label: "Orders & Shipments" },
+        ]}
+      />
+      <div className="px-6 md:px-8">
       <motion.div
         className="dash-head"
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={reduceMotion({ duration: 0.4, ease: [0.16, 1, 0.3, 1] })}
       >
-        <h1 className="font-disp text-[48px] font-extrabold leading-[1.02] tracking-tighter2">
+        <h1 className="font-disp text-display font-extrabold leading-[1.02] tracking-tighter">
           Orders &amp; Shipments
         </h1>
-        <p className="mt-2 text-[18px] text-muted">
+        <p className="mt-2 text-lg text-muted">
           Track pickups, authentication progress and completed orders.
         </p>
       </motion.div>
 
-      <motion.div
-        className="my-6 grid grid-cols-2 gap-4 lg:grid-cols-5"
-        variants={stagger(0.05, 0.05)}
-        initial="hidden"
-        animate="show"
-      >
-        {STATS.map((s) => {
-          const Icon = s.icon;
-          return (
-            <motion.div
-              key={s.label}
-              variants={fadeUp}
-              whileHover={{ y: -3 }}
-              transition={reduceMotion({ duration: 0.2 })}
-              className="rounded-hype bg-black p-5 text-white"
-            >
-              <div className="flex items-center gap-2.5 text-[14px] font-semibold text-[#e7e2da]">
-                <Icon className="h-5 w-5" strokeWidth={1.8} />
-                {s.label}
-              </div>
-              <div className="my-2 font-disp text-[46px] font-extrabold leading-none">{s.n}</div>
-              <div className="text-[12px] text-[#8c867b]">{s.sub}</div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+      <SectionReveal>
+        <motion.div
+          className="my-6 grid grid-cols-2 gap-4 lg:grid-cols-5"
+          variants={stagger(0.05, 0.05)}
+          initial="hidden"
+          animate="show"
+        >
+          {STATS.map((s) => {
+            const Icon = s.icon;
+            return (
+              <motion.div
+                key={s.label}
+                variants={fadeUp}
+                whileHover={{ y: -3 }}
+                transition={reduceMotion({ duration: 0.2 })}
+                className="rounded-hype-lg bg-black p-5 text-white"
+              >
+                <div className="flex items-center gap-2.5 text-base font-semibold text-[#e7e2da]">
+                  <Icon className="h-5 w-5" strokeWidth={1.8} />
+                  {s.label}
+                </div>
+                <div className="my-2 font-disp text-display-sm font-extrabold leading-none">{s.n}</div>
+                <div className="text-sm text-[#8c867b]">{s.sub}</div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </SectionReveal>
 
       <LayoutGroup id="dashboard-orders-tabs">
-        <div className="mb-5.5 flex flex-wrap items-center gap-3">
+        <div className="mb-6 flex flex-wrap items-center gap-3">
           {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={cn(
-                "relative rounded-full px-[26px] py-3 text-[15px] font-semibold transition-colors",
+                "relative rounded-full px-[26px] py-3 text-base font-semibold transition-colors",
                 tab === t ? "text-white" : "bg-transparent text-muted hover:text-ink",
               )}
             >
@@ -170,7 +182,8 @@ export default function OrdersPage() {
               <span className="relative z-10">{t}</span>
             </button>
           ))}
-          <div className="ml-auto flex items-center gap-[18px] rounded-[12px] border border-line bg-cream-2 px-[18px] py-3 text-[14px] font-medium">
+          <div className="ml-auto flex items-center gap-2 rounded-[12px] border border-line bg-cream-2 px-[18px] py-3 text-base font-medium">
+            <TrendingUp className="h-3.5 w-3.5 text-muted" strokeWidth={1.8} />
             Sort by: Newest
             <ChevronDown className="h-3 w-3" />
           </div>
@@ -180,158 +193,161 @@ export default function OrdersPage() {
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-[1fr_380px]">
         <div>
           {filtered.length === 0 ? (
-            <div className="rounded-hype-lg border border-dashed border-line bg-cream-2 p-12 text-center">
-              <Package className="mx-auto h-10 w-10 text-muted-2" strokeWidth={1.4} />
-              <p className="mt-3 font-disp text-[20px] font-extrabold">No orders here yet</p>
-              <p className="mt-1 text-[14px] text-muted">
-                When an order matches this status, it&apos;ll show up here.
-              </p>
-            </div>
+            <EmptyState
+              icon={<Package className="h-6 w-6" strokeWidth={1.4} />}
+              title="No orders here yet"
+              description="When an order matches this status, it'll show up here."
+            />
           ) : (
-            <motion.div
-              key={tab}
-              variants={stagger(0.07, 0.05)}
-              initial="hidden"
-              animate="show"
-            >
-            {filtered.map((o) => {
-              const open = expanded === o.id;
-              return (
-                <motion.div
-                  key={o.id}
-                  variants={fadeUp}
-                  layout
-                  className="mb-5 rounded-hype-lg border border-line-soft bg-cream-2 p-6 transition-shadow hover:shadow-sm"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-disp text-[22px] font-extrabold">{o.name}</h3>
-                      <div className="mt-1 flex items-center gap-3 text-[13px] text-muted">
-                        <span>{o.id}</span>
-                        <span>•</span>
-                        <span>Buyer: {o.buyer}</span>
-                        <span>•</span>
-                        <span>{o.orderedOn}</span>
+            <SectionReveal delay={0.05}>
+              <motion.div
+                key={tab}
+                variants={stagger(0.07, 0.05)}
+                initial="hidden"
+                animate="show"
+              >
+              {filtered.map((o) => {
+                const open = expanded === o.id;
+                return (
+                  <motion.div
+                    key={o.id}
+                    variants={fadeUp}
+                    layout
+                    className="mb-5 rounded-hype-lg border border-line-soft bg-cream-2 p-6 transition-shadow hover:shadow-sm"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-disp text-xl font-extrabold">{o.name}</h3>
+                        <div className="mt-1 flex items-center gap-3 text-sm text-muted">
+                          <span>{o.id}</span>
+                          <span>•</span>
+                          <span>Buyer: {o.buyer}</span>
+                          <span>•</span>
+                          <span>{o.orderedOn}</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                          Amount
+                        </div>
+                        <div className="font-disp text-lg font-extrabold">{o.amount}</div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
-                        Amount
-                      </div>
-                      <div className="font-disp text-[20px] font-extrabold">{o.amount}</div>
+
+                    <div className="my-2 flex items-center gap-2 font-semibold text-hype-red">
+                      <CircleDot className="h-4 w-4" />
+                      {o.due}
                     </div>
-                  </div>
+                    <p className="mb-4 text-base text-muted">{o.desc}</p>
 
-                  <div className="my-2 flex items-center gap-2 font-semibold text-hype-red">
-                    <CircleDot className="h-4 w-4" />
-                    {o.due}
-                  </div>
-                  <p className="mb-4 text-[15px] text-muted">{o.desc}</p>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      onClick={() => setExpanded(open ? null : o.id)}
-                      className="rounded-[10px] bg-ink px-6 py-3 text-[14px] font-semibold text-white hover:bg-black"
-                    >
-                      {o.action}
-                      <ArrowRight className="ml-2 inline-block h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={() => setExpanded(open ? null : o.id)}
-                      className="rounded-[10px] border border-line bg-white px-5 py-3 text-[14px] font-semibold text-ink hover:border-ink"
-                    >
-                      {open ? "Hide timeline" : "View timeline"}
-                    </button>
-                  </div>
-
-                  <AnimatePresence initial={false}>
-                    {open && o.status !== "cancelled" && (
-                      <motion.div
-                        key="timeline"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={reduceMotion({ duration: 0.3, ease: [0.16, 1, 0.3, 1] })}
-                        style={{ overflow: "hidden" }}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        onClick={() => setExpanded(open ? null : o.id)}
+                        className="rounded-[10px] bg-ink px-6 py-3 text-base font-semibold text-white hover:bg-black"
                       >
-                        <div className="border-t border-line-soft pt-5">
-                          <div className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-muted">
-                            Status timeline
+                        {o.action}
+                        <ArrowRight className="ml-2 inline-block h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={() => setExpanded(open ? null : o.id)}
+                        className="rounded-[10px] border border-line bg-white px-5 py-3 text-base font-semibold text-ink hover:border-ink"
+                      >
+                        {open ? "Hide timeline" : "View timeline"}
+                      </button>
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {open && o.status !== "cancelled" && (
+                        <motion.div
+                          key="timeline"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={reduceMotion({ duration: 0.3, ease: [0.16, 1, 0.3, 1] })}
+                          style={{ overflow: "hidden" }}
+                        >
+                          <div className="border-t border-line-soft pt-5">
+                            <div className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-muted">
+                              Status timeline
+                            </div>
+                            <ol className="relative pl-7">
+                              <span
+                                aria-hidden
+                                className="absolute left-[10px] top-1.5 bottom-1.5 w-px bg-line"
+                              />
+                              {TIMELINE.map((step, i) => {
+                                const active = getActiveStep(o.status);
+                                const done = active > i;
+                                const current = active === i;
+                                const Icon = step.icon;
+                                return (
+                                  <li key={step.key} className="relative mb-4 last:mb-0">
+                                    <span
+                                      className={cn(
+                                        "absolute -left-7 top-0 flex h-5 w-5 items-center justify-center rounded-full border-2",
+                                        done
+                                          ? "border-ink bg-ink text-white"
+                                          : current
+                                            ? "border-ink bg-white text-ink"
+                                            : "border-line bg-cream-2 text-muted-2",
+                                      )}
+                                    >
+                                      {done ? (
+                                        <Check className="h-3 w-3" strokeWidth={3} />
+                                      ) : (
+                                        <Icon className="h-3 w-3" strokeWidth={2} />
+                                      )}
+                                    </span>
+                                    <div
+                                      className={cn(
+                                        "text-base font-bold",
+                                        done || current ? "text-ink" : "text-muted-2",
+                                      )}
+                                    >
+                                      {step.label}
+                                      {current && (
+                                        <span className="ml-2 rounded-full bg-hype-red/10 px-2 py-0.5 text-xs font-bold text-hype-red">
+                                          Current
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="text-sm text-muted">{step.when}</div>
+                                  </li>
+                                );
+                              })}
+                            </ol>
                           </div>
-                          <ol className="relative pl-7">
-                            <span
-                              aria-hidden
-                              className="absolute left-[10px] top-1.5 bottom-1.5 w-px bg-line"
-                            />
-                            {TIMELINE.map((step, i) => {
-                              const active = getActiveStep(o.status);
-                              const done = active > i;
-                              const current = active === i;
-                              const Icon = step.icon;
-                              return (
-                                <li key={step.key} className="relative mb-4 last:mb-0">
-                                  <span
-                                    className={cn(
-                                      "absolute -left-7 top-0 flex h-5 w-5 items-center justify-center rounded-full border-2",
-                                      done
-                                        ? "border-ink bg-ink text-white"
-                                        : current
-                                          ? "border-ink bg-white text-ink"
-                                          : "border-line bg-cream-2 text-muted-2",
-                                    )}
-                                  >
-                                    {done ? (
-                                      <Check className="h-3 w-3" strokeWidth={3} />
-                                    ) : (
-                                      <Icon className="h-3 w-3" strokeWidth={2} />
-                                    )}
-                                  </span>
-                                  <div
-                                    className={cn(
-                                      "text-[14px] font-bold",
-                                      done || current ? "text-ink" : "text-muted-2",
-                                    )}
-                                  >
-                                    {step.label}
-                                    {current && (
-                                      <span className="ml-2 rounded-full bg-hype-red/10 px-2 py-0.5 text-[11px] font-bold text-hype-red">
-                                        Current
-                                      </span>
-                                    )}
-                                  </div>
-                                  <div className="text-[13px] text-muted">{step.when}</div>
-                                </li>
-                              );
-                            })}
-                          </ol>
-                        </div>
-                      </motion.div>
-                    )}
-                    {open && o.status === "cancelled" && (
-                      <motion.div
-                        key="cancelled"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={reduceMotion({ duration: 0.25 })}
-                        style={{ overflow: "hidden" }}
-                      >
-                        <div className="border-t border-line-soft pt-5 text-[14px] text-muted">
-                          This order was cancelled. Funds (if any) have been returned to the buyer.
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-            </motion.div>
+                        </motion.div>
+                      )}
+                      {open && o.status === "cancelled" && (
+                        <motion.div
+                          key="cancelled"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={reduceMotion({ duration: 0.25 })}
+                          style={{ overflow: "hidden" }}
+                        >
+                          <div className="border-t border-line-soft pt-5 text-base text-muted">
+                            This order was cancelled. Funds (if any) have been returned to the buyer.
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+              </motion.div>
+            </SectionReveal>
           )}
         </div>
 
         <aside className="space-y-6">
-          <InsightsCard />
+          <SectionReveal delay={0.1}>
+            <InsightsCard />
+          </SectionReveal>
         </aside>
+      </div>
       </div>
     </div>
   );
@@ -340,34 +356,34 @@ export default function OrdersPage() {
 function InsightsCard() {
   return (
     <div className="rounded-hype-lg border border-line-soft bg-cream-2 p-6">
-      <h3 className="mb-5 font-disp text-[20px] font-extrabold">Insights</h3>
+      <h3 className="mb-5 font-disp text-lg font-extrabold">Insights</h3>
 
       <Block label="Top Category" value="Sneakers" sub="↑ 12% this week" positive />
       <Block label="Conversion Rate" value="8.4%" sub="Above seller average" />
       <Block label="Avg. Days to Sell" value="3.2d" sub="Faster than 78% of sellers" positive />
 
       <div className="mt-4 border-t border-line-soft pt-4">
-        <h4 className="text-[14px] font-bold text-muted">Top Item</h4>
+        <h4 className="text-base font-bold text-muted">Top Item</h4>
         <div className="mt-2 flex items-center gap-3">
-          <div className="h-[46px] w-[46px] flex-none rounded-[10px] bg-[linear-gradient(150deg,#3a2546,#160a1e)]" />
+          <div className="h-[46px] w-[46px] flex-none rounded-[10px] bg-[linear-gradient(150deg,#8E6E33,#0c0b0a)]" />
           <div>
-            <b className="block text-[15px] font-bold">Air Jordan 1 Mocha</b>
-            <span className="text-[13px] text-muted">2 sold this week</span>
+            <b className="block text-base font-bold">Air Jordan 1 Mocha</b>
+            <span className="text-sm text-muted">2 sold this week</span>
           </div>
         </div>
-        <button className="mt-3.5 w-full rounded-[10px] bg-ink py-3 text-[14px] font-semibold text-white hover:bg-black">
+        <button className="mt-3.5 w-full rounded-[10px] bg-ink py-3 text-base font-semibold text-white hover:bg-black">
           List Similar
         </button>
       </div>
 
       <div className="mt-4 border-t border-line-soft pt-4">
-        <h4 className="text-[14px] font-bold">Need help?</h4>
-        <p className="mt-1.5 text-[14px] leading-[1.45] text-muted">
+        <h4 className="text-base font-bold">Need help?</h4>
+        <p className="mt-1.5 text-base leading-[1.45] text-muted">
           Our seller support team is available 9 AM – 9 PM IST.
         </p>
         <a
           href="/contact"
-          className="mt-3 inline-flex items-center gap-2 text-[14px] font-bold"
+          className="mt-3 inline-flex items-center gap-2 text-base font-bold"
         >
           Contact Support
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -390,12 +406,12 @@ function Block({
 }) {
   return (
     <div className="border-t border-line-soft py-4 first:border-t-0 first:pt-0">
-      <div className="flex items-center gap-1.5 text-[14px] text-muted">
+      <div className="flex items-center gap-1.5 text-base text-muted">
         <Box className="h-3.5 w-3.5 opacity-50" />
         {label}
       </div>
-      <div className="mt-1.5 font-disp text-[30px] font-extrabold">{value}</div>
-      <div className={cn("text-[13px]", positive ? "font-semibold text-hype-green-ink" : "text-muted")}>
+      <div className="mt-1.5 font-disp text-hero-md font-extrabold">{value}</div>
+      <div className={cn("text-sm", positive ? "font-semibold text-hype-green-ink" : "text-muted")}>
         {positive && <TrendingUp className="mr-1 inline-block h-3.5 w-3.5" />}
         {sub}
       </div>

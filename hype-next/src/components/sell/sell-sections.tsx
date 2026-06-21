@@ -52,28 +52,28 @@ const TIERS = [
     name: "New Seller",
     requirement: "Complete registration and list 1 item.",
     perks: ["List upto 5 items", "Basic seller support", "Access to resources"],
-    bgClass: "from-[#7c5028] to-[#3a2412]",
+    bgClass: "from-gold-dark to-ink",
   },
   {
     label: "Silver",
     name: "Verified Seller",
     requirement: "10+ successful sales and ID verified.",
     perks: ["List upto 50 items", "Priority support", "Insights Dashboard"],
-    bgClass: "from-[#8e8e8e] to-[#3a3a3a]",
+    bgClass: "from-ink-dim to-ink-soft",
   },
   {
     label: "Gold",
     name: "Trusted Seller",
     requirement: "50+ successful sales and 4.8+ rating.",
     perks: ["List upto 200 items", "Lower selling fees", "Early feature access"],
-    bgClass: "from-[#c9a25e] to-[#7a5a2e]",
+    bgClass: "from-gold to-gold-dark",
   },
   {
     label: "Platinum",
     name: "Elite Seller",
     requirement: "100+ successful sales and ID verified.",
     perks: ["Unlimited listings", "Lowest selling fees", "Dedicated account manager"],
-    bgClass: "from-[#8a8a92] to-[#2a2a30]",
+    bgClass: "from-ink-dim to-ink",
   },
 ];
 
@@ -82,34 +82,38 @@ export function SellHero() {
     <section className="bg-cream">
       <div className="wrap grid items-center gap-10 py-16 md:grid-cols-2">
         <div>
-          <h1 className="font-disp text-[80px] font-extrabold leading-[0.86] tracking-tighter2">
+          <h1 className="font-disp text-5xl font-extrabold leading-[0.86] tracking-tighter">
             List, Ship
             <br />
             Get Paid.
           </h1>
-          <p className="mt-5 max-w-[520px] text-[18px] text-muted">
+          <p className="mt-5 max-w-[520px] text-lg text-ink-muted">
             The Hype Company is the trusted marketplace for verified resale, secure selling, and
             market-driven pricing across all hype categories.
           </p>
           <div className="mt-8 flex flex-wrap gap-3.5">
             <Link
               href="/dashboard/listings/new"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink px-7 text-[15px] font-semibold tracking-[0.04em] text-white transition-colors hover:bg-black"
+              className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink px-7 text-base font-semibold tracking-button text-cream-2 transition-colors hover:bg-black active:scale-[0.97]"
             >
               Start Selling
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="#features"
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-7 text-[15px] font-semibold tracking-[0.04em] text-ink transition-colors hover:bg-ink hover:text-white"
+              className="inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink px-7 text-base font-semibold tracking-button text-ink transition-colors hover:bg-ink hover:text-cream-2 active:scale-[0.97]"
             >
               Learn More
             </Link>
           </div>
         </div>
-        <div className="relative aspect-[5/4] overflow-hidden rounded-hype-lg bg-[linear-gradient(135deg,#d8ccba,#9a8366)]">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-disp text-[20px] font-extrabold uppercase tracking-[0.18em] text-white/80">
+        <div className="relative aspect-[5/4] overflow-hidden rounded-hype-lg bg-gradient-to-br from-sand to-ink-dim">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+            <div className="h-px w-12 bg-gold/60" />
+            <p className="font-disp text-base italic leading-snug text-cream-2/90 md:text-md">
+              From your shelf to the world&apos;s most-watched auction floor.
+            </p>
+            <span className="font-disp text-lg font-extrabold uppercase tracking-eyebrow text-cream-2/80">
               HYPE Packaging
             </span>
           </div>
@@ -123,23 +127,23 @@ export function SellSteps() {
   return (
     <section className="bg-cream py-20">
       <div className="wrap">
-        <h2 className="mb-12 text-center font-disp text-[36px] font-extrabold tracking-tighter2">
+        <h2 className="mb-12 text-center font-disp text-headline font-extrabold tracking-tighter">
           How Selling Works
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SELL_STEPS.map((step, i) => (
             <ScrollReveal key={step.n} delay={i * 0.08}>
               <div className="relative rounded-hype-lg border border-line-soft bg-cream-2 p-6">
-                <div className="absolute right-4 top-1 font-disp text-[64px] font-extrabold leading-none text-ink/5">
+                <div className="absolute right-4 top-1 font-disp text-poster-md font-extrabold leading-none text-ink/5">
                   {step.n}
                 </div>
                 <div className="step-icon">
-                  <span className="font-disp text-[24px] font-extrabold">{step.n}</span>
+                  <span className="font-disp text-xl font-extrabold">{step.n}</span>
                 </div>
-                <div className="mt-4 font-disp text-[24px] font-extrabold leading-none">
+                <div className="mt-4 font-disp text-xl font-extrabold leading-none">
                   {step.n}
                 </div>
-                <p className="mt-2 text-[14px] text-muted">{step.desc}</p>
+                <p className="mt-2 text-base text-ink-muted">{step.desc}</p>
               </div>
             </ScrollReveal>
           ))}
@@ -153,7 +157,7 @@ export function SellFeatures() {
   return (
     <section id="features" className="bg-cream py-20">
       <div className="wrap">
-        <h2 className="mb-12 font-disp text-[36px] font-extrabold tracking-tighter2">
+        <h2 className="mb-12 font-disp text-headline font-extrabold tracking-tighter">
           Built for sellers
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -166,10 +170,10 @@ export function SellFeatures() {
                     <Icon className="h-7 w-7" strokeWidth={1.7} />
                   </div>
                   <div>
-                    <h3 className="font-disp text-[20px] font-extrabold leading-tight tracking-tighter2">
+                    <h3 className="font-disp text-lg font-extrabold leading-tight tracking-tighter">
                       {f.title}
                     </h3>
-                    <p className="mt-1.5 text-[14px] text-muted">{f.desc}</p>
+                    <p className="mt-1.5 text-base text-ink-muted">{f.desc}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -185,46 +189,46 @@ export function SellTiers() {
   return (
     <section className="bg-cream py-20">
       <div className="wrap">
-        <h2 className="mb-12 text-center font-disp text-[36px] font-extrabold tracking-tighter2">
+        <h2 className="mb-12 text-center font-disp text-headline font-extrabold tracking-tighter">
           Badge Tiers
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TIERS.map((tier, i) => (
             <ScrollReveal key={tier.label} delay={i * 0.06}>
               <div className="relative overflow-hidden rounded-hype-lg border border-line-soft bg-cream-2">
-                <div className={cn("bg-gradient-to-br p-6 text-white", tier.bgClass)}>
+                <div className={cn("bg-gradient-to-br p-6 text-cream-2", tier.bgClass)}>
                   <div className="flex items-center justify-between">
-                    <div className="font-disp text-[40px] font-extrabold leading-none">
+                    <div className="font-disp text-3xl font-extrabold leading-none">
                       {tier.label[0]}
                     </div>
                     <svg
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="h-7 w-7 text-white/90"
+                      className="h-7 w-7 text-cream-2/90"
                     >
                       <path d="m12 2 3 6.5 7 .8-5.2 4.7 1.5 6.9L12 17.8 5.7 20.9l1.5-6.9L2 9.3l7-.8z" />
                     </svg>
                   </div>
-                  <div className="mt-2 text-[12px] font-semibold uppercase tracking-[0.16em] opacity-80">
+                  <div className="mt-2 text-sm font-semibold uppercase tracking-eyebrow opacity-80">
                     {tier.label} Tier
                   </div>
                 </div>
                 <div className="p-6">
-                  <h3 className="font-disp text-[24px] font-extrabold tracking-tighter2">
+                  <h3 className="font-disp text-xl font-extrabold tracking-tighter">
                     {tier.name}
                   </h3>
-                  <div className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
+                  <div className="mt-3 text-xs font-bold uppercase tracking-eyebrow text-ink-muted">
                     Requirement
-                    <b className="mt-1 block text-[14px] font-medium normal-case tracking-normal text-ink">
+                    <b className="mt-1 block text-base font-medium normal-case tracking-normal text-ink">
                       {tier.requirement}
                     </b>
                   </div>
-                  <div className="mt-5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
+                  <div className="mt-5 text-xs font-bold uppercase tracking-eyebrow text-ink-muted">
                     Perks
                   </div>
                   <div className="mt-2 space-y-1.5">
                     {tier.perks.map((p) => (
-                      <div key={p} className="flex items-center gap-2 text-[13px]">
+                      <div key={p} className="flex items-center gap-2 text-sm">
                         <Check className="h-4 w-4 flex-none text-hype-green-ink" strokeWidth={2.5} />
                         {p}
                       </div>
@@ -244,21 +248,21 @@ export function ReadyToSell() {
   return (
     <section className="bg-cream py-20">
       <div className="wrap">
-        <div className="rounded-hype-lg bg-ink p-12 text-center text-white md:p-16">
-          <h2 className="font-disp text-[64px] font-extrabold uppercase leading-[0.86] tracking-tighter2">
+        <div className="rounded-hype-lg bg-ink p-12 text-center text-cream-2 md:p-16">
+          <h2 className="font-disp text-poster-md font-extrabold uppercase leading-[0.86] tracking-tighter">
             Ready To Sell?
           </h2>
-          <p className="mt-4 text-[18px] text-[#b7b0a4]">
+          <p className="mt-4 text-lg text-cream-2/70">
             Join thousands of sellers earning with HYPE.
           </p>
           <Link
             href="/dashboard/listings/new"
-            className="mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-cream px-7 text-[15px] font-semibold tracking-[0.04em] text-ink transition-colors hover:bg-white"
+            className="mt-8 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-cream px-7 text-base font-semibold tracking-button text-ink transition-colors hover:bg-white active:scale-[0.97]"
           >
             Apply To Sell
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <div className="mt-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7c756a]">
+          <div className="mt-6 text-sm font-semibold uppercase tracking-eyebrow text-cream-2/50">
             Note — Application reviewed within 48 hours. Document verification required.
           </div>
         </div>

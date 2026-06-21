@@ -9,20 +9,23 @@ export interface Crumb {
 
 export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <div className="bg-white">
-      <div className="wrap flex items-center gap-2.5 py-[22px] text-[14px] font-medium text-muted">
+    <div className="border-b border-line/40 bg-cream-2/80 backdrop-blur-sm">
+      <div className="wrap flex items-center gap-2 py-4 text-2xs font-semibold uppercase tracking-eyebrow text-ink-muted">
         {crumbs.map((c, i) => {
           const isLast = i === crumbs.length - 1;
           return (
             <Fragment key={i}>
               {c.href && !isLast ? (
-                <Link href={c.href} className="hover:text-ink">
+                <Link
+                  href={c.href}
+                  className="transition-colors duration-200 hover:text-ink"
+                >
                   {c.label}
                 </Link>
               ) : (
-                <span className={isLast ? "font-semibold text-ink" : ""}>{c.label}</span>
+                <span className={isLast ? "text-ink" : ""}>{c.label}</span>
               )}
-              {!isLast && <ChevronRight className="h-3.5 w-3.5 opacity-50" />}
+              {!isLast && <ChevronRight className="h-2.5 w-2.5 text-ink-dim" strokeWidth={2} />}
             </Fragment>
           );
         })}

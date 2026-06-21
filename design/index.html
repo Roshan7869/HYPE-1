@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hype – Hero & Nav</title>
+    <style>
+        /* ---------- Base tokens ---------- */
+
+        :root {
+            --color-accent: #0f66ff;
+            --color-accent-focus: #1a75ff;
+            --color-canvas: #ffffff;
+            --color-canvas-soft: #f5f5f7;
+            --color-ink: #1d1d1f;
+            --color-ink-muted: #6a6a6a;
+            --color-hairline: #e0e0e0;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-section: 80px;
+            --radius-pill: 9999px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-soft: 0 5px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        /* ---------- Reset ---------- */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--color-canvas);
+            color: var(--color-ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---------- Global nav ---------- */
+
+        .global-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(12px);
+            color: #ffffff;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            padding: 0 var(--space-lg);
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex: 1;
+            justify-content: center;
+            gap: var(--space-lg);
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: #ffffff;
+            text-decoration: none;
+            opacity: 0.86;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+        }
+
+        .nav-cta {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .nav-menu-icon {
+            display: none;
+            margin-left: auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: transparent;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-menu-icon span {
+            display: block;
+            width: 14px;
+            height: 2px;
+            border-radius: 999px;
+            background-color: #ffffff;
+        }
+
+        /* ---------- Buttons ---------- */
+
+        .btn-pill-primary,
+        .btn-pill-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 24px;
+            border-radius: var(--radius-pill);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.12s ease,
+                color 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-pill-primary {
+            background-color: var(--color-accent);
+            color: #ffffff;
+        }
+
+        .btn-pill-primary:hover {
+            background-color: var(--color-accent-focus);
+        }
+
+        .btn-pill-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-pill-secondary {
+            background-color: transparent;
+            color: var(--color-accent);
+            border: 1px solid var(--color-accent);
+        }
+
+        .btn-pill-secondary:hover {
+            background-color: rgba(15, 102, 255, 0.08);
+        }
+
+        /* ---------- Hero ---------- */
+
+        .hero {
+            background: radial-gradient(circle at top left, #f9fbff 0, #f5f5f7 40%, #ffffff 100%);
+            padding: var(--space-section) var(--space-lg) var(--space-section);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .hero-tagline {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--color-ink-muted);
+            margin: 0 0 var(--space-sm);
+        }
+
+        .hero-title {
+            font-size: 40px;
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin: 0 0 var(--space-md);
+        }
+
+        .hero-subcopy {
+            margin: 0 0 var(--space-lg);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-ink-muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xl);
+        }
+
+        .hero-metric {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-ink-muted);
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-card {
+            background-color: var(--color-canvas-soft);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-soft);
+            max-width: 380px;
+        }
+
+        .hero-card-tag {
+            display: inline-flex;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background-color: #ffffff;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--color-ink-muted);
+            margin-bottom: var(--space-sm);
+        }
+
+        .hero-card-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 0 0 var(--space-sm);
+        }
+
+        .hero-card-subtitle {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--color-ink-muted);
+            margin: 0 0 var(--space-lg);
+        }
+
+        .hero-card-footer {
+            font-size: 13px;
+            color: var(--color-ink-muted);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .hero-card-footer .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background-color: var(--color-ink-muted);
+        }
+
+        /* ---------- Responsive ---------- */
+
+        @media (max-width: 900px) {
+            .nav-inner {
+                height: 52px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-menu-icon {
+                display: inline-flex;
+            }
+
+            .hero-inner {
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--space-lg);
+            }
+
+            .hero {
+                padding-top: var(--space-section);
+            }
+
+            .hero-visual {
+                justify-content: flex-start;
+            }
+
+            .hero-card {
+                max-width: 100%;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="global-nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">Hype</a>
+
+            <nav class="nav-links">
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#resources" class="nav-link">Resources</a>
+            </nav>
+
+            <div class="nav-cta">
+                <a href="#contact" class="btn-pill-primary">Book a call</a>
+            </div>
+
+            <button class="nav-menu-icon" aria-label="Open navigation">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-tagline">Luxury‑grade digital for bold brands</p>
+                    <h1 class="hero-title">
+                        We turn ambitious ideas into smooth, high‑performing products.
+                    </h1>
+                    <p class="hero-subcopy">
+                        Hype partners with founders and teams to design, build, and optimize
+                        premium experiences that feel as refined as Nike, Airbnb, and Apple.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#work" class="btn-pill-primary">View case studies</a>
+                        <a href="#services" class="btn-pill-secondary">Explore services</a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <div class="hero-metric">
+                            <span class="metric-label">Average uplift</span>
+                            <span class="metric-value">+32%</span>
+                        </div>
+                        <div class="hero-metric">
+                            <span class="metric-label">Projects shipped</span>
+                            <span class="metric-value">120+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-tag">Featured build</div>
+                        <h2 class="hero-card-title">Next‑gen SaaS dashboard</h2>
+                        <p class="hero-card-subtitle">
+                            From cluttered MVP to a crisp, conversion‑focused experience.
+                        </p>
+                        <div class="hero-card-footer">
+                            <span>+41% signup rate</span>
+                            <span class="dot"></span>
+                            <span>3‑month turnaround</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

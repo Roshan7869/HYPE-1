@@ -30,7 +30,7 @@ export function Stepper({ steps, current, className }: StepperProps) {
           <li key={s.id} className="flex flex-1 items-center gap-2">
             <motion.span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[12px] font-bold transition-colors",
+                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-colors",
                 done && "border-emerald-600 bg-emerald-600 text-white",
                 active && "border-ink bg-ink text-white",
                 !done && !active && "border-line bg-white text-muted",
@@ -42,7 +42,7 @@ export function Stepper({ steps, current, className }: StepperProps) {
             </motion.span>
             <span
               className={cn(
-                "hidden text-[12px] font-semibold sm:block",
+                "hidden text-sm font-semibold sm:block",
                 active ? "text-ink" : "text-muted",
               )}
             >

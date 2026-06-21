@@ -18,8 +18,8 @@ export function getPasswordStrength(p: string): { score: 0 | 1 | 2 | 3 | 4; labe
   if (!p) return { score: 0, label: "—", color: "bg-line" };
   if (score === 1) return { score, label: "Weak", color: "bg-red-500" };
   if (score === 2) return { score, label: "Fair", color: "bg-amber-500" };
-  if (score === 3) return { score, label: "Good", color: "bg-blue-500" };
-  return { score: 4, label: "Strong", color: "bg-green-600" };
+  if (score === 3) return { score, label: "Good", color: "bg-gold" };
+  return { score: 4, label: "Strong", color: "bg-gold-dark" };
 }
 
 export function PasswordStrengthMeter({ password }: { password: string }) {
@@ -38,7 +38,7 @@ export function PasswordStrengthMeter({ password }: { password: string }) {
           />
         ))}
       </div>
-      <div className="flex items-center justify-between text-[12px] text-muted">
+      <div className="flex items-center justify-between text-sm text-muted">
         <span>Password strength</span>
         <span className="font-semibold text-ink">{label}</span>
       </div>
@@ -49,7 +49,7 @@ export function PasswordStrengthMeter({ password }: { password: string }) {
             <div
               key={r.id}
               className={cn(
-                "flex items-center gap-1.5 text-[13px] transition-colors",
+                "flex items-center gap-1.5 text-sm transition-colors",
                 met ? "text-ink" : "text-muted",
               )}
             >

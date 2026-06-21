@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, FileText } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { SectionReveal } from "@/components/motion";
 
 export const metadata = { title: "Terms of Service — HYPE" };
@@ -17,66 +18,69 @@ const SECTIONS = [
   { id: "returns", title: "8. Returns & Refunds", body: "Returns are accepted within 7 days of delivery for items that are not as described, damaged, or fail authentication. Refunds are processed within 5–7 business days to the original payment method. Buyer remorse returns are not accepted for auction wins." },
   { id: "prohibited", title: "9. Prohibited Items & Conduct", body: "You may not list counterfeit items, stolen goods, replicas, or items that infringe on intellectual property rights. You may not manipulate bids, shill bid, or engage in any form of fraud. Violations result in immediate account suspension and possible legal action." },
   { id: "ip", title: "10. Intellectual Property", body: "All content on the Platform, including but not limited to text, graphics, logos, images, and software, is the property of HYPE or its licensors and is protected by Indian and international copyright, trademark, and other IP laws." },
-  { id: "liability", title: "11. Limitation of Liability & Disputes", body: "HYPE's total liability is limited to the amount of fees you have paid to us in the 12 months preceding the claim. Disputes are governed by the laws of India and subject to the exclusive jurisdiction of courts in Mumbai, Maharashtra." },
+  { id: "liability", title: "11. Limitation of Liability & Disputes", body: "HYPE's total liability is limited to the amount of fees you have paid to us in the 12 months preceding the claim. Disputes are governed by the laws of India and are subject to the exclusive jurisdiction of courts in Mumbai, Maharashtra." },
 ];
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-sand">
+    <div className="page">
       <SiteHeader />
+      <Breadcrumb crumbs={[{ label: "Home", href: "/" }, { label: "Terms" }]} />
 
-      <SectionReveal>
-        <section className="bg-ink py-20 text-white">
-        <div className="wrap">
-          <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#a39a8c]">Legal</p>
-          <h1 className="mt-3 font-disp text-[48px] font-extrabold leading-[1.05] tracking-tighter2 md:text-[64px]">
-            Terms of Service
-          </h1>
-          <p className="mt-3 text-[15px] text-[#cfc8bb]">Last updated: 9 June 2026</p>
-        </div>
-      </section>
-      </SectionReveal>
+      <main className="flex-1">
+        <SectionReveal>
+          <section className="bg-ink py-20 text-cream-2">
+            <div className="wrap">
+              <FileText className="mb-3 h-7 w-7 text-cream-2/60" strokeWidth={1.4} />
+              <p className="text-sm font-bold uppercase tracking-eyebrow text-ink-dim">Legal</p>
+              <h1 className="mt-3 font-disp text-display font-extrabold leading-[1.05] tracking-tighter md:text-poster-md">
+                Terms of Service
+              </h1>
+              <p className="mt-3 text-base text-cream-2/70">Last updated: 9 June 2026</p>
+            </div>
+          </section>
+        </SectionReveal>
 
-      <SectionReveal>
+        <SectionReveal>
+          <div className="wrap grid grid-cols-1 gap-12 py-12 lg:grid-cols-[260px_1fr]">
+            <aside className="lg:sticky lg:top-6 lg:self-start">
+              <p className="mb-3 text-sm font-bold uppercase tracking-eyebrow text-ink-muted">Contents</p>
+              <nav className="space-y-1 border-l border-line">
+                {SECTIONS.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    className="block py-2 pl-4 text-base font-medium text-ink-muted transition-colors hover:text-ink active:scale-[0.99]"
+                  >
+                    {s.title}
+                  </a>
+                ))}
+              </nav>
+            </aside>
+            <article className="max-w-prose">
+              {SECTIONS.map((s) => (
+                <section key={s.id} id={s.id} className="mb-12 scroll-mt-24">
+                  <h2 className="font-disp text-xl font-extrabold tracking-tighter text-ink">{s.title}</h2>
+                  <p className="mt-3 text-md leading-relaxed text-ink-muted">{s.body}</p>
+                </section>
+              ))}
 
-      <div className="wrap grid grid-cols-1 gap-12 py-12 lg:grid-cols-[260px_1fr]">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-muted">Contents</p>
-          <nav className="space-y-1 border-l border-line">
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="block py-2 pl-4 text-[14px] font-medium text-muted transition-colors hover:text-ink"
-              >
-                {s.title}
-              </a>
-            ))}
-          </nav>
-        </aside>
-        <article className="max-w-[760px]">
-          {SECTIONS.map((s) => (
-            <section key={s.id} id={s.id} className="mb-12 scroll-mt-24">
-              <h2 className="font-disp text-[24px] font-extrabold tracking-tighter2 text-ink">{s.title}</h2>
-              <p className="mt-3 text-[16px] leading-[1.8] text-muted">{s.body}</p>
-            </section>
-          ))}
-
-          <div className="mt-16 rounded-2xl border border-line bg-white p-8">
-            <h3 className="font-disp text-[18px] font-extrabold tracking-tighter2">Questions about these terms?</h3>
-            <p className="mt-2 text-[14px] text-muted">
-              Our legal team is happy to clarify any points. Reach out anytime.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-6 text-[14px] font-bold text-white hover:bg-black"
-            >
-              Contact Legal <ChevronRight className="h-4 w-4" />
-            </Link>
+              <div className="mt-16 rounded-2xl border border-line bg-white p-8">
+                <h3 className="font-disp text-lg font-extrabold tracking-tighter text-ink">Questions about these terms?</h3>
+                <p className="mt-2 text-base text-ink-muted">
+                  Our legal team is happy to clarify any points. Reach out anytime.
+                </p>
+                <Link
+                  href="/contact"
+                  className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-6 text-base font-bold text-cream-2 transition-colors hover:bg-black active:scale-[0.97]"
+                >
+                  Contact Legal <ChevronRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
           </div>
-        </article>
-      </div>
-      </SectionReveal>
+        </SectionReveal>
+      </main>
 
       <Footer />
     </div>

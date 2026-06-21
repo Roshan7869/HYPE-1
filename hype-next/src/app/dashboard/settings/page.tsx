@@ -18,8 +18,15 @@ import {
   ArrowUpRight,
   Camera,
   Package,
+  Edit,
+  Mail,
+  MessageSquare,
+  Volume2,
+  Moon,
 } from "lucide-react";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { cn } from "@/lib/utils";
+import { SectionReveal } from "@/components/motion";
 
 const TABS = ["Payouts", "Notifications", "Shipping", "Branding"] as const;
 
@@ -34,11 +41,19 @@ export default function DashboardSettingsPage() {
 
   return (
     <div>
+      <Breadcrumb
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Dashboard", href: "/dashboard/orders" },
+          { label: "Settings" },
+        ]}
+      />
+      <div className="px-6 md:px-8">
       <div className="dash-head">
-        <h1 className="font-disp text-[48px] font-extrabold leading-[1.02] tracking-tighter2">
+        <h1 className="font-disp text-display font-extrabold leading-[1.02] tracking-tighter">
           Settings
         </h1>
-        <p className="mt-2 text-[18px] text-muted">
+        <p className="mt-2 text-lg text-muted">
           Manage payouts, alerts, shipping and your seller brand.
         </p>
       </div>
@@ -49,7 +64,7 @@ export default function DashboardSettingsPage() {
             key={t}
             onClick={() => setTab(t)}
             className={cn(
-              "rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors",
+              "rounded-full px-5 py-2.5 text-base font-semibold transition-colors",
               tab === t ? "bg-ink text-white" : "text-muted hover:text-ink",
             )}
           >
@@ -59,7 +74,7 @@ export default function DashboardSettingsPage() {
       </div>
 
       {savedToast && (
-        <div className="mb-5 flex items-center gap-2 rounded-[12px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] font-semibold text-emerald-700">
+        <div className="mb-5 flex items-center gap-2 rounded-[12px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-base font-semibold text-emerald-700">
           <CheckCircle2 className="h-4 w-4" /> Settings saved
         </div>
       )}
@@ -68,6 +83,7 @@ export default function DashboardSettingsPage() {
       {tab === "Notifications" && <NotificationsSection onSave={fakeSave} />}
       {tab === "Shipping" && <ShippingSection onSave={fakeSave} />}
       {tab === "Branding" && <BrandingSection onSave={fakeSave} />}
+      </div>
     </div>
   );
 }
@@ -81,9 +97,9 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
-        <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-          <h2 className="font-disp text-[20px] font-extrabold">Payout Method</h2>
-          <p className="mt-1 text-[14px] text-muted">
+        <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+          <h2 className="font-disp text-lg font-extrabold">Payout Method</h2>
+          <p className="mt-1 text-base text-muted">
             Choose how you want to receive your earnings.
           </p>
 
@@ -110,14 +126,14 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
             />
           </div>
 
-          <button className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-[14px] font-semibold hover:border-ink">
+          <button className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-base font-semibold hover:border-ink">
             <Plus className="h-4 w-4" /> Add payout method
           </button>
-        </div>
+        </SectionReveal>
 
-        <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-          <h2 className="font-disp text-[20px] font-extrabold">Payout Schedule</h2>
-          <p className="mt-1 text-[14px] text-muted">
+        <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+          <h2 className="font-disp text-lg font-extrabold">Payout Schedule</h2>
+          <p className="mt-1 text-base text-muted">
             Funds release within 24 hours of buyer-confirmed delivery.
           </p>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -138,27 +154,27 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
                 />
                 <div>
                   <div className="font-bold text-ink">{opt.l}</div>
-                  <div className="text-[12px] text-muted">{opt.s}</div>
-                  <div className="mt-1 text-[12px] font-semibold text-emerald-700">
+                  <div className="text-sm text-muted">{opt.s}</div>
+                  <div className="mt-1 text-sm font-semibold text-emerald-700">
                     {opt.fee}
                   </div>
                 </div>
               </label>
             ))}
           </div>
-        </div>
+        </SectionReveal>
 
-        <div className="rounded-hype-lg border border-line-soft bg-white p-6">
+        <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
           <div className="flex items-center justify-between">
-            <h2 className="font-disp text-[20px] font-extrabold">Payout History</h2>
-            <Link href="/dashboard/payouts" className="text-[12px] font-bold text-ink hover:underline">
+            <h2 className="font-disp text-lg font-extrabold">Payout History</h2>
+            <Link href="/dashboard/payouts" className="text-sm font-bold text-ink hover:underline">
               View all
             </Link>
           </div>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[520px] text-left text-[14px]">
+            <table className="w-full min-w-[520px] text-left text-base">
               <thead>
-                <tr className="border-b border-line text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                <tr className="border-b border-line text-xs font-bold uppercase tracking-[0.14em] text-muted">
                   <th className="py-2 pl-2">Date</th>
                   <th className="py-2">Order</th>
                   <th className="py-2">Method</th>
@@ -171,11 +187,11 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
                   { d: "Aug 5, 2026", o: "#ORD-10925", m: "Bank", a: "₹12,300" },
                   { d: "Aug 1, 2026", o: "#ORD-10912", m: "UPI", a: "₹9,800" },
                 ].map((r) => (
-                  <tr key={r.o} className="border-b border-line-soft last:border-b-0">
+                  <tr key={r.o} className="border-b border-line-soft transition-colors hover:bg-cream-2 last:border-b-0">
                     <td className="py-3 pl-2 text-muted">{r.d}</td>
                     <td className="py-3 font-bold text-ink">{r.o}</td>
                     <td className="py-3">
-                      <span className="rounded-full bg-cream-2 px-2 py-0.5 text-[11px] font-semibold">
+                      <span className="rounded-full bg-cream-2 px-2 py-0.5 text-xs font-semibold">
                         {r.m}
                       </span>
                     </td>
@@ -187,31 +203,31 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
               </tbody>
             </table>
           </div>
-        </div>
+        </SectionReveal>
 
         <div className="flex justify-end">
           <button
             onClick={onSave}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-[14px] font-bold text-white hover:bg-black"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-base font-bold text-white hover:bg-black"
           >
             <Save className="h-4 w-4" /> Save Changes
           </button>
         </div>
       </div>
 
-      <aside className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6">
-        <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6 transition-shadow hover:shadow-md">
+        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
           <Wallet className="h-4 w-4" /> Available Balance
         </div>
-        <div className="font-disp text-[44px] font-extrabold leading-none">₹28,520</div>
-        <div className="mt-2 text-[13px] text-[#6f6a60]">Pending: ₹12,300</div>
-        <button className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink text-[14px] font-bold text-white hover:bg-black">
+        <div className="font-disp text-display-sm font-extrabold leading-none">₹28,520</div>
+        <div className="mt-2 text-sm text-[#6f6a60]">Pending: ₹12,300</div>
+        <button className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink text-base font-bold text-white hover:bg-black">
           Withdraw Now <ArrowUpRight className="h-4 w-4" />
         </button>
-        <p className="mt-3 text-[12px] text-[#6f6a60]">
+        <p className="mt-3 text-sm text-[#6f6a60]">
           Withdrawals are free and processed within 1 business day.
         </p>
-      </aside>
+      </SectionReveal>
     </div>
   );
 }
@@ -257,12 +273,12 @@ function PayoutMethodCard({
         <div className="flex items-center gap-2">
           <div className="font-bold text-ink">{title}</div>
           {badge && (
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+            <span className="rounded-full bg-success-subtle px-2 py-0.5 text-xs font-bold text-success">
               {badge}
             </span>
           )}
         </div>
-        <div className="text-[13px] text-muted">{subtitle}</div>
+        <div className="text-sm text-muted">{subtitle}</div>
       </div>
       {showToggle && (
         <button
@@ -285,10 +301,10 @@ const NOTIFICATIONS = [
   { k: "bid", l: "New bids on my listings", d: "Email, Push", on: true },
   { k: "sold", l: "Item sold", d: "Email, SMS, Push", on: true },
   { k: "auth", l: "Authentication updates", d: "Email, Push", on: true },
-  { k: "payment", l: "Payouts &amp; payments", d: "Email, SMS", on: true },
+  { k: "payment", l: "Payouts & payments", d: "Email, SMS", on: true },
   { k: "message", l: "Buyer messages", d: "Push", on: true },
-  { k: "promo", l: "Marketing &amp; promotions", d: "—", on: false },
-  { k: "news", l: "HYPE news &amp; drops", d: "Email", on: false },
+  { k: "promo", l: "Marketing & promotions", d: "—", on: false },
+  { k: "news", l: "HYPE news & drops", d: "Email", on: false },
 ];
 
 function NotificationsSection({ onSave }: { onSave: () => void }) {
@@ -297,24 +313,18 @@ function NotificationsSection({ onSave }: { onSave: () => void }) {
   );
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
-      <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-        <h2 className="font-disp text-[20px] font-extrabold">Email &amp; Push</h2>
-        <p className="mt-1 text-[14px] text-muted">Pick what you want to hear about.</p>
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+        <h2 className="font-disp text-lg font-extrabold">Email &amp; Push</h2>
+        <p className="mt-1 text-base text-muted">Pick what you want to hear about.</p>
         <div className="mt-5 space-y-2.5">
           {NOTIFICATIONS.map((n) => (
             <div
               key={n.k}
-              className="flex items-center gap-4 rounded-[12px] border border-line-soft bg-cream-2 px-4 py-3.5"
+              className="flex items-center gap-4 rounded-[12px] border border-line-soft bg-cream-2 px-4 py-3.5 transition-colors hover:bg-cream-2/70"
             >
               <div className="flex-1">
-                <div
-                  className="font-bold text-ink"
-                  dangerouslySetInnerHTML={{ __html: n.l }}
-                />
-                <div
-                  className="text-[12px] text-muted"
-                  dangerouslySetInnerHTML={{ __html: n.d }}
-                />
+                <div className="font-bold text-ink">{n.l}</div>
+                <div className="text-sm text-muted">{n.d}</div>
               </div>
               <Toggle
                 on={!!state[n.k]}
@@ -325,38 +335,153 @@ function NotificationsSection({ onSave }: { onSave: () => void }) {
         </div>
 
         <div className="mt-7 flex justify-end gap-2">
-          <button className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-white px-6 text-[14px] font-bold text-ink hover:border-ink">
+          <button className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-white px-6 text-base font-bold text-ink hover:border-ink">
             <RotateCcw className="h-4 w-4" /> Reset
           </button>
           <button
             onClick={onSave}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-[14px] font-bold text-white hover:bg-black"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-base font-bold text-white hover:bg-black"
           >
             <Save className="h-4 w-4" /> Save Changes
           </button>
         </div>
-      </div>
+      </SectionReveal>
 
-      <aside className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6">
-        <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6 transition-shadow hover:shadow-md">
+        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
           <Bell className="h-4 w-4" /> Quiet hours
         </div>
-        <p className="text-[14px] text-[#6f6a60]">
+        <p className="text-base text-[#6f6a60]">
           Pause non-critical alerts during the hours you choose.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <input
             defaultValue="22:00"
-            className="h-10 rounded-[10px] border border-line bg-white px-3 text-[14px] outline-none focus:border-ink"
+            className="h-10 rounded-[10px] border border-line bg-white px-3 text-base outline-none focus:border-ink"
           />
           <input
             defaultValue="08:00"
-            className="h-10 rounded-[10px] border border-line bg-white px-3 text-[14px] outline-none focus:border-ink"
+            className="h-10 rounded-[10px] border border-line bg-white px-3 text-base outline-none focus:border-ink"
           />
         </div>
-        <p className="mt-2 text-[12px] text-[#6f6a60]">From 10 PM to 8 AM IST</p>
-      </aside>
+        <p className="mt-2 text-sm text-[#6f6a60]">From 10 PM to 8 AM IST</p>
+      </SectionReveal>
+
+      {/* Additive: Per-channel matrix (Task 3.5.2) */}
+      <SectionReveal className="lg:col-span-2 mt-6 rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+        <div className="mb-5 flex items-center gap-2">
+          <Volume2 className="h-4 w-4 text-ink-muted" strokeWidth={1.6} />
+          <h3 className="font-disp text-lg font-extrabold">
+            Channels
+          </h3>
+          <span className="ml-auto text-xs text-ink-dim">
+            Choose how each alert reaches you
+          </span>
+        </div>
+
+        <div className="overflow-hidden rounded-lg border border-line-soft">
+          <table className="w-full text-sm">
+            <thead className="bg-cream-3 text-left text-2xs font-bold uppercase tracking-eyebrow text-ink-muted">
+              <tr>
+                <th className="px-4 py-3">Alert</th>
+                <th className="px-2 py-3 text-center">
+                  <Mail className="mx-auto h-3.5 w-3.5" />
+                </th>
+                <th className="px-2 py-3 text-center">
+                  <Smartphone className="mx-auto h-3.5 w-3.5" />
+                </th>
+                <th className="px-2 py-3 text-center">
+                  <MessageSquare className="mx-auto h-3.5 w-3.5" />
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {NOTIFICATIONS.map((n) => (
+                <tr
+                  key={n.k}
+                  className="border-t border-line-soft/60 transition-colors hover:bg-cream-2"
+                >
+                  <td className="px-4 py-3 font-medium text-ink">{n.l}</td>
+                  <td className="px-2 py-3 text-center">
+                    <ChannelCheck
+                      on={n.d.includes("Email")}
+                      enabled={!!state[n.k]}
+                    />
+                  </td>
+                  <td className="px-2 py-3 text-center">
+                    <ChannelCheck
+                      on={n.d.includes("Push")}
+                      enabled={!!state[n.k]}
+                    />
+                  </td>
+                  <td className="px-2 py-3 text-center">
+                    <ChannelCheck
+                      on={n.d.includes("SMS")}
+                      enabled={!!state[n.k]}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-lg border border-line-soft bg-cream-2 p-4">
+            <div className="mb-2 flex items-center gap-2 text-2xs font-bold uppercase tracking-eyebrow text-ink-muted">
+              <Moon className="h-3 w-3" />
+              Digest mode
+            </div>
+            <p className="text-sm text-ink-muted">
+              Bundle low-priority alerts into a single daily summary.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {["Off", "Daily 8 AM", "Weekly Mon"].map((d) => (
+                <button
+                  key={d}
+                  className={cn(
+                    "rounded-full border px-3 py-1 text-xs font-semibold transition-all",
+                    d === "Daily 8 AM"
+                      ? "border-ink bg-ink text-white"
+                      : "border-line-soft bg-white text-ink hover:border-ink/40",
+                  )}
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-line-soft bg-cream-2 p-4">
+            <div className="mb-2 flex items-center gap-2 text-2xs font-bold uppercase tracking-eyebrow text-ink-muted">
+              <CheckCircle2 className="h-3 w-3" />
+              Critical alerts always
+            </div>
+            <p className="text-sm text-ink-muted">
+              Authentication outcomes, payment failures, and outbid on watched lots always notify — even during quiet hours.
+            </p>
+          </div>
+        </div>
+      </SectionReveal>
     </div>
+  );
+}
+
+function ChannelCheck({ on, enabled }: { on: boolean; enabled: boolean }) {
+  if (!on) {
+    return <span className="text-ink-dim/30">—</span>;
+  }
+  return (
+    <span
+      className={cn(
+        "inline-flex h-5 w-5 items-center justify-center rounded-md border transition-colors",
+        enabled
+          ? "border-ink bg-ink text-white"
+          : "border-line bg-white text-transparent hover:border-ink/40",
+      )}
+    >
+      <CheckCircle2 className="h-3 w-3" strokeWidth={2.4} />
+    </span>
   );
 }
 
@@ -385,9 +510,9 @@ function ShippingSection({ onSave }: { onSave: () => void }) {
   const [pickup, setPickup] = useState(true);
   return (
     <div className="space-y-6">
-      <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-        <h2 className="font-disp text-[20px] font-extrabold">Default Pickup Address</h2>
-        <p className="mt-1 text-[14px] text-muted">
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+        <h2 className="font-disp text-lg font-extrabold">Default Pickup Address</h2>
+        <p className="mt-1 text-base text-muted">
           Our delivery partner will collect items from this address.
         </p>
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -400,10 +525,10 @@ function ShippingSection({ onSave }: { onSave: () => void }) {
           <Field label="Pincode" defaultValue="400020" />
           <Field label="Country" defaultValue="India" />
         </div>
-      </div>
+      </SectionReveal>
 
-      <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-        <h2 className="font-disp text-[20px] font-extrabold">Pickup Preferences</h2>
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+        <h2 className="font-disp text-lg font-extrabold">Pickup Preferences</h2>
         <div className="mt-4 space-y-3">
           <ToggleRow
             label="Weekend pickups"
@@ -424,11 +549,11 @@ function ShippingSection({ onSave }: { onSave: () => void }) {
             onChange={() => {}}
           />
         </div>
-      </div>
+      </SectionReveal>
 
-      <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-        <h2 className="font-disp text-[20px] font-extrabold">Shipping Cost</h2>
-        <p className="mt-1 text-[14px] text-muted">
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+        <h2 className="font-disp text-lg font-extrabold">Shipping Cost</h2>
+        <p className="mt-1 text-base text-muted">
           Shipping is paid by the buyer by default. You can offer free shipping.
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -449,17 +574,17 @@ function ShippingSection({ onSave }: { onSave: () => void }) {
               />
               <div>
                 <div className="font-bold text-ink">{opt.l}</div>
-                <div className="text-[12px] text-muted">{opt.s}</div>
+                <div className="text-sm text-muted">{opt.s}</div>
               </div>
             </label>
           ))}
         </div>
-      </div>
+      </SectionReveal>
 
       <div className="flex justify-end">
         <button
           onClick={onSave}
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-[14px] font-bold text-white hover:bg-black"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-base font-bold text-white hover:bg-black"
         >
           <Save className="h-4 w-4" /> Save Changes
         </button>
@@ -480,10 +605,10 @@ function ToggleRow({
   onChange: () => void;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-[12px] border border-line-soft bg-cream-2 px-4 py-3.5">
+    <div className="flex items-center gap-4 rounded-[12px] border border-line-soft bg-cream-2 px-4 py-3.5 transition-colors hover:bg-cream-2/70">
       <div className="flex-1">
         <div className="font-bold text-ink">{label}</div>
-        <div className="text-[12px] text-muted">{desc}</div>
+        <div className="text-sm text-muted">{desc}</div>
       </div>
       <Toggle on={on} onChange={onChange} />
     </div>
@@ -501,12 +626,12 @@ function Field({
 }) {
   return (
     <div className={full ? "sm:col-span-2" : ""}>
-      <label className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
+      <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
         {label}
       </label>
       <input
         defaultValue={defaultValue}
-        className="h-11 w-full rounded-[10px] border border-line bg-cream-2 px-4 text-[14px] outline-none focus:border-ink focus:ring-2 focus:ring-ink/10"
+        className="h-11 w-full rounded-[10px] border border-line bg-cream-2 px-4 text-base outline-none focus:border-ink focus:ring-2 focus:ring-ink/10"
       />
     </div>
   );
@@ -522,32 +647,43 @@ function BrandingSection({ onSave }: { onSave: () => void }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
-        <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-          <h2 className="font-disp text-[20px] font-extrabold">Storefront</h2>
-          <p className="mt-1 text-[14px] text-muted">
+        <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+          <h2 className="font-disp text-lg font-extrabold">Storefront</h2>
+          <p className="mt-1 text-base text-muted">
             How buyers see you on HYPE.
           </p>
 
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-[120px_1fr]">
             <div className="relative">
-              <div className="flex h-[120px] w-[120px] items-center justify-center rounded-full bg-gradient-to-br from-amber-200 to-amber-500 text-[36px] font-extrabold text-white">
+              <div className="flex h-[120px] w-[120px] items-center justify-center rounded-full bg-gradient-to-br from-gold/10 to-gold/20 text-headline font-extrabold text-white">
                 HI
               </div>
-              <button className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white shadow hover:bg-black">
-                <Camera className="h-4 w-4" />
-              </button>
+              <div className="absolute -bottom-1 -right-1 flex gap-1">
+                <button
+                  aria-label="Change photo"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white shadow hover:bg-black"
+                >
+                  <Camera className="h-4 w-4" />
+                </button>
+                <button
+                  aria-label="Edit profile"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow ring-1 ring-line hover:bg-cream-2"
+                >
+                  <Edit className="h-4 w-4" strokeWidth={1.6} />
+                </button>
+              </div>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
+                <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
                   Brand name
                 </label>
                 <input
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
-                  className="h-11 w-full rounded-[10px] border border-line bg-cream-2 px-4 text-[14px] font-bold outline-none focus:border-ink focus:ring-2 focus:ring-ink/10"
+                  className="h-11 w-full rounded-[10px] border border-line bg-cream-2 px-4 text-base font-bold outline-none focus:border-ink focus:ring-2 focus:ring-ink/10"
                 />
-                <div className="mt-1.5 text-[12px] text-muted">
+                <div className="mt-1.5 text-sm text-muted">
                   Your unique URL:{" "}
                   <span className="font-semibold text-ink">hype.in/@hype-india-store</span>{" "}
                   <button className="ml-1 text-ink hover:underline">
@@ -556,70 +692,70 @@ function BrandingSection({ onSave }: { onSave: () => void }) {
                 </div>
               </div>
               <div>
-                <label className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
+                <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
                   Bio
                 </label>
                 <textarea
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   rows={3}
-                  className="block w-full rounded-[10px] border border-line bg-cream-2 px-4 py-3 text-[14px] outline-none focus:border-ink focus:ring-2 focus:ring-ink/10"
+                  className="block w-full rounded-[10px] border border-line bg-cream-2 px-4 py-3 text-base outline-none focus:border-ink focus:ring-2 focus:ring-ink/10"
                 />
-                <div className="mt-1 text-right text-[12px] text-muted">
+                <div className="mt-1 text-right text-sm text-muted">
                   {bio.length} / 200
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </SectionReveal>
 
-        <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-          <h2 className="font-disp text-[20px] font-extrabold">Banner</h2>
-          <p className="mt-1 text-[14px] text-muted">
+        <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+          <h2 className="font-disp text-lg font-extrabold">Banner</h2>
+          <p className="mt-1 text-base text-muted">
             A 1200×400 image displayed at the top of your store.
           </p>
           <div className="mt-4 flex h-[160px] items-center justify-center rounded-[14px] border-2 border-dashed border-line bg-cream-2">
             <div className="text-center">
               <Package className="mx-auto h-7 w-7 text-muted-2" />
-              <p className="mt-2 text-[14px] font-semibold">Click to upload banner</p>
-              <p className="text-[12px] text-muted">1200 × 400 · PNG or JPG · 4 MB max</p>
+              <p className="mt-2 text-base font-semibold">Click to upload banner</p>
+              <p className="text-sm text-muted">1200 × 400 · PNG or JPG · 4 MB max</p>
             </div>
           </div>
-        </div>
+        </SectionReveal>
 
-        <div className="rounded-hype-lg border border-line-soft bg-white p-6">
-          <h2 className="font-disp text-[20px] font-extrabold">Social Links</h2>
+        <SectionReveal className="rounded-hype-lg border border-line-soft bg-white p-6 transition-shadow hover:shadow-md">
+          <h2 className="font-disp text-lg font-extrabold">Social Links</h2>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Instagram" defaultValue="@hypeindiahq" />
             <Field label="Twitter / X" defaultValue="@hypeindiahq" />
             <Field label="YouTube" defaultValue="youtube.com/@hypeindia" />
             <Field label="Website" defaultValue="thehypecompany.in" />
           </div>
-        </div>
+        </SectionReveal>
 
         <div className="flex justify-end">
           <button
             onClick={onSave}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-[14px] font-bold text-white hover:bg-black"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-base font-bold text-white hover:bg-black"
           >
             <Save className="h-4 w-4" /> Save Changes
           </button>
         </div>
       </div>
 
-      <aside className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6">
-        <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
+      <SectionReveal className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6 transition-shadow hover:shadow-md">
+        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
           <Palette className="h-4 w-4" /> Preview
         </div>
         <div className="overflow-hidden rounded-[14px] border border-line bg-white">
-          <div className="h-20 bg-gradient-to-br from-amber-200 via-orange-200 to-rose-300" />
+          <div className="h-20 bg-gradient-to-br from-cream-3 via-cream-2 to-gold/10" />
           <div className="px-4 pb-4 -mt-7">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-amber-200 to-amber-500 text-[18px] font-extrabold text-white">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-gold/10 to-gold/20 text-lg font-extrabold text-white">
               HI
             </div>
-            <div className="mt-2 font-disp text-[18px] font-extrabold">{brandName}</div>
-            <p className="mt-1 text-[12px] text-muted line-clamp-2">{bio}</p>
-            <div className="mt-3 flex items-center gap-3 text-[11px] font-semibold text-muted">
+            <div className="mt-2 font-disp text-lg font-extrabold">{brandName}</div>
+            <p className="mt-1 text-sm text-muted line-clamp-2">{bio}</p>
+            <div className="mt-3 flex items-center gap-3 text-xs font-semibold text-muted">
               <span>128 sold</span>
               <span>•</span>
               <span>4.9 ★</span>
@@ -628,7 +764,7 @@ function BrandingSection({ onSave }: { onSave: () => void }) {
             </div>
           </div>
         </div>
-      </aside>
+      </SectionReveal>
     </div>
   );
 }

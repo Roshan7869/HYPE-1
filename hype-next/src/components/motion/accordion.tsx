@@ -37,7 +37,7 @@ export function Accordion({ items, defaultOpen, className }: AccordionProps) {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold text-ink hover:text-hype-gold"
             >
-              <span className="text-[16px] md:text-[17px]">{item.question}</span>
+              <span className="text-md md:text-md">{item.question}</span>
               <motion.span
                 animate={{ rotate: isOpen ? 180 : 0 }}
                 transition={reduceMotion({ duration: dur.base, ease: ease.out })}
@@ -56,7 +56,7 @@ export function Accordion({ items, defaultOpen, className }: AccordionProps) {
                   exit="collapsed"
                   className="overflow-hidden"
                 >
-                  <div className="pb-5 pr-10 text-[15px] leading-relaxed text-muted">{item.answer}</div>
+                  <div className="pb-5 pr-10 text-base leading-relaxed text-muted">{item.answer}</div>
                 </motion.div>
               )}
             </AnimatePresence>

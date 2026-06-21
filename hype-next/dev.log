@@ -1,0 +1,220 @@
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3001
+
+ ✓ Starting...
+ ✓ Ready in 2.1s
+ ○ Compiling / ...
+request to https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&display=swap failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@800&display=swap failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpS59CxCis4UvI.woff2 failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpQ59CxCis4UvI.woff2 failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CxCis4UvI.woff2 failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2 failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcM2Fq6_BM731BKcyK_7o.woff2 failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcM2Fq6fBM731BKcyK_7o.woff2 failed, reason: 
+
+Retrying 1/3...
+request to https://fonts.gstatic.com/s/hankengrotesk/v12/ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcM2Fq6_BM731BKcyK_7o.woff2 failed, reason: 
+
+Retrying 2/3...
+ ✓ Compiled / in 16.2s (1662 modules)
+ GET / 200 in 17113ms
+ ✓ Compiled in 1256ms (773 modules)
+ ○ Compiling /shop ...
+ ✓ Compiled /shop in 1833ms (1672 modules)
+ GET /shop?category=Collectibles 200 in 2338ms
+ ○ Compiling /api/auth/session ...
+ ✓ Compiled /api/auth/session in 1593ms (919 modules)
+ GET /api/auth/session 200 in 1882ms
+ GET /api/auth/session 200 in 1924ms
+ ○ Compiling /api/wishlist ...
+ ✓ Compiled /api/wishlist in 599ms (921 modules)
+ ✓ Compiled (923 modules)
+ GET /api/auth/session 200 in 1304ms
+ GET /api/auth/session 200 in 1349ms
+ GET /api/cart 200 in 1378ms
+ GET /api/cart 200 in 1331ms
+ GET /api/wishlist 200 in 1328ms
+ GET /api/wishlist 200 in 1384ms
+ ○ Compiling /api/notifications ...
+ ✓ Compiled /api/notifications in 722ms (925 modules)
+ GET /api/notifications 200 in 948ms
+ GET /api/notifications 200 in 934ms
+ GET /api/cart 200 in 111ms
+ GET /api/wishlist 200 in 133ms
+ GET /api/auth/session 200 in 148ms
+ GET /api/cart 200 in 133ms
+ GET /api/wishlist 200 in 144ms
+ GET /api/auth/session 200 in 134ms
+ GET /api/cart 200 in 93ms
+ GET /api/wishlist 200 in 118ms
+ GET /api/auth/session 200 in 132ms
+ GET /api/auth/session 200 in 110ms
+ GET /api/cart 200 in 130ms
+ GET /api/wishlist 200 in 128ms
+ GET /api/notifications 200 in 66ms
+ GET /api/notifications 200 in 69ms
+ ✓ Compiled in 10.5s (1679 modules)
+ ✓ Compiled in 16.5s (1663 modules)
+ GET / 200 in 1058ms
+ GET / 200 in 628ms
+ ○ Compiling /api/auth/session ...
+ ✓ Compiled /api/auth/session in 3.5s (914 modules)
+ ○ Compiling /api/wishlist ...
+ ✓ Compiled /api/wishlist in 2.6s (916 modules)
+ ✓ Compiled (918 modules)
+ GET /api/auth/session 200 in 5516ms
+ GET /api/auth/session 200 in 7049ms
+ GET /api/auth/session 200 in 7050ms
+ GET /api/cart 200 in 5734ms
+ GET /api/wishlist 200 in 5743ms
+ GET /api/wishlist 200 in 3812ms
+ GET /api/auth/session 200 in 1025ms
+ GET /api/cart 200 in 1046ms
+ ○ Compiling /api/notifications ...
+ ✓ Compiled /api/notifications in 1138ms (920 modules)
+ GET /api/notifications 200 in 2065ms
+ GET /api/notifications 200 in 2069ms
+ ○ Compiling /src/middleware ...
+ ✓ Compiled /src/middleware in 2s (72 modules)
+ GET /api/auth/session 200 in 121ms
+ ○ Compiling /account/profile ...
+ ✓ Compiled /account/profile in 12.1s (1733 modules)
+ GET /api/auth/session 200 in 5944ms
+ GET /api/auth/session 200 in 2912ms
+ GET /api/auth/session 200 in 10210ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 9.2s (1778 modules)
+ GET /api/auth/session 200 in 216ms
+ GET /api/auth/session 200 in 148ms
+ GET /api/auth/session 200 in 72ms
+ GET /api/auth/session 200 in 124ms
+ GET /api/auth/session 200 in 112ms
+ GET /api/auth/session 200 in 19ms
+ GET /api/auth/session 200 in 121ms
+ GET /api/auth/session 200 in 94ms
+ GET /api/auth/session 200 in 41ms
+ GET /api/auth/session 200 in 45ms
+ GET /api/auth/session 200 in 19ms
+ GET /api/auth/session 200 in 36ms
+ GET /api/auth/session 200 in 66ms
+ GET /api/auth/session 200 in 22ms
+ GET /api/auth/session 200 in 21ms
+ GET /api/auth/session 200 in 17ms
+ ○ Compiling /account/bids ...
+ ✓ Compiled /account/bids in 2.6s (1768 modules)
+ GET /api/auth/session 200 in 37ms
+ GET /api/auth/session 200 in 59ms
+ GET /api/auth/session 200 in 82ms
+ GET /api/auth/session 200 in 24ms
+ GET /api/auth/session 200 in 17ms
+ ○ Compiling /api/wishlist ...
+ ✓ Compiled /api/wishlist in 1086ms (922 modules)
+ ✓ Compiled (924 modules)
+ GET /api/auth/session 200 in 1636ms
+ GET /api/cart 200 in 1685ms
+ GET /api/cart 200 in 1638ms
+ GET /api/wishlist 200 in 1693ms
+ GET /api/wishlist 200 in 1662ms
+ GET /api/auth/session 200 in 1629ms
+ ✓ Compiled /api/notifications in 418ms (926 modules)
+ GET /api/notifications 200 in 446ms
+ GET /api/notifications 200 in 486ms
+ GET /api/auth/session 200 in 58ms
+ GET /api/auth/session 200 in 64ms
+ GET /api/cart 200 in 227ms
+ GET /api/wishlist 200 in 232ms
+ GET /api/auth/session 200 in 239ms
+ GET /api/cart 200 in 225ms
+ GET /api/wishlist 200 in 225ms
+ GET /api/auth/session 200 in 177ms
+ GET /api/notifications 200 in 51ms
+ GET /api/notifications 200 in 49ms
+ GET /api/auth/session 200 in 41ms
+ GET /api/auth/session 200 in 29ms
+ GET /api/auth/session 200 in 23ms
+ GET /api/auth/session 200 in 88ms
+ GET /api/auth/session 200 in 70ms
+ GET /api/auth/session 200 in 31ms
+ GET /api/auth/session 200 in 26ms
+ GET /api/cart 200 in 181ms
+ GET /api/auth/session 200 in 191ms
+ GET /api/wishlist 200 in 228ms
+ GET /api/wishlist 200 in 188ms
+ GET /api/cart 200 in 220ms
+ GET /api/auth/session 200 in 203ms
+ GET /api/notifications 200 in 65ms
+ GET /api/notifications 200 in 58ms
+ GET / 200 in 939ms
+ GET /api/auth/session 200 in 86ms
+ GET /api/auth/session 200 in 98ms
+ GET /api/cart 200 in 178ms
+ GET /api/wishlist 200 in 230ms
+ GET /api/auth/session 200 in 233ms
+ GET /api/cart 200 in 246ms
+ GET /api/wishlist 200 in 255ms
+ GET /api/auth/session 200 in 265ms
+ GET /api/notifications 200 in 110ms
+ GET /api/notifications 200 in 106ms
+ ○ Compiling /shop ...
+ ✓ Compiled /shop in 2.5s (956 modules)
+ GET /api/cart 200 in 256ms
+ GET /api/auth/session 200 in 260ms
+ GET /api/auth/session 200 in 198ms
+ GET /api/wishlist 200 in 290ms
+ GET /api/wishlist 200 in 227ms
+ GET /api/cart 200 in 255ms
+ GET /api/cart 200 in 122ms
+ GET /api/cart 200 in 104ms
+ GET /api/wishlist 200 in 171ms
+ GET /api/wishlist 200 in 154ms
+ GET /api/auth/session 200 in 180ms
+ GET /api/auth/session 200 in 175ms
+ GET /api/notifications 200 in 79ms
+ GET /api/notifications 200 in 63ms
+ ○ Compiling /live-auctions ...
+ ✓ Compiled /live-auctions in 9.1s (1785 modules)
+ GET /api/cart 200 in 258ms
+ GET /api/auth/session 200 in 285ms
+ GET /api/auth/session 200 in 249ms
+ GET /api/cart 200 in 309ms
+ GET /api/wishlist 200 in 283ms
+ GET /api/wishlist 200 in 314ms
+ GET /api/cart 200 in 183ms
+ GET /api/auth/session 200 in 312ms
+ GET /api/wishlist 200 in 365ms
+ GET /api/wishlist 200 in 341ms
+ GET /api/cart 200 in 384ms
+ GET /api/auth/session 200 in 391ms
+ GET /api/notifications 200 in 82ms
+ GET /api/notifications 200 in 70ms
+ ○ Compiling /live-auctions/[slug] ...
+ ✓ Compiled /live-auctions/[slug] in 26.5s (2852 modules)
+ GET /api/cart 200 in 250ms
+ GET /api/cart 200 in 234ms
+ GET /api/auth/session 200 in 245ms
+ GET /api/auth/session 200 in 204ms
+ GET /api/wishlist 200 in 246ms
+ GET /api/wishlist 200 in 274ms
+ GET /api/cart 200 in 99ms
+ GET /api/wishlist 200 in 120ms
+ GET /api/auth/session 200 in 125ms
+ GET /api/wishlist 200 in 92ms
+ GET /api/cart 200 in 115ms
+ GET /api/auth/session 200 in 88ms
+ GET /api/notifications 200 in 102ms
+ GET /api/notifications 200 in 86ms

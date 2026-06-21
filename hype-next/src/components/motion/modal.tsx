@@ -38,7 +38,7 @@ export function Modal({ open, onClose, children, className, persistent, ariaLabe
   }, [open, onClose, persistent]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       {open && (
         <motion.div
           className="fixed inset-0 z-[100] flex items-center justify-center px-4"

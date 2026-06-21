@@ -11,10 +11,10 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-hype-lg border border-line-soft backdrop-blur-xl",
-          intensity === "sm" && "bg-cream/40",
-          intensity === "md" && "bg-cream-2/60",
-          intensity === "lg" && "bg-cream/80",
+          "rounded-xl border backdrop-blur-xl shadow-glass",
+          intensity === "sm" && "border-white/10 bg-white/30",
+          intensity === "md" && "border-white/15 bg-white/50",
+          intensity === "lg" && "border-white/20 bg-white/70",
           className,
         )}
         {...props}

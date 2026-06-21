@@ -20,7 +20,7 @@ export const MotionCard = forwardRef<HTMLDivElement, MotionCardProps>(
       <motion.div
         ref={ref}
         className={cn(
-          "rounded-hype-lg border border-line-soft bg-cream-2 text-ink shadow-sm",
+          "rounded-xl border border-line/60 bg-cream-2 text-ink shadow-sm",
           className,
         )}
         variants={reveal ? fadeUp : undefined}

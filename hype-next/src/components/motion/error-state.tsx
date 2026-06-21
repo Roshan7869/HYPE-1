@@ -34,14 +34,14 @@ export function ErrorState({
       )}
     >
       <motion.div
-        className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-600"
+        className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-error"
         animate={{ x: [0, -6, 6, -4, 4, 0] }}
         transition={reduceMotion({ duration: 0.6, ease: ease.inOut })}
       >
         <AlertTriangle className="h-7 w-7" />
       </motion.div>
-      <h3 className="text-[18px] font-extrabold text-ink">{title}</h3>
-      <p className="mt-2 max-w-sm text-[14px] text-muted">{description}</p>
+      <h3 className="text-lg font-extrabold text-ink">{title}</h3>
+      <p className="mt-2 max-w-sm text-base text-muted">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </motion.div>
   );

@@ -3,22 +3,29 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold text-sm tracking-[0.04em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hype-gold focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold text-sm uppercase tracking-button transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream-2 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-ink text-white hover:bg-black",
-        light: "bg-cream text-ink hover:bg-white",
-        dark: "bg-ink text-white hover:bg-black",
-        outline: "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white",
-        ghost: "border-[1.5px] border-white/50 text-white hover:border-white hover:bg-white/[0.06]",
-        link: "text-ink underline-offset-4 hover:underline",
+        default:
+          "bg-ink text-cream-2 shadow-sm hover:shadow-gold hover:-translate-y-[1px]",
+        light:
+          "bg-cream-2 text-ink shadow-sm ring-1 ring-line/60 hover:ring-line hover:shadow-md hover:-translate-y-[1px]",
+        dark:
+          "bg-ink text-cream-2 shadow-sm hover:shadow-md hover:-translate-y-[1px]",
+        outline:
+          "border border-ink/15 text-ink hover:border-ink/40 hover:bg-ink/[0.02] hover:-translate-y-[1px]",
+        ghost:
+          "border border-line-light text-white/70 hover:border-line-light-strong hover:text-white hover:bg-line-light-soft hover:-translate-y-[1px]",
+        link: "text-ink underline-offset-4 hover:underline normal-case tracking-normal",
+        gold:
+          "bg-gold text-white shadow-sm hover:shadow-gold hover:bg-gold-light hover:-translate-y-[1px]",
       },
       size: {
         default: "h-11 px-6",
         sm: "h-9 px-4 text-xs",
-        lg: "h-14 px-[30px] text-[15px]",
-        icon: "h-[52px] w-[52px] rounded-[13px]",
+        lg: "h-13 px-8 text-base",
+        icon: "h-11 w-11 rounded-full",
       },
     },
     defaultVariants: {

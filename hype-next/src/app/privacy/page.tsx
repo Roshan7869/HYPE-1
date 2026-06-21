@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, ChevronRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Footer } from "@/components/layout/footer";
+import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { SectionReveal } from "@/components/motion";
 
 export const metadata = { title: "Privacy Policy — HYPE" };
@@ -22,69 +23,71 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-sand">
+    <div className="page">
       <SiteHeader />
+      <Breadcrumb crumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]} />
 
-      <SectionReveal>
-        <section className="bg-ink py-20 text-white">
-        <div className="wrap">
-          <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#a39a8c]">Legal · Privacy</p>
-          <h1 className="mt-3 font-disp text-[48px] font-extrabold leading-[1.05] tracking-tighter2 md:text-[64px]">
-            Privacy Policy
-          </h1>
-          <p className="mt-3 text-[15px] text-[#cfc8bb]">Last updated: 9 June 2026 · DPDP Act 2023 compliant</p>
-        </div>
-      </section>
-      </SectionReveal>
+      <main className="flex-1">
+        <SectionReveal>
+          <section className="bg-ink py-20 text-cream-2">
+            <div className="wrap">
+              <p className="text-sm font-bold uppercase tracking-eyebrow text-ink-dim">Legal · Privacy</p>
+              <h1 className="mt-3 font-disp text-display font-extrabold leading-[1.05] tracking-tighter md:text-poster-md">
+                Privacy Policy
+              </h1>
+              <p className="mt-3 text-base text-cream-2/70">Last updated: 9 June 2026 · DPDP Act 2023 compliant</p>
+            </div>
+          </section>
+        </SectionReveal>
 
-      <SectionReveal>
+        <SectionReveal>
+          <div className="wrap grid grid-cols-1 gap-12 py-12 lg:grid-cols-[260px_1fr]">
+            <aside className="lg:sticky lg:top-6 lg:self-start">
+              <p className="mb-3 text-sm font-bold uppercase tracking-eyebrow text-ink-muted">Contents</p>
+              <nav className="space-y-1 border-l border-line">
+                {SECTIONS.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    className="block py-2 pl-4 text-base font-medium text-ink-muted transition-colors hover:text-ink active:scale-[0.99]"
+                  >
+                    {s.title}
+                  </a>
+                ))}
+              </nav>
+            </aside>
+            <article className="max-w-prose">
+              {SECTIONS.map((s) => (
+                <section key={s.id} id={s.id} className="mb-10 scroll-mt-24">
+                  <h2 className="font-disp text-xl font-extrabold tracking-tighter text-ink">{s.title}</h2>
+                  {s.callout ? (
+                    <div className="mt-4 rounded-lg border border-line/60 bg-cream-3/60 p-5">
+                      <div className="mb-2 flex items-center gap-2">
+                        <ShieldCheck className="h-5 w-5 text-gold-dark" />
+                        <span className="text-base font-bold text-ink">Your Rights Under DPDP Act</span>
+                      </div>
+                      <p className="text-base leading-relaxed text-ink/80">{s.body}</p>
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-md leading-relaxed text-ink-muted">{s.body}</p>
+                  )}
+                </section>
+              ))}
 
-      <div className="wrap grid grid-cols-1 gap-12 py-12 lg:grid-cols-[260px_1fr]">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
-          <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.18em] text-muted">Contents</p>
-          <nav className="space-y-1 border-l border-line">
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="block py-2 pl-4 text-[14px] font-medium text-muted transition-colors hover:text-ink"
-              >
-                {s.title}
-              </a>
-            ))}
-          </nav>
-        </aside>
-        <article className="max-w-[760px]">
-          {SECTIONS.map((s) => (
-            <section key={s.id} id={s.id} className="mb-10 scroll-mt-24">
-              <h2 className="font-disp text-[24px] font-extrabold tracking-tighter2 text-ink">{s.title}</h2>
-              {s.callout ? (
-                <div className="mt-4 rounded-lg border-l-4 border-green-600 bg-green-50 p-5">
-                  <div className="mb-2 flex items-center gap-2">
-                    <ShieldCheck className="h-5 w-5 text-green-600" />
-                    <span className="text-[15px] font-bold text-ink">Your Rights Under DPDP Act</span>
-                  </div>
-                  <p className="text-[15px] leading-[1.7] text-ink/80">{s.body}</p>
-                </div>
-              ) : (
-                <p className="mt-3 text-[16px] leading-[1.8] text-muted">{s.body}</p>
-              )}
-            </section>
-          ))}
-
-          <div className="mt-16 rounded-2xl border border-line bg-white p-8">
-            <h3 className="font-disp text-[18px] font-extrabold tracking-tighter2">Questions about your privacy?</h3>
-            <p className="mt-2 text-[14px] text-muted">Contact our Data Protection Officer.</p>
-            <Link
-              href="/contact"
-              className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-6 text-[14px] font-bold text-white hover:bg-black"
-            >
-              Contact DPO <ChevronRight className="h-4 w-4" />
-            </Link>
+              <div className="mt-16 rounded-2xl border border-line bg-white p-8">
+                <h3 className="font-disp text-lg font-extrabold tracking-tighter text-ink">Questions about your privacy?</h3>
+                <p className="mt-2 text-base text-ink-muted">Contact our Data Protection Officer.</p>
+                <Link
+                  href="/contact"
+                  className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-ink px-6 text-base font-bold text-cream-2 transition-colors hover:bg-black active:scale-[0.97]"
+                >
+                  Contact DPO <ChevronRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
           </div>
-        </article>
-      </div>
-      </SectionReveal>
+        </SectionReveal>
+      </main>
 
       <Footer />
     </div>
