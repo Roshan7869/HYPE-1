@@ -1,8 +1,9 @@
 "use client";
 
-import { Camera, AtSign, Globe, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { FOOTER_LINKS } from "@/lib/constants";
+import { InstagramIcon, TwitterXIcon, YouTubeIcon } from "@/components/shared/social-icons";
 
 export function Footer() {
   return (
@@ -26,9 +27,9 @@ export function Footer() {
           </div>
           <p className="mb-5 text-sm text-cream-2/45">The market decides.</p>
           <div className="flex justify-center gap-3">
-            <SocialBtn label="Instagram" icon={<Camera className="h-3.5 w-3.5" />} />
-            <SocialBtn label="Twitter" icon={<AtSign className="h-3.5 w-3.5" />} />
-            <SocialBtn label="YouTube" icon={<Globe className="h-3.5 w-3.5" />} />
+            <SocialBtn label="Instagram" icon={<InstagramIcon className="h-3.5 w-3.5" />} />
+            <SocialBtn label="Twitter" icon={<TwitterXIcon className="h-3 w-3" />} />
+            <SocialBtn label="YouTube" icon={<YouTubeIcon className="h-3.5 w-3.5" />} />
           </div>
         </div>
 
@@ -108,9 +109,9 @@ function FooterBrand() {
         Hand-authenticated · Shipped worldwide
       </p>
       <div className="mt-6 flex gap-3">
-        <SocialBtn label="Instagram" icon={<Camera className="h-4 w-4" />} />
-        <SocialBtn label="Twitter" icon={<AtSign className="h-4 w-4" />} />
-        <SocialBtn label="YouTube" icon={<Globe className="h-4 w-4" />} />
+        <SocialBtn label="Instagram" icon={<InstagramIcon className="h-4 w-4" />} />
+        <SocialBtn label="Twitter" icon={<TwitterXIcon className="h-3.5 w-3.5" />} />
+        <SocialBtn label="YouTube" icon={<YouTubeIcon className="h-4 w-4" />} />
       </div>
     </div>
   );
