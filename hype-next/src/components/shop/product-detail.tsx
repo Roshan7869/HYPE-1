@@ -131,7 +131,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
             <div className="flex items-center gap-2 text-2xs font-semibold uppercase tracking-eyebrow text-ink-dim">
               <span>{product.brand}</span>
             </div>
-            <h1 className="mt-2 font-disp text-[clamp(32px,4.2vw,52px)] font-normal leading-[0.98] tracking-tighter text-ink">
+            <h1 className="mt-2 font-disp text-headline font-normal leading-[0.98] tracking-tighter text-ink">
               {product.name}
             </h1>
             <div className="mt-3 flex items-center gap-3 text-sm text-ink-muted">

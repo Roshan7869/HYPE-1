@@ -26,7 +26,7 @@ export function LiveRightNow() {
         <div className="wrap">
           <div className="mb-10 flex items-end justify-between">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-gold">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-gold">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />

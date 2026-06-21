@@ -104,7 +104,7 @@ export default function AboutPage() {
                 <p className="font-disp text-headline font-extrabold leading-none text-ink md:text-display-sm">
                   {s.v}
                 </p>
-                <p className="mt-2 text-sm font-bold uppercase tracking-[0.18em] text-muted">
+                <p className="mt-2 text-sm font-bold uppercase tracking-eyebrow text-muted">
                   {s.l}
                 </p>
               </div>

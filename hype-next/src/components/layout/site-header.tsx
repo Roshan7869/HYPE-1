@@ -44,7 +44,7 @@ export function SiteHeader() {
                 key={link.label}
                 href={link.href}
                 className={cn(
-                  "group relative rounded-full px-4 py-2 text-sm font-semibold tracking-[0.1em] transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "group relative rounded-full px-4 py-2 text-sm font-semibold tracking-button transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   active
                     ? "text-cream-2"
                     : "text-cream-2/55 hover:text-cream-2 hover:bg-line-light/30",
@@ -67,7 +67,7 @@ export function SiteHeader() {
             <Link
               href="/dashboard"
               className={cn(
-                "group relative rounded-full px-4 py-2 text-sm font-semibold tracking-[0.1em] transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                "group relative rounded-full px-4 py-2 text-sm font-semibold tracking-button transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
                 pathname.startsWith("/dashboard")
                   ? "text-cream-2"
                   : "text-cream-2/55 hover:text-cream-2 hover:bg-line-light/30",
@@ -124,13 +124,13 @@ export function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-[0.1em] text-cream-2/70 transition-all duration-200 hover:text-cream-2"
+                className="rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-button text-cream-2/70 transition-all duration-200 hover:text-cream-2"
               >
                 Login
               </Link>
               <Link
                 href="/signup"
-                className="rounded-full bg-cream-2 px-5 py-2 text-sm font-semibold uppercase tracking-[0.1em] text-ink transition-all duration-200 hover:bg-cream-2/90 active:scale-[0.97]"
+                className="rounded-full bg-cream-2 px-5 py-2 text-sm font-semibold uppercase tracking-button text-ink transition-all duration-200 hover:bg-cream-2/90 active:scale-[0.97]"
               >
                 Sign Up
               </Link>
@@ -164,7 +164,7 @@ export function SiteHeader() {
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-[0.1em] transition-colors duration-200",
+                    "rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button transition-colors duration-200",
                     active
                       ? "bg-line-light-soft text-cream-2"
                       : "text-cream-2/55 hover:bg-line-light/40 hover:text-cream-2",
@@ -179,7 +179,7 @@ export function SiteHeader() {
                 href="/dashboard"
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-[0.1em] transition-colors duration-200",
+                  "flex items-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button transition-colors duration-200",
                   pathname.startsWith("/dashboard")
                     ? "bg-line-light-soft text-cream-2"
                     : "text-cream-2/55 hover:bg-line-light/40 hover:text-cream-2",
@@ -194,7 +194,7 @@ export function SiteHeader() {
               <Link
                 href="/account/profile"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-[0.1em] text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
+                className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
               >
                 My Account
               </Link>
@@ -203,14 +203,14 @@ export function SiteHeader() {
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-[0.1em] text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
+                  className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
                 >
                   Login
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-[0.1em] text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
+                  className="rounded-md px-3 py-2.5 text-sm font-semibold uppercase tracking-button text-cream-2/55 transition-colors duration-200 hover:bg-line-light/40 hover:text-cream-2"
                 >
                   Sign Up
                 </Link>

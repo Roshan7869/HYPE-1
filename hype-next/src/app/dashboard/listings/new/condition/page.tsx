@@ -116,7 +116,7 @@ export default function CreateListingConditionPage() {
                       onClick={() => {
                         // would update listing state
                       }}
-                      className="group block w-full rounded-[14px] border-[1.5px] border-line-soft bg-white p-5 text-left transition-all duration-200 hover:border-ink hover:shadow-md"
+                      className="group block w-full rounded-[14px] border-2 border-line-soft bg-white p-5 text-left transition-all duration-200 hover:border-ink hover:shadow-md"
                     >
                       <div className="flex items-start gap-4">
                         <div className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-full bg-cream-3 text-ink transition-colors group-hover:bg-ink group-hover:text-white">
@@ -147,14 +147,14 @@ export default function CreateListingConditionPage() {
                 <div className="mt-8 flex items-center justify-between">
                   <Link
                     href="/dashboard/listings/new/size"
-                    className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-7 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
+                    className="inline-flex h-12 items-center rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
                   >
                     Back
                   </Link>
                   <div className="flex items-center gap-2">
                     <Link
                       href="/dashboard/listings"
-                      className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
+                      className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
                     >
                       Save as Draft
                     </Link>

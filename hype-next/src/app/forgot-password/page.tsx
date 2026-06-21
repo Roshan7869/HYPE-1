@@ -144,7 +144,7 @@ export default function ForgotPasswordPage() {
                       type="button"
                       onClick={resend}
                       disabled={cooldown > 0}
-                      className="h-[52px] flex-1 rounded-full border-[1.5px] border-ink text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                      className="h-[52px] flex-1 rounded-full border-2 border-ink text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend email"}
                     </button>

@@ -314,7 +314,7 @@ function ListingRow({
           {l.title.split(" ")[0]}
         </span>
         {l.type === "Auction" && (
-          <span className="absolute right-2 top-2 flex h-6 items-center gap-1 rounded-full bg-black/70 px-2 text-2xs font-bold uppercase tracking-[0.12em] text-white">
+          <span className="absolute right-2 top-2 flex h-6 items-center gap-1 rounded-full bg-black/70 px-2 text-2xs font-bold uppercase tracking-eyebrow text-white">
             <Gavel className="h-2.5 w-2.5" /> Auction
           </span>
         )}
@@ -325,7 +325,7 @@ function ListingRow({
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.14em]",
+              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-eyebrow",
               s.bg,
               s.text,
             )}

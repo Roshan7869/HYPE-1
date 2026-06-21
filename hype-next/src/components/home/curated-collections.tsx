@@ -20,7 +20,7 @@ export function CuratedCollections() {
             <span className="h-px w-6 bg-gold" />
             Curated by HYPE
           </p>
-          <h2 className="mt-3 font-disp text-[clamp(32px,5vw,56px)] font-normal leading-[0.95] tracking-tighter text-ink">
+          <h2 className="mt-3 font-disp text-2xl font-normal leading-[0.95] tracking-tighter text-ink">
             Collections worth collecting.
           </h2>
           <p className="mt-3 text-base text-ink-muted">

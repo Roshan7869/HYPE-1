@@ -225,7 +225,7 @@ function TrustColumn({
         <h3 className="font-disp text-md leading-tight tracking-tight text-ink">
           {title}
         </h3>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-muted">
+        <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
           {body}
         </p>
         <Link

@@ -67,7 +67,7 @@ export default function OrderDetailPage() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button className="flex h-11 items-center gap-2 rounded-full border-[1.5px] border-ink px-5 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+                <button className="flex h-11 items-center gap-2 rounded-full border-2 border-ink px-5 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white">
                   <X className="h-4 w-4" /> Cancel Order
                 </button>
                 <button className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-base font-bold text-white transition-colors hover:bg-black">

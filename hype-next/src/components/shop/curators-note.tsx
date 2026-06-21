@@ -24,7 +24,7 @@ export function CuratorsNote() {
             <span className="h-px w-6 bg-gold" />
             Curator&apos;s note
           </span>
-          <blockquote className="mt-4 max-w-[44ch] font-serif text-[clamp(28px,4vw,48px)] italic leading-[1.05] tracking-tight text-ink text-balance">
+          <blockquote className="mt-4 max-w-[44ch] font-serif text-hero italic leading-[1.05] tracking-tight text-ink text-balance">
             Everything here passed through a human hand.
           </blockquote>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">

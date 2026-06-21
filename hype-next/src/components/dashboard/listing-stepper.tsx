@@ -25,7 +25,7 @@ export function ListingStepper({ steps }: { steps: StepperStep[] }) {
             <div className="relative">
               <div
                 className={cn(
-                  "z-[2] flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] bg-white font-disp text-lg font-extrabold transition-colors",
+                  "z-[2] flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white font-disp text-lg font-extrabold transition-colors",
                   s.done
                     ? "border-ink bg-ink text-white"
                     : s.current

@@ -22,7 +22,7 @@ export function StayAhead() {
             <span className="h-px w-6 bg-gold" />
             The Ledger · Weekly
           </span>
-          <h2 className="mt-3 font-disp text-[clamp(32px,5vw,56px)] font-normal leading-[0.95] tracking-tighter">
+          <h2 className="mt-3 font-disp text-2xl font-normal leading-[0.95] tracking-tighter">
             Stay ahead
             <br className="md:hidden" />
             <span className="italic text-cream-2/55"> of the drop.</span>

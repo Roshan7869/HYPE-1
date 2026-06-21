@@ -264,7 +264,7 @@ export default function CheckoutPage() {
                 >
                   {payment === "upi" && (
                     <div>
-                      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+                      <p className="mb-3 text-sm font-semibold uppercase tracking-eyebrow text-muted">
                         Select app
                       </p>
                       <div className="grid grid-cols-4 gap-3">
@@ -333,7 +333,7 @@ export default function CheckoutPage() {
                 >
                   {payment === "netbanking" && (
                     <div className="space-y-3">
-                      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+                      <p className="text-sm font-semibold uppercase tracking-eyebrow text-muted">
                         Popular banks
                       </p>
                       <div className="grid grid-cols-3 gap-2">
@@ -341,13 +341,13 @@ export default function CheckoutPage() {
                           <button
                             key={bank}
                             type="button"
-                            className="flex h-11 items-center justify-center rounded-lg border border-line bg-cream-2 text-[12.5px] font-semibold text-ink transition-all hover:border-ink"
+                            className="flex h-11 items-center justify-center rounded-lg border border-line bg-cream-2 text-sm font-semibold text-ink transition-all hover:border-ink"
                           >
                             {bank}
                           </button>
                         ))}
                       </div>
-                      <p className="text-[12.5px] text-muted">
+                      <p className="text-sm text-muted">
                         You&apos;ll be redirected to your bank&apos;s secure portal to authorize the transfer.
                       </p>
                     </div>
@@ -631,7 +631,7 @@ function PaymentCard({
           </div>
           <p className="text-base text-muted">{subtitle}</p>
           {description && (
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-muted">{description}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{description}</p>
           )}
         </div>
         {extra && <span className="text-sm font-semibold text-amber-600">{extra}</span>}

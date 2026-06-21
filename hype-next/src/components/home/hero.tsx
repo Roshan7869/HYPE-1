@@ -198,14 +198,14 @@ export function Hero({ auctions }: HeroProps) {
             <button
               onClick={prev}
               aria-label="Previous product"
-              className="group flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink/30 bg-cream-2/55 text-ink backdrop-blur-md transition-all duration-200 hover:-translate-y-px hover:border-ink hover:bg-ink hover:text-cream-2 active:scale-[0.95]"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/30 bg-cream-2/55 text-ink backdrop-blur-md transition-all duration-200 hover:-translate-y-px hover:border-ink hover:bg-ink hover:text-cream-2 active:scale-[0.95]"
             >
               <ChevronLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" strokeWidth={2} />
             </button>
             <button
               onClick={next}
               aria-label="Next product"
-              className="group flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink/30 bg-cream-2/55 text-ink backdrop-blur-md transition-all duration-200 hover:-translate-y-px hover:border-ink hover:bg-ink hover:text-cream-2 active:scale-[0.95]"
+              className="group flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink/30 bg-cream-2/55 text-ink backdrop-blur-md transition-all duration-200 hover:-translate-y-px hover:border-ink hover:bg-ink hover:text-cream-2 active:scale-[0.95]"
             >
               <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2} />
             </button>
@@ -272,7 +272,7 @@ function CenterBillboard({ auction }: { auction: Auction }) {
             </span>
             Live
           </span>
-          <h2 className="mt-3 font-disp text-[clamp(26px,4.2vw,46px)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-cream-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+          <h2 className="mt-3 font-disp text-headline font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-cream-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
             {auction.name}
           </h2>
           <p className="mt-1.5 text-sm font-semibold uppercase tracking-eyebrow text-cream-2/70">
@@ -300,7 +300,7 @@ function BrandBlock({ category, liveCount }: { category: string; liveCount: numb
             <span className="text-xs font-semibold uppercase tracking-eyebrow text-ink-dim">
               {category} — featured lot
             </span>
-            <h1 className="mt-1.5 font-disp text-[clamp(30px,5.4vw,64px)] font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-ink">
+            <h1 className="mt-1.5 font-disp text-display-sm font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-ink">
               Bid. Win. Repeat.
             </h1>
             <p className="mt-3 max-w-[420px] text-base leading-[1.5] text-ink-muted">
@@ -321,7 +321,7 @@ function BrandBlock({ category, liveCount }: { category: string; liveCount: numb
             </Link>
             <Link
               href="/sell-with-us"
-              className="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-ink bg-cream-2/50 px-6 text-xs font-bold uppercase tracking-button text-ink backdrop-blur-sm transition-all duration-200 hover:bg-cream-2/80"
+              className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink bg-cream-2/50 px-6 text-xs font-bold uppercase tracking-button text-ink backdrop-blur-sm transition-all duration-200 hover:bg-cream-2/80"
             >
               Sell With Us
             </Link>
@@ -395,7 +395,7 @@ function LotPanel({ auction }: { auction: Auction }) {
         </Link>
         <button
           aria-label="Save to watchlist"
-          className="flex h-12 w-12 flex-none items-center justify-center rounded-[13px] border-[1.5px] border-ink bg-white/60 text-ink backdrop-blur-md transition-all duration-200 hover:-translate-y-px hover:bg-ink hover:text-cream-2 active:scale-[0.97]"
+          className="flex h-12 w-12 flex-none items-center justify-center rounded-[13px] border-2 border-ink bg-white/60 text-ink backdrop-blur-md transition-all duration-200 hover:-translate-y-px hover:bg-ink hover:text-cream-2 active:scale-[0.97]"
         >
           <Bookmark className="h-5 w-5" strokeWidth={2} />
         </button>

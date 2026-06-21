@@ -98,7 +98,7 @@ export default function PayoutsPage() {
                   <div className="font-disp text-lg font-extrabold">{formatINR(t.amt)}</div>
                   <span
                     className={cn(
-                      "text-sm font-bold uppercase tracking-[0.1em]",
+                      "text-sm font-bold uppercase tracking-button",
                       t.status === "Paid" ? "text-hype-green-ink" : "text-warning",
                     )}
                   >

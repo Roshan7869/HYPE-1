@@ -174,7 +174,7 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-base">
               <thead>
-                <tr className="border-b border-line text-xs font-bold uppercase tracking-[0.14em] text-muted">
+                <tr className="border-b border-line text-xs font-bold uppercase tracking-eyebrow text-muted">
                   <th className="py-2 pl-2">Date</th>
                   <th className="py-2">Order</th>
                   <th className="py-2">Method</th>
@@ -216,7 +216,7 @@ function PayoutsSection({ onSave }: { onSave: () => void }) {
       </div>
 
       <SectionReveal className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6 transition-shadow hover:shadow-md">
-        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
+        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-[#6f6a60]">
           <Wallet className="h-4 w-4" /> Available Balance
         </div>
         <div className="font-disp text-display-sm font-extrabold leading-none">₹28,520</div>
@@ -348,7 +348,7 @@ function NotificationsSection({ onSave }: { onSave: () => void }) {
       </SectionReveal>
 
       <SectionReveal className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6 transition-shadow hover:shadow-md">
-        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
+        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-[#6f6a60]">
           <Bell className="h-4 w-4" /> Quiet hours
         </div>
         <p className="text-base text-[#6f6a60]">
@@ -626,7 +626,7 @@ function Field({
 }) {
   return (
     <div className={full ? "sm:col-span-2" : ""}>
-      <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+      <label className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
         {label}
       </label>
       <input
@@ -675,7 +675,7 @@ function BrandingSection({ onSave }: { onSave: () => void }) {
             </div>
             <div className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+                <label className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
                   Brand name
                 </label>
                 <input
@@ -692,7 +692,7 @@ function BrandingSection({ onSave }: { onSave: () => void }) {
                 </div>
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+                <label className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
                   Bio
                 </label>
                 <textarea
@@ -744,7 +744,7 @@ function BrandingSection({ onSave }: { onSave: () => void }) {
       </div>
 
       <SectionReveal className="rounded-hype-lg border border-line-soft bg-[#e9e1d4] p-6 transition-shadow hover:shadow-md">
-        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#6f6a60]">
+        <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-[#6f6a60]">
           <Palette className="h-4 w-4" /> Preview
         </div>
         <div className="overflow-hidden rounded-[14px] border border-line bg-white">

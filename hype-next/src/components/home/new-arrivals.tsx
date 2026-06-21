@@ -28,7 +28,7 @@ export function NewArrivals() {
               <span className="h-px w-6 bg-gold" />
               New Arrivals
             </p>
-            <h2 className="mt-3 font-disp text-[clamp(28px,4vw,48px)] font-normal leading-[0.98] tracking-tighter text-ink">
+            <h2 className="mt-3 font-disp text-hero font-normal leading-[0.98] tracking-tighter text-ink">
               Just landed on the floor.
             </h2>
           </div>

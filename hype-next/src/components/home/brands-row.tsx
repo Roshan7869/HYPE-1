@@ -31,7 +31,7 @@ export function BrandsRow() {
           <span className="text-2xs font-semibold uppercase tracking-eyebrow text-ink-dim">
             Trusted by the best
           </span>
-          <h2 className="font-disp text-[clamp(24px,3.5vw,36px)] font-normal leading-[0.95] tracking-tight text-ink">
+          <h2 className="font-disp text-xl font-normal leading-[0.95] tracking-tight text-ink">
             The brands collectors trust.
           </h2>
           <span className="mt-1 inline-block text-2xs font-semibold uppercase tracking-eyebrow text-ink-dim">

@@ -218,7 +218,7 @@ export default function FaqPage() {
 
       <SectionReveal>
         <div className="wrap py-8">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-muted">
+          <p className="mb-3 text-sm font-bold uppercase tracking-eyebrow text-muted">
             Categories
           </p>
           <nav className="flex flex-wrap gap-2">
@@ -241,7 +241,7 @@ export default function FaqPage() {
 
       <div className="wrap grid grid-cols-1 gap-10 pb-20 lg:grid-cols-[220px_1fr]">
         <aside>
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-muted">
+          <p className="mb-3 text-sm font-bold uppercase tracking-eyebrow text-muted">
             Contents
           </p>
           <nav className="space-y-1">
@@ -348,7 +348,7 @@ export default function FaqPage() {
                 </Link>
                 <a
                   href="mailto:support@thehypecompany.in"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-ink bg-cream-2 px-8 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink bg-cream-2 px-8 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
                   Email Us
@@ -389,7 +389,7 @@ function QAItem({
       >
         <span className="flex-1 text-base font-bold text-ink">
           {category && (
-            <span className="mr-2 text-xs font-semibold uppercase tracking-[0.14em] text-hype-gold">
+            <span className="mr-2 text-xs font-semibold uppercase tracking-eyebrow text-hype-gold">
               {category}
             </span>
           )}

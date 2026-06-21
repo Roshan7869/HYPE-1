@@ -227,7 +227,7 @@ export default function OrdersPage() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                        <div className="text-xs font-bold uppercase tracking-eyebrow text-muted">
                           Amount
                         </div>
                         <div className="font-disp text-lg font-extrabold">{o.amount}</div>
@@ -267,7 +267,7 @@ export default function OrdersPage() {
                           style={{ overflow: "hidden" }}
                         >
                           <div className="border-t border-line-soft pt-5">
-                            <div className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-muted">
+                            <div className="mb-3 text-sm font-bold uppercase tracking-eyebrow text-muted">
                               Status timeline
                             </div>
                             <ol className="relative pl-7">

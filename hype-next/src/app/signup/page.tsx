@@ -182,7 +182,7 @@ export default function SignupPage() {
                     role="checkbox"
                     aria-checked={agreed}
                     onClick={() => setAgreed((a) => !a)}
-                    className={`mt-0.5 flex h-[18px] w-[18px] flex-none items-center justify-center rounded border-[1.5px] transition-colors ${
+                    className={`mt-0.5 flex h-[18px] w-[18px] flex-none items-center justify-center rounded border-2 transition-colors ${
                       agreed ? "border-ink bg-ink text-white" : "border-line bg-white"
                     }`}
                   >

@@ -88,7 +88,7 @@ export function HeroProducts({ auctions }: HeroProductsProps) {
                 </span>
               </div>
 
-              <h1 className="font-disp text-[clamp(52px,8.2vw,120px)] font-normal leading-[0.84] tracking-tighter text-ink">
+              <h1 className="font-disp text-poster-md font-normal leading-[0.84] tracking-tighter text-ink">
                 Bid.
                 <br />
                 Win.

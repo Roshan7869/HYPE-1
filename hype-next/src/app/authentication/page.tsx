@@ -91,7 +91,7 @@ export default function AuthenticationPage() {
       <SectionReveal>
         <section className="bg-ink py-20 text-white">
           <div className="wrap">
-            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[#a39a8c]">
+            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-[#a39a8c]">
               <Sparkles className="h-3.5 w-3.5 text-gold-dark" />
               Our process
             </p>
@@ -119,7 +119,7 @@ export default function AuthenticationPage() {
                 <p className="font-disp text-2xl font-extrabold leading-none text-ink md:text-3xl">
                   {r.stat}
                 </p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                <p className="mt-2 text-xs font-bold uppercase tracking-eyebrow text-muted">
                   {r.label}
                 </p>
               </div>
@@ -202,7 +202,7 @@ export default function AuthenticationPage() {
         <section className="wrap py-20">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:items-center">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-gold-dark">
                 <Award className="h-3.5 w-3.5" />
                 Your certificate
               </p>
@@ -231,7 +231,7 @@ export default function AuthenticationPage() {
                   </span>
                   <Award className="h-5 w-5 text-gold-dark" />
                 </div>
-                <p className="mt-4 text-2xs font-bold uppercase tracking-[0.18em] text-muted">
+                <p className="mt-4 text-2xs font-bold uppercase tracking-eyebrow text-muted">
                   Certificate of Authenticity
                 </p>
                 <p className="mt-1 font-disp text-hero font-extrabold leading-tight tracking-tighter text-ink">

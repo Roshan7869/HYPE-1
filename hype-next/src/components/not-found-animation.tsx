@@ -60,7 +60,7 @@ export function NotFound404() {
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion({ duration: 0.7, ease: [0.16, 1, 0.3, 1] })}
-      className="select-none font-disp text-[160px] font-extrabold leading-[0.9] tracking-tighter text-ink/[0.08] md:text-[200px]"
+      className="select-none font-disp text-6xl font-extrabold leading-[0.9] tracking-tighter text-ink/[0.08] md:text-6xl"
     >
       404
     </motion.p>
@@ -109,7 +109,7 @@ export function NotFoundButtons() {
       </a>
       <a
         href="/"
-        className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-8 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+        className="inline-flex h-12 items-center rounded-full border-2 border-ink px-8 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
       >
         Go Home
       </a>

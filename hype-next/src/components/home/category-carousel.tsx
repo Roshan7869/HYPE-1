@@ -69,7 +69,7 @@ export function CategoryCarousel() {
               <span className="h-px w-6 bg-gold" />
               Curator&apos;s note · Shop by category
             </p>
-            <h2 className="mt-3 font-disp text-[clamp(32px,4vw,48px)] font-normal leading-[1.05] tracking-tighter text-ink">
+            <h2 className="mt-3 font-disp text-2xl font-normal leading-[1.05] tracking-tighter text-ink">
               Find your next grail.
             </h2>
           </div>

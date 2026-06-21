@@ -11,7 +11,7 @@ export function LiveBadge({ className, size = "sm", label = "LIVE" }: LiveBadgeP
     <span
       aria-label={`${label} indicator`}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-live font-bold tracking-[0.12em] text-white",
+        "inline-flex items-center gap-1.5 rounded-full bg-live font-bold tracking-eyebrow text-white",
         size === "sm" && "px-2 py-1 text-2xs",
         size === "md" && "px-2.5 py-1 text-xs",
         size === "lg" && "px-3 py-1.5 text-xs",

@@ -99,7 +99,7 @@ export function TrendingCarousel({ auctions }: TrendingCarouselProps) {
               <TrendingUp className="h-3 w-3" />
               The Floor · Trending now
             </span>
-            <h2 className="mt-2 font-disp text-[clamp(32px,5vw,56px)] font-normal leading-[0.95] tracking-tighter md:mt-3">
+            <h2 className="mt-2 font-disp text-2xl font-normal leading-[0.95] tracking-tighter md:mt-3">
               Hot lots closing today.
             </h2>
             <p className="mt-2 hidden max-w-[48ch] text-base leading-relaxed text-cream-2/55 md:mt-3 md:block">

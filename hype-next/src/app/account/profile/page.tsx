@@ -188,7 +188,7 @@ function AccountOverview() {
               <h2 className="font-disp text-xl font-extrabold tracking-tight text-ink">
                 Roshan Khatri
               </h2>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-subtle px-2.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-success">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-subtle px-2.5 py-1 text-xs font-bold uppercase tracking-eyebrow text-success">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                 Verified
               </span>
@@ -867,7 +867,7 @@ function FormField({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-bold uppercase tracking-[0.16em] text-muted">
+      <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-bold uppercase tracking-eyebrow text-muted">
         {label}
       </label>
       {children}
@@ -893,14 +893,14 @@ function AccountMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-cream-2 px-5 py-3">
       <p className="font-disp text-xl font-extrabold leading-none text-ink">{value}</p>
-      <p className="mt-1 text-2xs font-bold uppercase tracking-[0.16em] text-muted">{label}</p>
+      <p className="mt-1 text-2xs font-bold uppercase tracking-eyebrow text-muted">{label}</p>
     </div>
   );
 }
 
 function VerifiedBadge() {
   return (
-    <span className="inline-flex h-11 flex-none items-center gap-1.5 rounded-md bg-success-subtle px-3 text-xs font-bold uppercase tracking-[0.12em] text-success">
+    <span className="inline-flex h-11 flex-none items-center gap-1.5 rounded-md bg-success-subtle px-3 text-xs font-bold uppercase tracking-eyebrow text-success">
       <Check className="h-3.5 w-3.5" aria-hidden />
       Verified
     </span>

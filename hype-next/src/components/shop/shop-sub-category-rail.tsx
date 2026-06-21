@@ -68,7 +68,7 @@ function Pill({
     <Link
       href={href}
       className={cn(
-        "inline-flex flex-none items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all duration-200",
+        "inline-flex flex-none items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-button transition-all duration-200",
         active
           ? "border-ink bg-ink text-cream-2"
           : variant === "quick"

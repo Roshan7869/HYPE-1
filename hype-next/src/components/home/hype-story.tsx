@@ -14,7 +14,7 @@ export function HypeStory() {
         <div className="wrap">
           <div className="mb-10 flex items-end justify-between">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-gold-dark">
                 <Sparkles className="h-3.5 w-3.5" />
                 The HYPE Story
               </p>

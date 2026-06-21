@@ -203,7 +203,7 @@ function BidCard({ bid }: { bid: Bid }) {
           {bid.state === "leading" && (
             <Link
               href="/live-auctions"
-              className="rounded-lg border-[1.5px] border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+              className="rounded-lg border-2 border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white"
             >
               View Auction
             </Link>
@@ -219,7 +219,7 @@ function BidCard({ bid }: { bid: Bid }) {
             </button>
           )}
           {bid.state === "lost" && (
-            <button className="rounded-lg border-[1.5px] border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+            <button className="rounded-lg border-2 border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white">
               Find Similar
             </button>
           )}

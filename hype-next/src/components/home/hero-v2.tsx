@@ -33,7 +33,7 @@ export function HeroV2({ auctions }: HeroV2Props) {
     <section className="hero overflow-hidden bg-sand-hero">
       <div className="mx-auto grid max-w-[var(--maxw)] grid-cols-1 items-center gap-6 px-12 pb-10 pt-16 md:grid-cols-[1.15fr_0.95fr_0.9fr]">
         <div>
-          <h1 className="font-disp text-[clamp(64px,7.4vw,116px)] font-extrabold leading-[0.84] tracking-tighter text-ink uppercase">
+          <h1 className="font-disp text-poster-md font-extrabold leading-[0.84] tracking-tighter text-ink uppercase">
             Bid.
             <br />
             Win.
@@ -70,7 +70,7 @@ export function HeroV2({ auctions }: HeroV2Props) {
             }}
           />
           <div
-            className="absolute left-1/2 top-[6%] flex h-[62%] w-[78%] -translate-x-1/2 -rotate-[14deg] items-center justify-center rounded-[30%_38%_42%_30%] text-center text-base font-extrabold tracking-[0.1em] text-[#efe6d6] opacity-[0.96] shadow-[0_40px_60px_-20px_rgba(60,45,25,0.5)]"
+            className="absolute left-1/2 top-[6%] flex h-[62%] w-[78%] -translate-x-1/2 -rotate-[14deg] items-center justify-center rounded-[30%_38%_42%_30%] text-center text-base font-extrabold tracking-button text-[#efe6d6] opacity-[0.96] shadow-[0_40px_60px_-20px_rgba(60,45,25,0.5)]"
             style={{
               background: "radial-gradient(60% 60% at 50% 40%, #cdb89a, #7c6a52 70%, #4a3d2c)",
             }}
@@ -89,14 +89,14 @@ export function HeroV2({ auctions }: HeroV2Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={reduceMotion({ duration: dur.slow, ease: ease.out, delay: 0.2 })}
           >
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#3a352c]">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-eyebrow text-[#3a352c]">
               <span className="h-2 w-2 rounded-full bg-live" />
               Live Auction
             </span>
             <h2 className="mt-3 font-disp text-2xl font-extrabold leading-[0.98] tracking-tighter uppercase text-ink">
               {heroLot.name}
             </h2>
-            <div className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            <div className="mt-6 text-xs font-semibold uppercase tracking-eyebrow text-muted">
               Current Bid
             </div>
             <div className="mt-1 flex items-start gap-2">
@@ -109,7 +109,7 @@ export function HeroV2({ auctions }: HeroV2Props) {
               + {formatINR(heroLot.minIncrement)} min increment
             </div>
             <div className="mt-6">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <div className="text-xs font-semibold uppercase tracking-eyebrow text-muted">
                 Ends In
               </div>
               <div className="mt-1.5 font-disp text-headline font-extrabold leading-none tracking-tighter tabular-nums text-ink">

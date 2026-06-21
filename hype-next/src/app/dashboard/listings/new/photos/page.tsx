@@ -132,7 +132,7 @@ export default function CreateListingPhotosPage() {
                 </div>
                 <div
                   className={cn(
-                    "flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-bold uppercase tracking-[0.14em]",
+                    "flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-bold uppercase tracking-eyebrow",
                     completed ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700",
                   )}
                 >
@@ -198,7 +198,7 @@ export default function CreateListingPhotosPage() {
 
                       {/* Cover badge */}
                       {p.isCover && (
-                        <div className="absolute left-2 top-2 flex h-6 items-center gap-1 rounded-full bg-ink px-2 text-2xs font-bold uppercase tracking-[0.14em] text-white">
+                        <div className="absolute left-2 top-2 flex h-6 items-center gap-1 rounded-full bg-ink px-2 text-2xs font-bold uppercase tracking-eyebrow text-white">
                           <Star className="h-3 w-3" fill="currentColor" /> Cover
                         </div>
                       )}
@@ -247,14 +247,14 @@ export default function CreateListingPhotosPage() {
               <div className="mt-8 flex items-center justify-between">
                 <a
                   href="/dashboard/listings/new/condition"
-                  className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                  className="inline-flex h-12 items-center rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                 >
                   Back
                 </a>
                 <div className="flex items-center gap-2">
                   <a
                     href="/dashboard/listings"
-                    className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                    className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                   >
                     Save as Draft
                   </a>

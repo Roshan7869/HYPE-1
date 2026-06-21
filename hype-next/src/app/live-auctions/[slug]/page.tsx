@@ -98,7 +98,7 @@ export default async function AuctionDetailPage({ params }: PageProps) {
                     <Headphones className="h-5 w-5 text-gold-dark" strokeWidth={1.6} />
                   </div>
                   <div>
-                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">Premium lot · Concierge</p>
+                    <p className="text-sm font-bold uppercase tracking-eyebrow text-gold-dark">Premium lot · Concierge</p>
                     <h3 className="mt-1 font-disp text-xl font-extrabold tracking-tighter text-ink">
                       Talk to a specialist
                     </h3>

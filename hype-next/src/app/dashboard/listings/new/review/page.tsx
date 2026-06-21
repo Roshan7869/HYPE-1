@@ -87,7 +87,7 @@ export default function CreateListingReviewPage() {
                     Photo
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-hype-gold">Preview</p>
+                    <p className="text-xs font-bold uppercase tracking-eyebrow text-hype-gold">Preview</p>
                     <h3 className="mt-1 font-disp text-xl font-extrabold leading-tight tracking-tighter text-ink">
                       Air Jordan 1 Chicago Lost & Found
                     </h3>
@@ -105,7 +105,7 @@ export default function CreateListingReviewPage() {
                   animate="show"
                   className="rounded-[16px] border border-line-soft bg-white p-6"
                 >
-                  <h3 className="mb-3 font-disp text-base font-extrabold uppercase tracking-[0.12em] text-ink">Listing summary</h3>
+                  <h3 className="mb-3 font-disp text-base font-extrabold uppercase tracking-eyebrow text-ink">Listing summary</h3>
                   <div className="divide-y divide-line-soft">
                     {REVIEW_ROWS.map((r) => (
                       <motion.div key={r.label} variants={fadeUp} className="flex items-center justify-between gap-3 py-3 text-base">
@@ -134,7 +134,7 @@ export default function CreateListingReviewPage() {
                 <div className="mt-8 flex items-center justify-between">
                   <Link
                     href="/dashboard/listings/new/pricing"
-                    className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-7 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
+                    className="inline-flex h-12 items-center rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
                   >
                     Back
                   </Link>

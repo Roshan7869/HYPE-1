@@ -20,7 +20,7 @@ export function TrustSignals() {
           {/* Stats row — collector + volume */}
           <div className="mb-16 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-12">
             <div className="md:col-span-1">
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-gold-dark">
                 <Users className="h-3.5 w-3.5" />
                 Community
               </p>
@@ -33,7 +33,7 @@ export function TrustSignals() {
             </div>
 
             <div className="md:col-span-1">
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-gold-dark">
                 <IndianRupee className="h-3.5 w-3.5" />
                 Monthly volume
               </p>
@@ -58,7 +58,7 @@ export function TrustSignals() {
 
           {/* Press logos row */}
           <div className="border-t border-line/60 pt-10">
-            <p className="mb-6 text-center text-xs font-bold uppercase tracking-[0.18em] text-muted">
+            <p className="mb-6 text-center text-xs font-bold uppercase tracking-eyebrow text-muted">
               Featured in
             </p>
             <div className="grid grid-cols-2 gap-6 md:grid-cols-4">

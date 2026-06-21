@@ -116,7 +116,7 @@ export function SizeGuide({
               {/* Header */}
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-dark">Fit & sizing</p>
+                  <p className="text-xs font-bold uppercase tracking-eyebrow text-gold-dark">Fit & sizing</p>
                   <h2 className="mt-1 font-disp text-hero font-extrabold tracking-tighter text-ink">
                     Size guide
                   </h2>

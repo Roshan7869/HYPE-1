@@ -109,7 +109,7 @@ export default function LoginPage() {
                     role="checkbox"
                     aria-checked={remember}
                     onClick={() => setRemember((r) => !r)}
-                    className={`flex h-[18px] w-[18px] items-center justify-center rounded border-[1.5px] transition-colors ${
+                    className={`flex h-[18px] w-[18px] items-center justify-center rounded border-2 transition-colors ${
                       remember ? "border-ink bg-ink text-white" : "border-line bg-white"
                     }`}
                   >

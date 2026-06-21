@@ -54,7 +54,7 @@ export function AccountShell({
               <Link
                 key={l.label}
                 href={l.href}
-                className="text-base font-semibold uppercase tracking-[0.06em] text-[#e7e2da] hover:text-white"
+                className="text-base font-semibold uppercase tracking-button text-[#e7e2da] hover:text-white"
               >
                 {l.label}
               </Link>
@@ -106,7 +106,7 @@ export function AccountShell({
               <NavGroup label="Settings" items={SETTINGS} pathname={pathname} />
             </div>
             <div className="mt-4 rounded-2xl border border-line bg-white p-5">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-muted">Need help?</p>
+              <p className="text-sm font-bold uppercase tracking-eyebrow text-muted">Need help?</p>
               <p className="mt-2 text-sm text-muted">
                 Our support team is available 9 AM – 9 PM IST.
               </p>
@@ -131,7 +131,7 @@ export function AccountShell({
 function NavGroup({ label, items, pathname }: { label: string; items: NavItem[]; pathname: string }) {
   return (
     <div className="space-y-0.5 p-1">
-      <p className="px-3 pb-1.5 pt-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">
+      <p className="px-3 pb-1.5 pt-2 text-xs font-bold uppercase tracking-eyebrow text-muted">
         {label}
       </p>
       {items.map((item) => {

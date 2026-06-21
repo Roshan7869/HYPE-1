@@ -136,7 +136,7 @@ export default function CreateListingSizePage() {
                         whileTap={{ scale: 0.97 }}
                         onClick={() => setSelected(s)}
                         className={cn(
-                          "relative rounded-[12px] border-[1.5px] bg-white p-4 text-left transition-all duration-200",
+                          "relative rounded-[12px] border-2 bg-white p-4 text-left transition-all duration-200",
                           isSelected ? "border-ink shadow-md" : "border-line-soft hover:border-ink hover:shadow-md",
                         )}
                       >
@@ -174,14 +174,14 @@ export default function CreateListingSizePage() {
                 <div className="mt-8 flex items-center justify-between">
                   <Link
                     href="/dashboard/listings/new/details"
-                    className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-7 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
+                    className="inline-flex h-12 items-center rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
                   >
                     Back
                   </Link>
                   <div className="flex items-center gap-2">
                     <Link
                       href="/dashboard/listings"
-                      className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
+                      className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 text-base font-bold text-ink transition-all duration-200 hover:scale-[1.02] hover:bg-ink hover:text-white"
                     >
                       Save as Draft
                     </Link>

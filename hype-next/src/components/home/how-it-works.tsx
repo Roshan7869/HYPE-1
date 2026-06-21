@@ -15,7 +15,7 @@ export function HowItWorks() {
               <span className="h-px w-6 bg-gold" />
               How it works
             </span>
-            <h2 className="mt-2 font-disp text-[clamp(32px,5vw,56px)] font-normal leading-[0.95] tracking-tight text-ink md:mt-3">
+            <h2 className="mt-2 font-disp text-2xl font-normal leading-[0.95] tracking-tight text-ink md:mt-3">
               From consign to hammer.
             </h2>
           </div>

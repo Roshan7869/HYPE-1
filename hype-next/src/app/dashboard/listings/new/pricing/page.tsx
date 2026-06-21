@@ -114,7 +114,7 @@ export default function CreateListingPricingPage() {
                   <h3 className="font-disp text-lg font-extrabold">Price</h3>
                   <p className="mt-1 text-base text-muted">Set a competitive price. You can always edit it later.</p>
                   <div className="mt-5 max-w-md">
-                    <label className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">Asking Price</label>
+                    <label className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">Asking Price</label>
                     <div className="relative">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-md font-bold text-muted">₹</span>
                       <input
@@ -183,7 +183,7 @@ export default function CreateListingPricingPage() {
                         <h3 className="font-disp text-lg font-extrabold">Reserve Price</h3>
                         <p className="mt-1 text-base text-muted">Minimum amount you&apos;ll accept. Item won&apos;t sell if bids don&apos;t meet it.</p>
                       </div>
-                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-amber-700">Optional</span>
+                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-eyebrow text-amber-700">Optional</span>
                     </div>
                     <div className="mt-4 max-w-md">
                       <div className="relative">
@@ -204,7 +204,7 @@ export default function CreateListingPricingPage() {
                         <h3 className="font-disp text-lg font-extrabold">Buy It Now Price</h3>
                         <p className="mt-1 text-base text-muted">Buyers can end the auction instantly at this price.</p>
                       </div>
-                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-amber-700">Optional</span>
+                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-eyebrow text-amber-700">Optional</span>
                     </div>
                     <div className="mt-4 max-w-md">
                       <div className="relative">
@@ -251,14 +251,14 @@ export default function CreateListingPricingPage() {
               <div className="mt-8 flex items-center justify-between">
                 <a
                   href="/dashboard/listings/new/photos"
-                  className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                  className="inline-flex h-12 items-center rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                 >
                   Back
                 </a>
                 <div className="flex items-center gap-2">
                   <a
                     href="/dashboard/listings"
-                    className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                    className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                   >
                     Save as Draft
                   </a>
@@ -275,7 +275,7 @@ export default function CreateListingPricingPage() {
             {/* Payout sidebar */}
             <aside className="space-y-5 self-start">
               <div className="rounded-[16px] border border-line-soft bg-white p-5">
-                <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-muted">
+                <div className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-eyebrow text-muted">
                   <CircleDollarSign className="h-4 w-4" /> Payout Breakdown
                 </div>
                 <div className="space-y-3 text-base">

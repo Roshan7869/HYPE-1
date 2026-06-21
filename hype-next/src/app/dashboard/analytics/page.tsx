@@ -239,7 +239,7 @@ export default function AnalyticsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-base">
               <thead>
-                <tr className="border-b border-line text-xs font-bold uppercase tracking-[0.14em] text-muted">
+                <tr className="border-b border-line text-xs font-bold uppercase tracking-eyebrow text-muted">
                   <th className="py-2 pl-2">Item</th>
                   <th className="py-2 text-right">Views</th>
                   <th className="py-2 text-right">Bids</th>
@@ -317,7 +317,7 @@ function Stat({
           {delta}
         </span>
       </div>
-      <div className="mt-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted">
+      <div className="mt-3 text-sm font-semibold uppercase tracking-eyebrow text-muted">
         {label}
       </div>
       <div className="mt-1 font-disp text-2xl font-extrabold leading-none tracking-tighter">

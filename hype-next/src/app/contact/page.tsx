@@ -77,7 +77,7 @@ export default function ContactPage() {
                     key={i.label}
                     className="border-b border-white/10 py-5 first:pt-0 last:border-b-0 last:pb-0"
                   >
-                    <div className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.18em] text-white/60">
+                    <div className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-eyebrow text-white/60">
                       <Icon className="h-4 w-4" /> {i.label}
                     </div>
                     {href ? (
@@ -119,20 +119,20 @@ export default function ContactPage() {
                   </h2>
                   <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="name" className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+                      <label htmlFor="name" className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
                         Name
                       </label>
                       <Input id="name" required placeholder="Your full name" />
                     </div>
                     <div>
-                      <label htmlFor="email" className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+                      <label htmlFor="email" className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
                         Email
                       </label>
                       <Input id="email" type="email" required placeholder="you@example.com" />
                     </div>
                   </div>
                   <div className="mt-4">
-                    <label htmlFor="subject" className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+                    <label htmlFor="subject" className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
                       Subject
                     </label>
                     <select
@@ -147,7 +147,7 @@ export default function ContactPage() {
                     </select>
                   </div>
                   <div className="mt-4">
-                    <label htmlFor="message" className="mb-1.5 block text-sm font-semibold uppercase tracking-[0.18em] text-ink">
+                    <label htmlFor="message" className="mb-1.5 block text-sm font-semibold uppercase tracking-eyebrow text-ink">
                       Message
                     </label>
                     <textarea

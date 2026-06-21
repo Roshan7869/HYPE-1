@@ -96,14 +96,14 @@ export default function CreateListingDetailsPage() {
               <div className="mt-8 flex items-center justify-between">
                 <a
                   href="/dashboard/listings/new"
-                  className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                  className="inline-flex h-12 items-center rounded-full border-2 border-ink px-7 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                 >
                   Back
                 </a>
                 <div className="flex items-center gap-2">
                   <a
                     href="/dashboard/listings"
-                    className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink px-6 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
+                    className="inline-flex h-12 items-center rounded-full border-2 border-ink px-6 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-white"
                   >
                     Save as Draft
                   </a>

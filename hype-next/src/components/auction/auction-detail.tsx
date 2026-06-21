@@ -308,7 +308,7 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
             />
           </div>
 
-          <h1 className="mt-4 font-disp text-[clamp(36px,4vw,52px)] font-normal leading-[0.98] tracking-tighter text-ink">
+          <h1 className="mt-4 font-disp text-headline font-normal leading-[0.98] tracking-tighter text-ink">
             {auction.name}
           </h1>
 
@@ -633,7 +633,7 @@ export function AuctionProvenance({ auction }: { auction: Auction }) {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-gold/30 bg-gold/5 p-3">
           <div className="flex items-center gap-2">
             <Award className="h-4 w-4 text-gold-dark" strokeWidth={1.6} />
-            <span className="text-2xs font-bold uppercase tracking-[0.18em] text-ink-dim">
+            <span className="text-2xs font-bold uppercase tracking-eyebrow text-ink-dim">
               Cert ID
             </span>
             <span className="font-disp text-base font-extrabold tracking-tight text-ink">
@@ -1343,7 +1343,7 @@ function ReserveIndicator({
         />
       </div>
       <p
-        className={`mt-2 text-[11.5px] ${
+        className={`mt-2 text-xs ${
           met ? "text-emerald-700" : "text-amber-800"
         }`}
       >

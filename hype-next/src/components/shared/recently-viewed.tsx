@@ -48,7 +48,7 @@ export function RecentlyViewed({ max = 4, excludeSlug, className }: RecentlyView
     <section className={cn("mt-16", className)}>
       <div className="mb-5 flex items-end justify-between">
         <div>
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-muted">
+          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-eyebrow text-muted">
             <Clock className="h-3 w-3" />
             Recently viewed
           </p>

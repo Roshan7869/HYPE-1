@@ -186,7 +186,7 @@ export function StoryCarousel() {
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                   {story.eyebrow}
                 </span>
-                <h2 className="mt-4 font-disp text-[clamp(32px,5vw,56px)] font-normal leading-[0.98] tracking-tighter text-cream-2">
+                <h2 className="mt-4 font-disp text-2xl font-normal leading-[0.98] tracking-tighter text-cream-2">
                   {story.title}
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-cream-2/70 md:text-lg">
