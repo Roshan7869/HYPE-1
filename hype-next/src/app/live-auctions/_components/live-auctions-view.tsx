@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Gavel, ChevronRight, Filter, Award } from "lucide-react";
@@ -16,7 +17,8 @@ import type { Auction } from "@/types/auction";
 type StatusFilter = "live" | "upcoming" | "sold";
 
 const CATEGORIES = ["All", "Sneakers", "Watches", "Bags", "Art", "Jewelry", "Streetwear", "Accessories", "Collectibles"];
-const FILTERS = ["Ending Soon", "Newly Listed", "Most Bids", "Price: Low → High"];
+const SORTS = ["Ending Soon", "Newly Listed", "Most Bids", "Price: Low → High"] as const;
+const PER_PAGE = 12;
 
 const titleMap: Record<StatusFilter, { title: string; sub: string; count: string }> = {
   live: { title: "Bid on the drops", sub: "everybody wants.", count: "Live Now" },
@@ -36,6 +38,31 @@ export function LiveAuctionsView({
   others: Auction[];
 }) {
   const t = titleMap[status];
+
+  // ─── Filter / sort / pagination state (P0-001, P0-002, P0-003) ───
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [sortBy, setSortBy] = useState<(typeof SORTS)[number]>("Ending Soon");
+  const [page, setPage] = useState(1);
+
+  const filtered = useMemo(() => {
+    const result = activeCategory === "All"
+      ? [...others]
+      : others.filter((a) => a.category === activeCategory);
+
+    result.sort((a, b) => {
+      switch (sortBy) {
+        case "Ending Soon": return a.endsIn - b.endsIn;
+        case "Newly Listed": return Number(b.lotNumber ?? 0) - Number(a.lotNumber ?? 0);
+        case "Most Bids": return (b.bidHistory?.length ?? 0) - (a.bidHistory?.length ?? 0);
+        case "Price: Low → High": return a.currentBid - b.currentBid;
+        default: return 0;
+      }
+    });
+    return result;
+  }, [others, activeCategory, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   return (
     <main className="flex-1 bg-sand">
@@ -62,7 +89,7 @@ export function LiveAuctionsView({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reduceMotion({ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.05 })}
-              className="mt-4 max-w-display font-disp text-[clamp(48px,6vw,72px)] font-normal leading-[0.92] tracking-tighter"
+              className="mt-4 max-w-display font-disp text-display font-normal leading-[0.92] tracking-tighter"
             >
               {t.title}
               <br />
@@ -120,12 +147,13 @@ export function LiveAuctionsView({
             <Filter className="h-3.5 w-3.5" />
             Filter
           </div>
-          {CATEGORIES.map((c, i) => (
+          {CATEGORIES.map((c) => (
             <button
               key={c}
+              onClick={() => { setActiveCategory(c); setPage(1); }}
               className={cn(
                 "flex h-9 flex-none items-center rounded-full px-4 text-sm font-semibold uppercase tracking-button transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
-                i === 0
+                activeCategory === c
                   ? "bg-ink text-cream-2 shadow-sm"
                   : "border border-line/70 bg-cream-2 text-ink hover:border-ink/40 hover:-translate-y-[1px]",
               )}
@@ -134,12 +162,13 @@ export function LiveAuctionsView({
             </button>
           ))}
           <div className="ml-auto hidden flex-none items-center gap-2 md:flex">
-            {FILTERS.map((f, i) => (
+            {SORTS.map((f) => (
               <button
                 key={f}
+                onClick={() => { setSortBy(f); setPage(1); }}
                 className={cn(
                   "flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
-                  i === 0
+                  sortBy === f
                     ? "border border-ink/30 bg-ink/[0.04] text-ink"
                     : "text-ink-muted hover:text-ink",
                 )}
@@ -192,7 +221,7 @@ export function LiveAuctionsView({
                     style={{
                       background: featured.palette
                         ? `linear-gradient(135deg, ${featured.palette[0]} 0%, ${featured.palette[1]} 50%, ${featured.palette[2]} 100%)`
-                        : "linear-gradient(135deg,#1b2a55,#2f6bd6 35%,#a9c6ff 60%,#d98bd0 85%,#7a3f8f 100%)",
+                        : "linear-gradient(135deg, #c4a882 0%, #8c7356 50%, #5a4a36 100%)",
                     }}
                   >
                     {featured.imageUrl && (
@@ -293,36 +322,37 @@ export function LiveAuctionsView({
                 {status === "live" ? "All live drops" : status === "upcoming" ? "Coming up" : "Past sales"}
               </h3>
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="flex items-center gap-2 rounded-full border border-line/60 bg-cream-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-button text-ink-muted">
-                    Category <ChevronRight className="h-3 w-3 rotate-90" strokeWidth={2} />
-                  </span>
-                  <span className="flex items-center gap-2 rounded-full border border-line/60 bg-cream-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-button text-ink-muted">
-                    Sort: Ending Soon <ChevronRight className="h-3 w-3 rotate-90" strokeWidth={2} />
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    aria-label="Previous page"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-cream-2 text-ink-muted transition-all duration-200 hover:border-ink/40 hover:text-ink active:scale-[0.95]"
-                  >
-                    <ChevronRight className="h-4 w-4 rotate-180" strokeWidth={1.8} />
-                  </button>
-                  <span className="text-xs font-semibold tabular-nums text-ink-muted">
-                    1 / {Math.max(1, Math.ceil(others.length / 12))}
-                  </span>
-                  <button
-                    aria-label="Next page"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-cream-2 text-ink-muted transition-all duration-200 hover:border-ink/40 hover:text-ink active:scale-[0.95]"
-                  >
-                    <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
-                  </button>
-                </div>
+                <span className="text-2xs font-semibold uppercase tracking-eyebrow text-ink-muted">
+                  {filtered.length} {filtered.length === 1 ? "item" : "items"}
+                </span>
+                {totalPages > 1 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      aria-label="Previous page"
+                      onClick={() => setPage((p) => Math.max(1, p - 1))}
+                      disabled={page === 1}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-cream-2 text-ink-muted transition-all duration-200 hover:border-ink/40 hover:text-ink active:scale-[0.95] disabled:opacity-40 disabled:hover:border-line/60 disabled:hover:text-ink-muted"
+                    >
+                      <ChevronRight className="h-4 w-4 rotate-180" strokeWidth={1.8} />
+                    </button>
+                    <span className="text-xs font-semibold tabular-nums text-ink-muted">
+                      {page} / {totalPages}
+                    </span>
+                    <button
+                      aria-label="Next page"
+                      onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                      disabled={page === totalPages}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-cream-2 text-ink-muted transition-all duration-200 hover:border-ink/40 hover:text-ink active:scale-[0.95] disabled:opacity-40 disabled:hover:border-line/60 disabled:hover:text-ink-muted"
+                    >
+                      <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
-              {others.map((a, i) => (
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+              {paginated.map((a, i) => (
                 <ProductCardV2
                   key={a.id}
                   auction={a}
