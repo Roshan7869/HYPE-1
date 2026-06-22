@@ -1,12 +1,13 @@
 "use client";
 
-import { Search, ChevronDown, Grid3x3, List, X } from "lucide-react";
+import { Search, ChevronDown, Grid3x3, List, X, Settings2 } from "lucide-react";
 import { useState, useMemo } from "react";
 import { ProductCardV2 } from "@/components/shared/product-card-v2";
 import { SkeletonList } from "@/components/motion/skeleton-list";
 import { QuickView } from "./quick-view";
 import { cn } from "@/lib/utils";
 import { FiltersSidebar } from "./filters-sidebar";
+import { AnimatePresence, motion } from "framer-motion";
 import type { Auction } from "@/types/auction";
 
 const SORT_OPTIONS = ["Newest", "Price: Low to High", "Price: High to Low", "Ending Soon"] as const;
@@ -23,6 +24,7 @@ export function ShopView({ auctions }: { auctions: Auction[] }) {
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [quickView, setQuickView] = useState<Auction | null>(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const filtered = useMemo(() => {
     let result = [...auctions];
@@ -80,18 +82,69 @@ export function ShopView({ auctions }: { auctions: Auction[] }) {
       <div className="lg:col-span-2 -mb-2">
         <SkeletonList count={filtered.length} delay={500} />
       </div>
-      <FiltersSidebar
-        selectedBrand={selectedBrand}
-        setSelectedBrand={setSelectedBrand}
-        selectedSize={selectedSize}
-        setSelectedSize={setSelectedSize}
-        selectedCategory={selectedCategory}
-        setSelectedCategory={setSelectedCategory}
-        selectedCondition={selectedCondition}
-        setSelectedCondition={setSelectedCondition}
-        selectedPrice={selectedPrice}
-        setSelectedPrice={setSelectedPrice}
-      />
+
+      {/* Mobile filters modal */}
+      <AnimatePresence>
+        {mobileFiltersOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-ink/40 lg:hidden"
+            onClick={() => setMobileFiltersOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      <div className="hidden lg:block">
+        <FiltersSidebar
+          selectedBrand={selectedBrand}
+          setSelectedBrand={setSelectedBrand}
+          selectedSize={selectedSize}
+          setSelectedSize={setSelectedSize}
+          selectedCategory={selectedCategory}
+          setSelectedCategory={setSelectedCategory}
+          selectedCondition={selectedCondition}
+          setSelectedCondition={setSelectedCondition}
+          selectedPrice={selectedPrice}
+          setSelectedPrice={setSelectedPrice}
+        />
+      </div>
+
+      <AnimatePresence>
+        {mobileFiltersOpen && (
+          <motion.div
+            initial={{ x: -300, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -300, opacity: 0 }}
+            className="fixed inset-y-0 left-0 z-50 w-[280px] overflow-y-auto bg-cream-2 lg:hidden"
+          >
+            <div className="sticky top-0 flex items-center justify-between border-b border-line/60 bg-cream-2 p-4 z-50">
+              <h3 className="font-disp text-lg font-bold text-ink">Filters</h3>
+              <button
+                onClick={() => setMobileFiltersOpen(false)}
+                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-line/20"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="p-4">
+              <FiltersSidebar
+                selectedBrand={selectedBrand}
+                setSelectedBrand={setSelectedBrand}
+                selectedSize={selectedSize}
+                setSelectedSize={setSelectedSize}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                selectedCondition={selectedCondition}
+                setSelectedCondition={setSelectedCondition}
+                selectedPrice={selectedPrice}
+                setSelectedPrice={setSelectedPrice}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="min-w-0">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 max-w-xs">
@@ -107,6 +160,13 @@ export function ShopView({ auctions }: { auctions: Auction[] }) {
             />
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setMobileFiltersOpen(true)}
+              className="lg:hidden flex h-10 items-center gap-1.5 rounded-md border border-line/70 bg-cream-2 px-3 text-xs font-semibold uppercase tracking-button text-ink transition-all duration-200 hover:border-ink/30"
+            >
+              <Settings2 className="h-3.5 w-3.5" />
+              <span>Filters</span>
+            </button>
             <div className="relative">
               <select
                 value={sort}
