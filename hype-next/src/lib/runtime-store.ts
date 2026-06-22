@@ -101,12 +101,43 @@ export interface ShipmentRecord {
   createdAt: string;
 }
 
+export interface UserRecord {
+  userId: string;
+  name: string;
+  email: string;
+  phone?: string;
+  tier: "Insider" | "Curator" | "Vault";
+  isSeller: boolean;
+  createdAt: string;
+}
+
+export interface ProxyBidRecord {
+  auctionId: string;
+  userId: string;
+  maxBid: number;
+  active: boolean;
+  createdAt: string;
+}
+
+export interface ContactMessageRecord {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+}
+
 interface Store {
   cart: CartItem[];
   wishlist: WishlistItem[];
   bids: Record<string, BidRecord[]>;
   orders: OrderRecord[];
   session: { userId: string; name: string; tier: "Insider" | "Curator" | "Vault"; isSeller: boolean };
+  users: UserRecord[];
+  wallet: { balance: number; currency: string; transactions: WalletTransaction[] };
+  proxyBids: ProxyBidRecord[];
+  contactMessages: ContactMessageRecord[];
   notifications: NotificationRecord[];
   admin: {
     sellers: SellerRecord[];
@@ -119,12 +150,46 @@ interface Store {
   };
 }
 
+export interface WalletTransaction {
+  id: string;
+  type: "credit" | "debit" | "bid_hold" | "bid_release";
+  amount: number;
+  description: string;
+  createdAt: string;
+}
+
 const EMPTY_STORE: Store = {
   cart: [],
   wishlist: [],
   bids: {},
   orders: [],
   session: { userId: "demo-user-001", name: "Demo Collector", tier: "Curator", isSeller: true },
+  users: [
+    {
+      userId: "demo-user-001",
+      name: "Demo Collector",
+      email: "demo@hype.in",
+      phone: "+91 98765 43210",
+      tier: "Curator",
+      isSeller: true,
+      createdAt: "2026-01-15T10:00:00Z",
+    },
+  ],
+  wallet: {
+    balance: 500000,
+    currency: "INR",
+    transactions: [
+      {
+        id: "wtx-001",
+        type: "credit",
+        amount: 500000,
+        description: "Welcome credit",
+        createdAt: "2026-01-15T10:00:00Z",
+      },
+    ],
+  },
+  proxyBids: [],
+  contactMessages: [],
   notifications: [],
   admin: {
     sellers: [

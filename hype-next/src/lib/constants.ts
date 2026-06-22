@@ -12,7 +12,6 @@ export const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Live Auctions", href: "/live-auctions" },
   { label: "Sell", href: "/sell-with-us" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -21,7 +20,6 @@ export const BUYER_NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Live Auctions", href: "/live-auctions" },
   { label: "Sell", href: "/sell-with-us" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -30,7 +28,6 @@ export const SELLER_NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Live Auctions", href: "/live-auctions" },
   { label: "Dashboard", href: "/dashboard" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

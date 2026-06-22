@@ -51,9 +51,31 @@ export default function SignupPage() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
+    await new Promise((r) => setTimeout(r, 500));
     setLoading(false);
     setOtpOpen(true);
+  }
+
+  async function completeSignup() {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrors((prev) => ({ ...prev, email: data.error ?? "Signup failed" }));
+        return;
+      }
+      setOtpOpen(false);
+      window.location.href = "/account/profile";
+    } catch {
+      setErrors((prev) => ({ ...prev, terms: "Something went wrong. Please try again." }));
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -246,10 +268,7 @@ export default function SignupPage() {
       <OtpModal
         open={otpOpen}
         phone={phone}
-        onVerify={() => {
-          setOtpOpen(false);
-          window.location.href = "/account/profile";
-        }}
+        onVerify={completeSignup}
         onClose={() => setOtpOpen(false)}
       />
     </div>

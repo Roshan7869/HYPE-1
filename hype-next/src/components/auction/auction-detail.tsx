@@ -23,7 +23,8 @@ import {
   TrendingUp,
   Radio,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { reduceMotion, ease, dur } from "@/lib/motion";
 import { Timer } from "@/components/shared/timer";
 import { LiveBadge } from "@/components/shared/live-badge";
 import { ProductImage } from "@/components/shared/product-image";
@@ -34,6 +35,11 @@ import { getHoverImage } from "@/lib/mock-data";
 import { useToast } from "@/components/motion/toast";
 import type { Auction } from "@/types/auction";
 import { useAuctionSocket } from "@/hooks/use-auction-socket";
+import { useWishlistStatus } from "@/hooks/use-wishlist-status";
+import { useCardActions } from "@/hooks/use-card-actions";
+import { ConfirmBidModal } from "@/components/auction/confirm-bid-modal";
+import { ProxyBidPanel } from "@/components/auction/proxy-bid-panel";
+import { WalletBalance } from "@/components/auction/wallet-balance";
 
 const CertificateModal = dynamic(
   () => import("@/components/auction/certificate-modal").then((mod) => mod.CertificateModal),
@@ -58,9 +64,14 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
   });
 
   const [bid, setBid] = useState(auction.currentBid + auction.minIncrement);
-  const [watched, setWatched] = useState(false);
+  const { isSaved: watched } = useWishlistStatus(auction.id);
+  const { toggleWishlist: toggleWatched } = useCardActions(auction, watched);
   const [displayBid, setDisplayBid] = useState(auction.currentBid);
   const [placingBid, setPlacingBid] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [walletBalance, setWalletBalance] = useState(500000);
+  const [activeThumb, setActiveThumb] = useState(0);
+  const [celebrate, setCelebrate] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const [zooming, setZooming] = useState(false);
   const handleZoomEnter = useCallback(() => setZooming(true), []);
@@ -122,43 +133,136 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
     }
   }, [socket.currentBid, displayBid]);
 
+  // Fetch wallet balance on mount
+  useEffect(() => {
+    let cancelled = false;
+    async function fetchWallet() {
+      try {
+        const res = await fetch("/api/wallet", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && typeof data.balance === "number") {
+          setWalletBalance(data.balance);
+        }
+      } catch {
+        // keep default balance
+      }
+    }
+    fetchWallet();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Generate unique gallery URLs when galleryUrls is missing (A-01 fix)
+  const galleryImages = useMemo(() => {
+    if (auction.galleryUrls && auction.galleryUrls.length > 0) {
+      return auction.galleryUrls.slice(0, 4);
+    }
+    const base = auction.imageUrl ?? "";
+    const sep = base.includes("?") ? "&" : "?";
+    return [
+      base,
+      `${base}${sep}variant=2`,
+      `${base}${sep}variant=3`,
+      `${base}${sep}variant=4`,
+    ];
+  }, [auction.galleryUrls, auction.imageUrl]);
+
   // Additive: real Place Bid handler (Task B1) + Task 3.1.2 outbid tracking
   const userLastBidRef = useRef<number | null>(null);
-  async function placeBid() {
+
+  function attemptBid() {
     if (placingBid) return;
     if (bid < minNext) {
       toast(`Bid must be at least ${formatINR(minNext)}.`, "error");
       return;
     }
+    if (bid > walletBalance) {
+      toast(
+        `Insufficient wallet balance. Available: ${formatINR(walletBalance)}. Add funds to place this bid.`,
+        "error",
+      );
+      return;
+    }
+    setConfirmOpen(true);
+  }
+
+  async function confirmBid() {
     setPlacingBid(true);
-    socket.placeBid(bid);
-    await new Promise((r) => setTimeout(r, 750));
-    setDisplayBid(bid);
-    setBid(bid + auction.minIncrement);
-    setPlacingBid(false);
-    userLastBidRef.current = bid;
-    toast(`Bid placed at ${formatINR(bid)} — you're the top bidder.`, "success");
-    toast(`We'll notify you if anyone outbids you.`, "info");
+    try {
+      const res = await fetch("/api/bids", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ auctionId: auction.id, amount: bid }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error ?? "Bid rejected");
+      }
+      socket.placeBid(bid);
+      setDisplayBid(bid);
+      setBid(bid + auction.minIncrement);
+      userLastBidRef.current = bid;
+      window.dispatchEvent(
+        new CustomEvent("hype:bid-placed", {
+          detail: {
+            auctionId: auction.id,
+            bid: { bidder: "You", amount: bid, time: "Just now" },
+          },
+        }),
+      );
+      toast(`Bid placed at ${formatINR(bid)} — you're the top bidder.`, "success");
+      toast(`We'll notify you if anyone outbids you.`, "info");
+      setConfirmOpen(false);
+      // E-05: Post-bid celebration micro-interaction
+      setCelebrate(true);
+      setTimeout(() => setCelebrate(false), 2500);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Couldn't place bid — please try again.", "error");
+    } finally {
+      setPlacingBid(false);
+    }
   }
 
   // Task 3.1.2 — Outbid notification. Listens to the simulated stream from
   // `<BidHistory>` and fires an error toast when a competitor bid exceeds the
-  // user's last placed bid.
+  // user's last placed bid. Includes outbid recovery CTA (Z-02).
+  const [outbidInfo, setOutbidInfo] = useState<{ amount: number; bidder: string } | null>(null);
   useEffect(() => {
     if (typeof window === "undefined") return;
     function onStream(e: Event) {
       const detail = (e as CustomEvent<{ amount: number; bidder: string }>).detail;
       const last = userLastBidRef.current;
       if (last != null && detail?.amount > last) {
-        toast(`${detail.bidder} just outbid you at ${formatINR(detail.amount)}`, "error");
+        const counterBid = detail.amount + auction.minIncrement;
+        toast(
+          `${detail.bidder} just outbid you at ${formatINR(detail.amount)}. Tap to counter-bid ${formatINR(counterBid)}.`,
+          "error",
+        );
         userLastBidRef.current = null;
         setDisplayBid(detail.amount);
-        setBid(detail.amount + auction.minIncrement);
+        setBid(counterBid);
+        setOutbidInfo({ amount: detail.amount, bidder: detail.bidder });
+        // Auto-clear after 30 seconds
+        setTimeout(() => setOutbidInfo(null), 30000);
       }
     }
     window.addEventListener("hype:bid-stream", onStream as EventListener);
     return () => window.removeEventListener("hype:bid-stream", onStream as EventListener);
   }, [auction.minIncrement, toast]);
+
+  // Z-03: Scarcity escalation — when <5 min left, highlight bid panel
+  const [scarcityMode, setScarcityMode] = useState(false);
+  useEffect(() => {
+    if (auction.status !== "live") return;
+    const threshold = 5 * 60; // 5 minutes
+    const interval = setInterval(() => {
+      const remaining = socket.timeLeftSeconds ?? auction.endsIn;
+      setScarcityMode(remaining > 0 && remaining < threshold);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [auction.endsIn, auction.status, socket.timeLeftSeconds]);
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_1fr]">
@@ -182,7 +286,7 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
             <div
               className="absolute inset-0 cursor-zoom-in bg-cover bg-center"
               style={{
-                backgroundImage: `url(${auction.imageUrl})`,
+                backgroundImage: `url(${galleryImages[activeThumb] ?? auction.imageUrl})`,
                 backgroundSize: zooming ? "200%" : "cover",
                 backgroundPosition: zooming
                   ? `${zoomPos.x}% ${zoomPos.y}%`
@@ -247,14 +351,17 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
           </div>
         </div>
 
-        {/* Thumbnails / gallery (re-uses same image with palette) */}
+        {/* Thumbnails / gallery (unique images + click-to-swap main) */}
         <div className="grid grid-cols-4 gap-3">
-          {(auction.galleryUrls ?? [auction.imageUrl, auction.imageUrl, auction.imageUrl, auction.imageUrl])
+          {galleryImages
             .slice(0, 4)
             .map((url, i) => (
               <button
                 key={i}
-                className="group relative aspect-square overflow-hidden rounded-md border border-line/40 transition-all duration-200 hover:border-ink/30"
+                onClick={() => setActiveThumb(i)}
+                className={`group relative aspect-square overflow-hidden rounded-md border transition-all duration-200 hover:border-ink/30 ${
+                  activeThumb === i ? "border-ink ring-1 ring-ink/20" : "border-line/40"
+                }`}
                 style={{ background: gradient }}
                 aria-label={`View image ${i + 1}`}
               >
@@ -356,7 +463,13 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
         </div>
 
         {/* Bid panel — primary CTA card */}
-        <div className="rounded-md border border-line/40 bg-cream-2 p-6 shadow-sm">
+        <div
+          className={`rounded-md border p-6 shadow-sm transition-all duration-300 ${
+            scarcityMode
+              ? "border-live/40 bg-live/5 ring-2 ring-live/20"
+              : "border-line/40 bg-cream-2"
+          }`}
+        >
           {/* Current bid + timer row */}
           <div className="flex items-end justify-between border-b border-line/40 pb-5">
             <div>
@@ -381,6 +494,28 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
               </div>
             </div>
           </div>
+
+          {/* Z-03: Scarcity escalation badge + Z-02: outbid recovery banner */}
+          {scarcityMode && (
+            <div className="mt-3 flex items-center gap-2 rounded-md bg-live/10 px-3 py-2 text-2xs font-bold uppercase tracking-eyebrow text-live">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-live" />
+              Final call — less than 5 minutes left
+            </div>
+          )}
+          {outbidInfo && (
+            <div className="mt-3 flex items-center justify-between gap-2 rounded-md border border-live/30 bg-live/5 px-3 py-2.5">
+              <span className="text-sm text-live">
+                Outbid by {outbidInfo.bidder} at {formatINR(outbidInfo.amount)}
+              </span>
+              <button
+                type="button"
+                onClick={attemptBid}
+                className="rounded-full bg-live px-3 py-1.5 text-2xs font-bold uppercase tracking-eyebrow text-white transition-all hover:bg-live/90 active:scale-95"
+              >
+                Counter-bid {formatINR(bid)}
+              </button>
+            </div>
+          )}
 
           {/* Bid input */}
           <div className="mt-5">
@@ -439,11 +574,21 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
             )}
           </div>
 
+          {/* Wallet balance + proxy bid panel (additive) */}
+          <div className="mt-4 space-y-3">
+            <WalletBalance balance={walletBalance} />
+            <ProxyBidPanel
+              auction={auction}
+              currentBid={displayBid}
+              walletBalance={walletBalance}
+            />
+          </div>
+
           {/* CTA — button-in-button (Task B1: real handler) */}
           <div className="mt-3 flex gap-2.5">
             <button
               type="button"
-              onClick={placeBid}
+              onClick={attemptBid}
               disabled={placingBid || bid < minNext || socket.auctionEnded}
               className="group/btn inline-flex h-12 flex-1 items-center gap-0 rounded-full bg-ink pl-5 pr-1.5 text-xs font-semibold uppercase tracking-button text-cream-2 shadow-[0_1px_2px_rgba(8,7,6,0.06)] transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:shadow-gold hover:-translate-y-[1px] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-[0_1px_2px_rgba(8,7,6,0.06)]"
             >
@@ -458,7 +603,7 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
               </span>
             </button>
             <button
-              onClick={() => setWatched((w) => !w)}
+              onClick={() => toggleWatched()}
               aria-label="Save to watchlist"
               className={`flex h-12 w-12 flex-none items-center justify-center rounded-full border transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-[1px] active:scale-95 ${
                 watched
@@ -523,7 +668,7 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
             </div>
             <button
               type="button"
-              onClick={placeBid}
+              onClick={attemptBid}
               disabled={placingBid || bid < minNext}
               className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-bold uppercase tracking-button text-cream-2 shadow-sm transition-all duration-200 active:scale-[0.97] disabled:opacity-60"
             >
@@ -532,7 +677,7 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
             </button>
             <button
               type="button"
-              onClick={() => setWatched((w) => !w)}
+              onClick={() => toggleWatched()}
               aria-label="Save to watchlist"
               className={`flex h-12 w-12 flex-none items-center justify-center rounded-full border transition-all ${
                 watched
@@ -564,6 +709,36 @@ export function AuctionDetail({ auction }: AuctionDetailProps) {
           </a>
         </div>
       </motion.div>
+
+      {/* E-05: Post-bid celebration micro-interaction */}
+      <AnimatePresence>
+        {celebrate && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={reduceMotion({ duration: dur.base, ease: ease.out })}
+            className="pointer-events-none fixed inset-x-0 top-1/3 z-[200] flex justify-center"
+          >
+            <div className="rounded-full bg-gold/95 px-6 py-3 shadow-2xl">
+              <p className="font-disp text-lg font-bold tracking-tight text-ink">
+                You&apos;re the top bidder!
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Bid confirmation modal (additive — A-02 fix) */}
+      <ConfirmBidModal
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        onConfirm={confirmBid}
+        auction={auction}
+        bidAmount={bid}
+        walletBalance={walletBalance}
+        confirming={placingBid}
+      />
     </div>
   );
 }
@@ -735,6 +910,17 @@ export function BidHistory({ auction }: { auction: Auction }) {
   ];
   const [bids, setBids] = useState(initial);
   const [streamLive, setStreamLive] = useState(auction.status === "live");
+
+  useEffect(() => {
+    function onBidPlaced(e: Event) {
+      const detail = (e as CustomEvent<{ auctionId: string; bid: { bidder: string; amount: number; time: string } }>).detail;
+      if (detail?.auctionId === auction.id) {
+        setBids((prev) => [detail.bid, ...prev].slice(0, 50));
+      }
+    }
+    window.addEventListener("hype:bid-placed", onBidPlaced as EventListener);
+    return () => window.removeEventListener("hype:bid-placed", onBidPlaced as EventListener);
+  }, [auction.id]);
 
   const chartPoints = useMemo(() => {
     if (bids.length === 0) return [];

@@ -20,7 +20,7 @@ export default function NotFound() {
       <main className="wrap flex flex-col items-center px-4 pb-20 pt-8 text-center">
         <div className="mb-2 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-eyebrow text-ink-muted">
           <Sparkles className="h-3.5 w-3.5 text-gold-dark" />
-          This lot has gone to a private sale.
+          Page not found
         </div>
         <NotFound404 />
         <NotFoundHeading />

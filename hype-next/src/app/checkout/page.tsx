@@ -114,7 +114,7 @@ const UPI_APPS = [
 export default function CheckoutPage() {
   const [addresses, setAddresses] = useState<Address[]>(ADDRESSES);
   const [addressId, setAddressId] = useState<string | undefined>(ADDRESSES[0]?.id);
-  const [payment, setPayment] = useState<"cod" | "upi" | "card" | "netbanking" | null>(null);
+  const [payment, setPayment] = useState<"cod" | "upi" | "card" | "netbanking" | null>("cod");
   const [upiApp, setUpiApp] = useState<string | null>(null);
   const [showAdd, setShowAdd] = useState(false);
   const [processing, setProcessing] = useState(false);

@@ -10,6 +10,7 @@ import { SearchTrigger } from "@/components/layout/search-trigger";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { NotificationBell } from "@/components/layout/notification-bell";
 import { CategoryNavBar } from "@/components/layout/category-nav-bar";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { useCartWishlistCounts } from "@/hooks/use-cart-wishlist-counts";
 import { useSession } from "@/hooks/use-session";
 
@@ -88,6 +89,7 @@ export function SiteHeader() {
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
           <SearchTrigger />
+          <LanguageSwitcher />
           <HeaderIconButton
             href="/cart"
             label="Cart"

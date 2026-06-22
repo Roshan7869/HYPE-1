@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,15 +9,14 @@ import { cn } from "@/lib/utils";
  *
  * Two absolutely-positioned images stacked via z-index. On hover, the
  * primary image crossfades to the alternate view with a subtle scale
- * (1.05 → 1.0) on the alternate layer. The alternate image is preloaded
- * via IntersectionObserver before the user can hover, so there is never
- * a half-loaded flash. `prefers-reduced-motion` disables the transitions.
- *
- * Easing: `cubic-bezier(0.25, 0.46, 0.45, 0.94)` — "luxury ease",
- * slightly softer than ease-in-out, feels deliberate and high-end.
+ * (1.05 → 1.0) on the alternate layer. Uses next/image for optimization,
+ * lazy loading, and proper <img> tags (SEO, OG, accessibility).
  *
  * Graceful degradation: if no alternate image is provided, the primary
- * image does a simple scale(1.04) zoom on hover.
+ * image does a simple scale(1.04) zoom on hover. If no primaryUrl is
+ * provided, only the gradient fallback renders.
+ *
+ * Easing: `cubic-bezier(0.25, 0.46, 0.45, 0.94)` — "luxury ease".
  */
 
 const LUXURY_EASE = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
@@ -42,6 +42,12 @@ interface ProductImageProps {
   children?: React.ReactNode;
   /** Round the container. Default true. */
   rounded?: boolean;
+  /** Alt text for the primary image (accessibility). Defaults to empty (decorative). */
+  alt?: string;
+  /** Sizes attribute for next/image responsive loading. */
+  sizes?: string;
+  /** When true, marks the image as priority (loads eagerly, for above-the-fold). */
+  priority?: boolean;
 }
 
 export function ProductImage({
@@ -56,42 +62,11 @@ export function ProductImage({
   forceHover = false,
   children,
   rounded = true,
+  alt = "",
+  sizes = "(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw",
+  priority = false,
 }: ProductImageProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [, setHoverLoaded] = useState(false);
-
-  // IntersectionObserver — mark container as in view for preloading
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setInView(true);
-            obs.disconnect();
-          }
-        }
-      },
-      { rootMargin: "200px" },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  // Preload the alternate image when the card enters viewport
-  useEffect(() => {
-    if (!hoverUrl || !inView) return;
-    const img = new Image();
-    img.onload = () => setHoverLoaded(true);
-    img.onerror = () => setHoverLoaded(false);
-    img.src = hoverUrl;
-  }, [hoverUrl, inView]);
 
   // Reduced motion
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -109,7 +84,6 @@ export function ProductImage({
 
   return (
     <div
-      ref={containerRef}
       className={cn(
         "relative overflow-hidden",
         rounded && "rounded-md",
@@ -119,42 +93,56 @@ export function ProductImage({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Primary image layer */}
+      {/* Primary image layer — next/image with fill */}
       {primaryUrl && (
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0"
           style={{
-            backgroundImage: inView ? `url(${primaryUrl})` : undefined,
             opacity: showAlt ? 0 : 1,
             transition: `opacity 500ms ${LUXURY_EASE}`,
           }}
-        />
+        >
+          <Image
+            src={primaryUrl}
+            alt={alt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className={cn(
+              "object-cover",
+              !hoverUrl && showZoom && "transition-transform",
+            )}
+            style={
+              !hoverUrl
+                ? {
+                    transform: showZoom ? "scale(1.04)" : "scale(1)",
+                    transition: `transform 700ms ${LUXURY_EASE}`,
+                  }
+                : undefined
+            }
+          />
+        </div>
       )}
 
-      {/* Hover (alternate) image layer — always on top when active */}
+      {/* Hover (alternate) image layer — crossfades in on hover */}
       {hoverUrl && (
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0"
           style={{
-            backgroundImage: inView ? `url(${hoverUrl})` : undefined,
             opacity: showAlt ? 1 : 0,
             transform: showAlt ? "scale(1)" : "scale(1.05)",
             transition: `opacity 700ms ${LUXURY_EASE}, transform 700ms ${LUXURY_EASE}`,
             willChange: "opacity, transform",
           }}
-        />
-      )}
-
-      {/* Scale-zoom fallback when there is no alternate image */}
-      {primaryUrl && !hoverUrl && (
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: inView ? `url(${primaryUrl})` : undefined,
-            transform: showZoom ? "scale(1.04)" : "scale(1)",
-            transition: `transform 700ms ${LUXURY_EASE}`,
-          }}
-        />
+        >
+          <Image
+            src={hoverUrl}
+            alt=""
+            fill
+            sizes={sizes}
+            className="object-cover"
+          />
+        </div>
       )}
 
       {/* Bottom-up dark gradient for legibility */}

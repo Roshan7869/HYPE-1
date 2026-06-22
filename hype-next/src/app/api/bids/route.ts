@@ -40,6 +40,18 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Validate wallet balance
+  const store = await readStore();
+  if (body.amount > store.wallet.balance) {
+    return NextResponse.json(
+      {
+        error: `Insufficient wallet balance. Available: ₹${store.wallet.balance.toLocaleString("en-IN")}`,
+        balance: store.wallet.balance,
+      },
+      { status: 400 },
+    );
+  }
+
   // Simulate network latency
   await new Promise((r) => setTimeout(r, 750));
 

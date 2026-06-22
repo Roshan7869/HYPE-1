@@ -18,6 +18,7 @@ import {
   RelatedAuctions,
 } from "@/components/auction/auction-detail";
 import { ComparableSales } from "@/components/auction/comparable-sales";
+import { WinnerTestimonials } from "@/components/auction/winner-testimonials";
 import { ErrorBoundary } from "@/components/motion/error-boundary";
 import { getAllAuctionSlugs, getAuctionBySlug, getRelatedAuctions } from "@/lib/mock-data";
 
@@ -89,6 +90,7 @@ export default async function AuctionDetailPage({ params }: PageProps) {
             <PriceHistoryChart auction={auction} />
           </ErrorBoundary>
           <ComparableSales auction={auction} />
+          <WinnerTestimonials />
           <ShippingSection auction={auction} />
           {auction.currentBid >= 100000 && (
             <section className="mt-12 rounded-2xl border border-line/60 bg-white p-6 md:p-8">

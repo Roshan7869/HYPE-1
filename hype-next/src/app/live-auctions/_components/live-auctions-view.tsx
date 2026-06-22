@@ -308,9 +308,11 @@ export function LiveAuctionsView({
                           <>View sale <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} /></>
                         )}
                       </span>
-                      <span className="text-xs text-ink-muted">
-                        {featured.watchers} watching
-                      </span>
+                      {status !== "sold" && (
+                        <span className="text-xs text-ink-muted">
+                          {featured.watchers} watching
+                        </span>
+                      )}
                     </div>
                   </div>
                 </Link>
@@ -359,6 +361,13 @@ export function LiveAuctionsView({
                   variant="auction-light"
                   mode="auction"
                   index={i}
+                  ctaOverride={
+                    a.status === "sold"
+                      ? "View Sale"
+                      : a.status === "upcoming"
+                        ? "View Details"
+                        : undefined
+                  }
                 />
               ))}
             </div>

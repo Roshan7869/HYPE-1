@@ -7,6 +7,7 @@ import { PageTransition } from "@/components/motion";
 import { AgentationWrapper } from "@/components/shared/agentation-wrapper";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
 import { PwaRegister } from "@/components/pwa-register";
+import { I18nProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -35,6 +36,14 @@ export const metadata: Metadata = {
     title: "HYPE — Bid. Win. Repeat.",
     description: "India's first live auction marketplace for hype culture.",
     type: "website",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
+        width: 1200,
+        height: 630,
+        alt: "HYPE — Bid. Win. Repeat.",
+      },
+    ],
   },
 };
 
@@ -58,7 +67,8 @@ export default function RootLayout({
     >
       <body className="bg-sand font-body text-ink antialiased">
         <SmoothScrollProvider>
-          <ToastProvider>
+          <I18nProvider>
+            <ToastProvider>
             {/*
              * Suspense around {children} makes a failed RSC module resolve
              * non-fatal: a stale .next/ manifest or transient bundler error
@@ -69,7 +79,8 @@ export default function RootLayout({
             <Suspense fallback={null}>
               <PageTransition>{children}</PageTransition>
             </Suspense>
-          </ToastProvider>
+            </ToastProvider>
+          </I18nProvider>
         </SmoothScrollProvider>
         <AgentationWrapper />
         {/* Additive: mobile bottom tab bar (Task 3.3.1) — hidden md+ */}

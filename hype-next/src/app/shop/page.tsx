@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { ShopView } from "@/components/shop/shop-view";
 import { ShopEditorialStrip } from "@/components/shop/shop-editorial-strip";
 import { ErrorBoundary } from "@/components/motion/error-boundary";
+import { RecentlyViewed } from "@/components/shared/recently-viewed";
 import { AUCTIONS } from "@/lib/mock-data";
 
 export const metadata = {
@@ -44,6 +45,9 @@ export default function ShopPage() {
 
         {/* Editorial sets + brand row + trust strip + recently-sold */}
         <ShopEditorialStrip />
+
+        {/* Additive: recently viewed rail (S-02) */}
+        <RecentlyViewed />
       </main>
 
       <Footer />

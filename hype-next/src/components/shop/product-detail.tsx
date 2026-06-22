@@ -28,7 +28,9 @@ import { SizeGuide } from "@/components/shared/size-guide";
 import { ProductImage } from "@/components/shared/product-image";
 import { HypeVerified } from "@/components/shared/hype-verified";
 import { useToast } from "@/components/motion/toast";
-import { notifyCartChanged, notifyWishlistChanged } from "@/lib/cart-wishlist-events";
+import { useWishlistStatus } from "@/hooks/use-wishlist-status";
+import { useCardActions } from "@/hooks/use-card-actions";
+import { notifyCartChanged } from "@/lib/cart-wishlist-events";
 import { formatINR, cn } from "@/lib/utils";
 import { getHoverImage, getRelatedAuctions, getAuctionSlug } from "@/lib/mock-data";
 import { reduceMotion, ease, dur } from "@/lib/motion";
@@ -47,7 +49,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const quantity = 1;
   const [pin, setPin] = useState("");
   const [pinStatus, setPinStatus] = useState<"idle" | "checking" | "ok" | "error">("idle");
-  const [wishlisted, setWishlisted] = useState(false);
+  const { isSaved: wishlisted } = useWishlistStatus(product.id);
+  const { toggleWishlist: toggleWishlistAction } = useCardActions(product, wishlisted);
 
   // Buy Now pricing derived from auction data.
   const sellingPrice = product.lastSale ?? product.currentBid;
@@ -255,6 +258,26 @@ export function ProductDetail({ product }: ProductDetailProps) {
             )}
           </div>
 
+          {/* P-01: Bid CTA for products with linked auction (upcoming status) */}
+          {product.status === "upcoming" && (
+            <Link
+              href={`/live-auctions/${product.id}`}
+              className="mb-3 flex items-center justify-between rounded-md border border-gold/30 bg-gold/5 px-4 py-3 transition-all hover:border-gold/50 hover:bg-gold/10"
+            >
+              <div>
+                <p className="text-2xs font-semibold uppercase tracking-eyebrow text-gold-dark">
+                  Live auction coming
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-ink">
+                  Bid starts at {formatINR(product.currentBid)}
+                </p>
+              </div>
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold/15 text-gold-dark">
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+              </span>
+            </Link>
+          )}
+
           {/* CTAs */}
           <div className="flex gap-3">
             <button
@@ -273,11 +296,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               </span>
             </button>
             <button
-              onClick={() => {
-                setWishlisted((w) => !w);
-                notifyWishlistChanged(1);
-                toast(wishlisted ? "Removed from wishlist" : "Saved to wishlist", "info");
-              }}
+              onClick={() => toggleWishlistAction()}
               aria-label="Save to wishlist"
               className={cn(
                 "flex h-12 w-12 flex-none items-center justify-center rounded-full border transition-all duration-200 active:scale-[0.97]",

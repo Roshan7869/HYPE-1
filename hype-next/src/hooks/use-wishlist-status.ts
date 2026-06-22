@@ -26,8 +26,13 @@ export function useWishlistStatus(auctionId: string): WishlistStatus {
     let cancelled = false;
 
     async function check() {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
       try {
-        const res = await fetch("/api/wishlist", { cache: "no-store" });
+        const res = await fetch("/api/wishlist", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
         if (!res.ok) return;
         const json = await res.json();
         if (cancelled) return;
@@ -36,8 +41,9 @@ export function useWishlistStatus(auctionId: string): WishlistStatus {
           : [];
         setIsSaved(ids.includes(auctionId));
       } catch {
-        // Silently leave isSaved = false if API is unreachable.
+        // Silently leave isSaved = false if API is unreachable or times out.
       } finally {
+        clearTimeout(timeoutId);
         if (!cancelled) setIsLoading(false);
       }
     }

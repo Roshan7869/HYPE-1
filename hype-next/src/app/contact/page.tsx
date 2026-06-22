@@ -46,9 +46,29 @@ export default function ContactPage() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    await new Promise((r) => setTimeout(r, 800));
-    setRef("HYP-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-    setSent(true);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const subject = String(formData.get("subject") ?? "General enquiry");
+    const message = String(formData.get("message") ?? "");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      if (res.ok) {
+        const data = await res.json().catch(() => ({ id: "" }));
+        setRef(data.id ?? "HYP-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+        setSent(true);
+        form.reset();
+      }
+    } catch {
+      // keep ref generation as fallback for UX
+      setRef("HYP-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+      setSent(true);
+    }
   }
 
   return (

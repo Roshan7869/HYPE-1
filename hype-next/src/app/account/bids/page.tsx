@@ -71,7 +71,12 @@ const STATE_LABEL: Record<BidState, string> = {
 export default function BidsPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("active");
   const all = [...ACTIVE, ...WON, ...LOST];
-  const visible = tab === "all" ? all : all.filter((b) => b.state === tab);
+  const visible =
+    tab === "all"
+      ? all
+      : tab === "active"
+        ? all.filter((b) => b.state === "leading" || b.state === "outbid")
+        : all.filter((b) => b.state === tab);
 
   return (
     <AccountShell

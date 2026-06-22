@@ -43,6 +43,8 @@ interface ProductCardV2Props {
   onQuickView?: (a: Auction) => void;
   /** When true, render in horizontal list row layout. */
   list?: boolean;
+  /** Override the CTA button text (e.g. "View Sale" for sold items). */
+  ctaOverride?: string;
   className?: string;
 }
 
@@ -53,6 +55,7 @@ export function ProductCardV2({
   index = 0,
   onQuickView,
   list = false,
+  ctaOverride,
   className,
 }: ProductCardV2Props) {
   const palette = auction.palette ?? ["#c4a882", "#8c7356", "#5a4a36"];
@@ -61,7 +64,7 @@ export function ProductCardV2({
 
   const isDark = variant === "shop-dark";
   const href = mode === "buy-now" ? `/shop/${getAuctionSlug(auction)}` : `/live-auctions/${getAuctionSlug(auction)}`;
-  const ctaText = mode === "buy-now" ? "Add to Bag" : "Place Bid";
+  const ctaText = ctaOverride ?? (mode === "buy-now" ? "Add to Bag" : "Place Bid");
 
   // Wishlist + cart wiring (Task 1 — wire dead buttons)
   const { isSaved, isLoading: wishlistLoading } = useWishlistStatus(auction.id);
@@ -333,16 +336,18 @@ export function ProductCardV2({
                   <Timer initialSeconds={auction.endsIn} className="text-2xs tabular-nums" />
                 </span>
               )}
-              <span
-                className={cn(
-                  "ml-auto inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-eyebrow backdrop-blur-sm",
-                  isDark
-                    ? "border-line-light/30 bg-ink/70 text-cream-2/90"
-                    : "border-line/60 bg-cream-2/90 text-ink-muted",
-                )}
-              >
-                <Eye className="h-2.5 w-2.5" /> {auction.watchers}
-              </span>
+              {auction.status !== "sold" && (
+                <span
+                  className={cn(
+                    "ml-auto inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-eyebrow backdrop-blur-sm",
+                    isDark
+                      ? "border-line-light/30 bg-ink/70 text-cream-2/90"
+                      : "border-line/60 bg-cream-2/90 text-ink-muted",
+                  )}
+                >
+                  <Eye className="h-2.5 w-2.5" /> {auction.watchers}
+                </span>
+              )}
             </div>
           </ProductImage>
 

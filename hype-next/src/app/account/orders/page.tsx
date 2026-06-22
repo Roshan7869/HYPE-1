@@ -1,15 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Search, Package, Truck, Check, X, RotateCw, Loader2 } from "lucide-react";
+import useSWR from "swr";
 import { AccountShell } from "@/components/account/account-shell";
 import { EmptyState, SectionReveal } from "@/components/motion";
 import { SkeletonList } from "@/components/motion/skeleton-list";
 import { ProductImage } from "@/components/shared/product-image";
 import { fadeUp, stagger, reduceMotion } from "@/lib/motion";
 import { cn, formatINR } from "@/lib/utils";
+import { AUCTIONS } from "@/lib/mock-data";
 
 type Status = "processing" | "shipped" | "delivered" | "cancelled";
 
@@ -21,7 +23,7 @@ type Order = {
   status: Status;
 };
 
-const ORDERS: Order[] = [
+const FALLBACK_ORDERS: Order[] = [
   {
     id: "ORD-10928",
     date: "9 Jun 2026",
@@ -61,14 +63,31 @@ const ORDERS: Order[] = [
   },
 ];
 
-const FILTERS = [
-  { id: "all", label: "All", icon: Package, n: ORDERS.length },
-  { id: "processing", label: "Processing", icon: Loader2, n: ORDERS.filter((o) => o.status === "processing").length },
-  { id: "shipped", label: "Shipped", icon: Truck, n: ORDERS.filter((o) => o.status === "shipped").length },
-  { id: "delivered", label: "Delivered", icon: Check, n: ORDERS.filter((o) => o.status === "delivered").length },
-  { id: "cancelled", label: "Cancelled", icon: X, n: ORDERS.filter((o) => o.status === "cancelled").length },
-  { id: "returns", label: "Returns", icon: RotateCw, n: 0 },
-] as const;
+const fetcher = (url: string) => fetch(url, { cache: "no-store" }).then((r) => r.json());
+
+function mapApiOrders(apiOrders: { id: string; items: { auctionId: string; qty: number; auction?: { name: string; brand: string } }[]; total: number; status: string; createdAt: string }[]): Order[] {
+  return apiOrders.map((o) => {
+    const date = new Date(o.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    return {
+      id: o.id,
+      date,
+      total: o.total,
+      status: (o.status === "paid" ? "processing" : o.status) as Status,
+      items: o.items.map((item) => {
+        const auction = AUCTIONS.find((a) => a.id === item.auctionId);
+        return {
+          name: item.auction?.name ?? auction?.name ?? "Unknown item",
+          variant: auction ? `${auction.size} · ${auction.condition}` : "—",
+          qty: item.qty,
+          price: auction?.currentBid ?? 0,
+          thumbGradient: auction?.palette
+            ? `linear-gradient(135deg, ${auction.palette[0]} 0%, ${auction.palette[1]} 50%, ${auction.palette[2]} 100%)`
+            : "linear-gradient(135deg, #E5DCC9 0%, #FAF7F1 100%)",
+        };
+      }),
+    };
+  });
+}
 
 const STATUS_STYLES: Record<Status, string> = {
   processing: "bg-warning-subtle text-warning",
@@ -85,10 +104,35 @@ const STATUS_DOT: Record<Status, string> = {
 };
 
 export default function OrdersListPage() {
-  const [tab, setTab] = useState<(typeof FILTERS)[number]["id"]>("all");
+  const [tab, setTab] = useState<string>("all");
   const [q, setQ] = useState("");
 
-  const visible = ORDERS.filter((o) => {
+  const { data } = useSWR<{ orders: { id: string; items: { auctionId: string; qty: number; auction?: { name: string; brand: string } }[]; total: number; status: string; createdAt: string }[] }>(
+    "/api/orders",
+    fetcher,
+  );
+
+  const orders = useMemo(() => {
+    const apiOrders = data?.orders;
+    if (apiOrders && apiOrders.length > 0) {
+      const mapped = mapApiOrders(apiOrders);
+      const fallbackIds = FALLBACK_ORDERS.map((o) => o.id);
+      const newOrders = mapped.filter((o) => !fallbackIds.includes(o.id));
+      return [...newOrders, ...FALLBACK_ORDERS];
+    }
+    return FALLBACK_ORDERS;
+  }, [data]);
+
+  const filters = useMemo(() => [
+    { id: "all", label: "All", icon: Package, n: orders.length },
+    { id: "processing", label: "Processing", icon: Loader2, n: orders.filter((o) => o.status === "processing").length },
+    { id: "shipped", label: "Shipped", icon: Truck, n: orders.filter((o) => o.status === "shipped").length },
+    { id: "delivered", label: "Delivered", icon: Check, n: orders.filter((o) => o.status === "delivered").length },
+    { id: "cancelled", label: "Cancelled", icon: X, n: orders.filter((o) => o.status === "cancelled").length },
+    { id: "returns", label: "Returns", icon: RotateCw, n: 0 },
+  ], [orders]);
+
+  const visible = orders.filter((o) => {
     if (tab === "all") return true;
     if (tab === "returns") return false;
     return o.status === tab;
@@ -126,7 +170,7 @@ export default function OrdersListPage() {
 
         <LayoutGroup id="orders-filters">
           <div className="mb-6 flex flex-wrap gap-2">
-            {FILTERS.map((f) => (
+            {filters.map((f) => (
               <button
                 key={f.id}
                 onClick={() => setTab(f.id)}
