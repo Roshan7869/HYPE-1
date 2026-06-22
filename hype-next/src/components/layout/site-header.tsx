@@ -104,27 +104,8 @@ export function SiteHeader() {
           >
             <Heart className="h-4 w-4" strokeWidth={1.75} aria-hidden />
           </HeaderIconButton>
-          {isAuthenticated ? (
-            <>
-              <NotificationBell />
-              <AccountMenu isAuthenticated={true} />
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="rounded-full px-4 py-2 text-sm font-semibold uppercase tracking-button text-cream-2/70 transition-all duration-200 hover:text-cream-2"
-              >
-                Login
-              </Link>
-              <Link
-                href="/signup"
-                className="rounded-full bg-cream-2 px-5 py-2 text-sm font-semibold uppercase tracking-button text-ink transition-all duration-200 hover:bg-cream-2/90 active:scale-[0.97]"
-              >
-                Sign Up
-              </Link>
-            </>
-          )}
+          {isAuthenticated && <NotificationBell />}
+          <AccountMenu isAuthenticated={isAuthenticated} />
         </div>
 
         <div className="ml-auto flex items-center gap-2 md:hidden">
